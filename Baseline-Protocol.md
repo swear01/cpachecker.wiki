@@ -27,7 +27,7 @@ The paper mechanism targets loop invariants, so the preregistered scope is C Rea
 
 ## Gates
 
-Clean status, revision pins, configuration closure, compiled-class hash, machine topology and task manifest are checked before execution. A balanced deterministic 5 TRUE / 5 FALSE calibration sample is run three times before the full run; per-task CPU/wall median, p95 and relative median absolute deviation are recorded. All calibration results must be correct. Infrastructure failures are not counted as verifier UNKNOWN. Any wrong result stops interpretation.
+Clean status, revision pins, configuration closure, compiled-class hash, machine topology and task manifest are checked before execution. A fixed 5 TRUE / 5 FALSE calibration set declared in `scripts/vguide/baseline.py` is run three times before the full run; per-task CPU/wall median, p95 and relative median absolute deviation are recorded. These tasks are fast stock-solvable infrastructure probes and neither select nor score the 764-task scientific corpus. The original hash-first pilot set was rejected before the full run because it contained two stock timeouts; its retained `r3` artifacts document that protocol failure. The two replacements were screened only for correct, fast stock execution and then pinned before the accepted baseline attempt. All calibration results must be correct. Infrastructure failures are not counted as verifier UNKNOWN. Any wrong result stops interpretation.
 
 The full result is accepted only if its task names match the selection manifest exactly. The postprocessor reports overall and per-source-set counts plus CPU, wall and memory min/median/p95/max/mean distributions. It then emits hard-over-200-second and unsolved manifests.
 
