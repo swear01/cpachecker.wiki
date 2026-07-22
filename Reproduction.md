@@ -27,7 +27,7 @@ ant -Divy.disable=true
 
 The full unit suite passes in that exact CI image. Temurin 21.0.10 on the host crashed in Z3 4.12.5, and forcing the bundled Z3 or changing only `libstdc++` did not fix it. Those host runs are rejected; they are not evidence against the code. This correction is why the exact CI runtime is pinned instead of documenting a generic JDK 21 path.
 
-On a large-memory host, set `JAVA_TOOL_OPTIONS=-Xmx4g` for `configuration-checks`; otherwise JavaBDD's automatic initial-table calculation can overflow before the checked configuration runs.
+On a large-memory host, JavaBDD's automatic initial-table calculation can overflow before `configuration-checks` runs. The formal runner therefore sets `JAVA_TOOL_OPTIONS=-Xmx4g` only for that gate; the setting is not inherited by calibration, the full baseline or witness validation.
 
 `config/predicateAnalysis-vguide.properties` is safe-by-default and leaves `vguide.enable=false`. An augmented run must explicitly supply all three values:
 
@@ -49,7 +49,7 @@ env -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
 
 The runner checks all four revisions, clean stock status, forbidden LLM environment, P-core topology, config closure, compiled classes, task hashes, an empty output directory and the exact OpenJDK 21.0.11 runtime before BenchExec. The runtime comes from upstream's pinned CI image (`sha256:d10cf689c1317a26b8639b851d1a5eed26252c48dd88460beaf1829a37334f95`); absolute image-root symlinks are materialized as byte-identical files, producing the required JDK tree SHA-256 `867ff62e01a0936fc0a90ceae27338be1973559767ef0717896f8d64f780ece6`. The runner rejects any other tree. It first performs a clean JAR build, unit tests with coverage, configuration checks and integration tests, with P-core affinity and retained logs. It then performs three ten-task calibration repetitions before the full run and captures machine state before execution, after calibration, after the full run and after witness validation.
 
-BenchExec's preflight must report `cpuset`, `cpu`, and `memory` cgroups. On a systemd host where they are not delegated, an administrator must configure `user@.service` with `Delegate=yes` and restart the user service before any calibration or formal run. An affinity-only run is not an accepted substitute.
+BenchExec's preflight must report `cpuset`, `cpu`, and `memory` cgroups. On this host, `/etc/systemd/system/user@1058.service.d/90-benchexec-delegate.conf` delegates `cpu cpuset memory pids`. If an already-running user hierarchy has not enabled `cpuset`, an administrator can add it live to `user@1058.service/cgroup.subtree_control`; the owner can then add it to `benchexec.slice/cgroup.subtree_control`. The exact `python3 -m benchexec.check_cgroups --no-thread` preflight must pass before calibration. These live writes persist only for the current hierarchy; the systemd drop-in is the persistent configuration. An affinity-only run is not an accepted substitute.
 
 ## Result processing
 
