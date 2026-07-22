@@ -14,7 +14,7 @@ Every formal experiment receives an immutable entry containing:
 
 ## Registered foundation
 
-Current clean implementation revision: `af9f714621108a964d4a18c6a13521c0a61efdf6` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Baseline-v1 data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`. The Wiki revision and artifact manifest are filled with the remote Wiki commit after initial publication; no pre-publication identifier is represented as remote provenance.
+Current clean implementation revision: `9358b72ce38a69837a11251e981941ed01288d8a` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Baseline-v1 data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`. The Wiki revision and artifact manifest are filled with the remote Wiki commit after initial publication; no pre-publication identifier is represented as remote provenance.
 
 | ID | Status | Purpose |
 |---|---|---|
