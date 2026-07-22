@@ -14,11 +14,11 @@ Every formal experiment receives an immutable entry containing:
 
 ## Registered foundation
 
-Current clean implementation revision: `e52c210e1d453cbb68017fba4654d676124718a8` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Stage A data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`. The Wiki revision and artifact manifest are filled with the remote Wiki commit after initial publication; no pre-publication identifier is represented as remote provenance.
+Current clean implementation revision: `aab0b7093268829f204a30b82b2153e9f342b5d1` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Baseline-v1 data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`. The Wiki revision and artifact manifest are filled with the remote Wiki commit after initial publication; no pre-publication identifier is represented as remote provenance.
 
 | ID | Status | Purpose |
 |---|---|---|
-| `stage-a-stock-loops-20260722` | infrastructure validation | Provisional stock baseline for issues #12/#13. |
+| `baseline-v1-stock-loops-20260722` | infrastructure validation | Frozen stock snapshot baseline for issues #12/#13. |
 | `clean-v1-hook-off` | passed on micro integration check; full baseline pending | Disabled factory hook returns the exact stock refiner object; five stock and five hook-off runs all returned TRUE, with equal 0.262 s median analysis time. |
 | `clean-v1-smoke` | passed | ReachSafety smoke completed three refinement rounds, nine provider calls, three validated activations, TRUE verdict, zero wrong. |
-| `stage-b-stock-svcomp27` | blocked on official freeze | Final paper baseline. |
+| `future-stock-rebaseline` | optional, not scheduled | Created only by a future explicit paper-preparation decision. |

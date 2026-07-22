@@ -44,7 +44,7 @@ env -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
   JAVA_HOME=/path/to/extracted-ci-image/usr/lib/jvm/java-21-openjdk-amd64 \
   scripts/vguide/run-stock-baseline.sh \
   "$WORK/cpachecker-stock" "$WORK/sv-benchmarks" \
-  "$WORK/bench-defs" "$WORK/benchexec" "$WORK/stage-a"
+  "$WORK/bench-defs" "$WORK/benchexec" "$WORK/baseline-v1"
 ```
 
 The runner checks all four revisions, clean stock status, forbidden LLM environment, P-core topology, config closure, compiled classes, task hashes, an empty output directory and the exact OpenJDK 21.0.11 runtime before BenchExec. The runtime comes from upstream's pinned CI image (`sha256:d10cf689c1317a26b8639b851d1a5eed26252c48dd88460beaf1829a37334f95`); absolute image-root symlinks are materialized as byte-identical files, producing the required JDK tree SHA-256 `867ff62e01a0936fc0a90ceae27338be1973559767ef0717896f8d64f780ece6`. The runner rejects any other tree. It first performs a clean JAR build, unit tests with coverage, configuration checks and integration tests, with P-core affinity and retained logs. It then performs three ten-task calibration repetitions before the full run and captures machine state before execution, after calibration, after the full run and after witness validation.
@@ -55,9 +55,9 @@ BenchExec's preflight must report `cpuset`, `cpu`, and `memory` cgroups. On a sy
 
 ```bash
 scripts/vguide/baseline.py summarize \
-  --result stage-a/results/<result.xml.bz2> \
-  --task-manifest stage-a/generated/svcomp27-loops-stock.manifest.json \
-  --output-dir stage-a/summary
+  --result baseline-v1/results/<result.xml.bz2> \
+  --task-manifest baseline-v1/generated/svcomp27-loops-stock.manifest.json \
+  --output-dir baseline-v1/summary
 ```
 
 The formal runner invokes this automatically, verifies exact manifest membership, produces overall/per-set resource distributions and dataset strata, and then validates every correct YAML witness. It renders separate validation definitions from the pinned official `cpachecker-validate-correctness-witnesses-v2.xml` and `cpachecker-validate-violation-witnesses-v2.xml` files; the resulting evidence is written to `provenance/witness-validation-manifest.json` and `summary/witness-validation.json`. The `provenance/artifact-manifest.json` file is written last, including on a post-preflight failure when possible.

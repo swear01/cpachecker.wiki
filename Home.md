@@ -4,10 +4,10 @@ This Wiki is the active research narrative for the clean, upstream-based VGuide 
 
 ## Current foundation
 
-- **Baseline:** provisional SV-COMP 2027 Stage A, C ReachSafety Loops, 764 tasks.
+- **Baseline:** frozen SV-COMP 2027 snapshot baseline v1, C ReachSafety Loops, 764 tasks, resolved on 2026-07-22.
 - **Trust boundary:** models and agents propose candidates; CPAchecker and JavaSMT remain the only verification gate.
 - **Implementation:** one post-native-refinement decorator, versioned context, strict response schema, loop-head validation, replacement of prior-round model predicates, fixed role portfolio, provider-neutral interface.
-- **Final status:** Stage A is development provenance. It must not be described as the official SV-COMP 2027 baseline until an official 2027 freeze/tag exists and Stage B is rerun.
+- **Status:** baseline v1 is the fixed baseline for the current research and paper workflow. It is a pinned SV-COMP 2027 snapshot, not a claim about official competition results. Any future rebaseline requires a separate explicit decision and does not block v1.
 
 ## Pages
 

@@ -1,6 +1,6 @@
 # Baseline Protocol
 
-## Stage A pins (resolved 2026-07-22)
+## Baseline v1 pins (frozen 2026-07-22)
 
 | Component | Revision |
 |---|---|
@@ -9,7 +9,7 @@
 | SV-COMP benchmark-definitions | `22caeaa1e578d6464231e9d5ac0c8a316706452f` |
 | BenchExec coherent submodule pin | `edb95ed3a8478366b8bb89f8cdd1d9a6c5fa8c84` (`3.35-dev`) |
 
-No official SV-COMP 2027 freeze/tag existed at resolution time. Stage A is provisional.
+No official SV-COMP 2027 freeze/tag existed at resolution time. These exact revisions are nevertheless frozen as baseline v1 for the current research. Reports must call it a pinned snapshot, not an official SV-COMP competition result.
 
 ## Scope
 
@@ -33,6 +33,6 @@ The full result is accepted only if its task names match the selection manifest 
 
 Every correct result must have a non-empty YAML witness in BenchExec's retrieved result files. The runner hashes those witnesses, derives separate TRUE/correctness and FALSE/violation validation suites from the pinned official CPAchecker V2 validator definitions, and executes them as four parallel two-P-core slots. Every validator result must be correct. Missing witnesses, invalid witnesses, or incomplete validator result sets stop the run. Finally, every artifact is hashed; the artifact manifest is also attempted after a post-preflight failure without replacing the original failure status.
 
-## Stage B
+## Optional future rebaseline
 
-After an official SV-COMP 2027 freeze/RC/final tag, resolve its official revisions, repeat all clean gates and rerun. Stage B replaces Stage A as the paper table; Stage A remains provenance.
+A later SV-COMP freeze/RC/final tag does not block or automatically supersede baseline v1. If the project owner chooses to rebaseline during paper preparation, register a new immutable experiment, repeat every clean gate, and report both revisions without rewriting v1 provenance.

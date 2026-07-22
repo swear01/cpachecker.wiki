@@ -8,4 +8,4 @@ Hard cases are derived only from the clean stock baseline, never selected using 
 
 The machine-readable outputs are `results.csv`, `hard-over-200s.csv`, `unsolved.csv`, `summary.json`, and the full task manifest with source hashes. Dataset construction must pin the baseline result hash, code revision, task revision and this Wiki revision.
 
-Selection and train/development/held-out splits are performed after the Stage A result is complete and preregistered before augmented evaluation. The official paper dataset must be regenerated from Stage B.
+Selection and train/development/held-out splits are performed after baseline v1 is complete and preregistered before augmented evaluation. Baseline v1 remains authoritative unless the project owner separately registers and approves a future rebaseline.
