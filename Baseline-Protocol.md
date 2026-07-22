@@ -27,7 +27,11 @@ The paper mechanism targets loop invariants, so the preregistered scope is C Rea
 
 ## Gates
 
-Clean status, revision pins, configuration closure, compiled-class hash, machine topology and task manifest are checked before execution. A balanced deterministic 5 TRUE / 5 FALSE calibration sample is run repeatedly before the full run. Infrastructure failures are not counted as verifier UNKNOWN. Any wrong result stops interpretation.
+Clean status, revision pins, configuration closure, compiled-class hash, machine topology and task manifest are checked before execution. A balanced deterministic 5 TRUE / 5 FALSE calibration sample is run three times before the full run; per-task CPU/wall median, p95 and relative median absolute deviation are recorded. All calibration results must be correct. Infrastructure failures are not counted as verifier UNKNOWN. Any wrong result stops interpretation.
+
+The full result is accepted only if its task names match the selection manifest exactly. The postprocessor reports overall and per-source-set counts plus CPU, wall and memory min/median/p95/max/mean distributions. It then emits hard-over-200-second and unsolved manifests.
+
+Every correct result must have a non-empty YAML witness in BenchExec's retrieved result files. The runner hashes those witnesses, derives separate TRUE/correctness and FALSE/violation validation suites from the pinned official CPAchecker V2 validator definitions, and executes them as four parallel two-P-core slots. Every validator result must be correct. Missing witnesses, invalid witnesses, or incomplete validator result sets stop the run. Finally, every artifact is hashed; the artifact manifest is also attempted after a post-preflight failure without replacing the original failure status.
 
 ## Stage B
 
