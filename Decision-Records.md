@@ -27,3 +27,9 @@ The legacy package and its ~50 classes, configs, response cache, frozen loader, 
 ## DR-007 — Future SV-COMP releases do not block baseline v1
 
 On 2026-07-23, the project owner decided to freeze the current revisions as baseline v1. A later freeze/RC/final tag may motivate a separately registered rebaseline when preparing the paper, but it is not an acceptance dependency for issues #12 or #13 and does not replace v1 automatically.
+
+## DR-008 — Retain `r4` as fail-closed evidence
+
+The full 764-task stock run completed, but acceptance stopped on one explained stock false positive and the subsequent official V2 audit validated only 317 of 498 nominally correct witnesses. We publish the raw and audit artifacts rather than hide or relabel these outcomes. The measurement may define quarantined hard/unsolved candidates, but it is not an accepted green baseline and cannot support an unqualified soundness or comparative paper claim.
+
+The original raw summary predates the correction that restricted hard cases to correct outcomes and excluded wrong outcomes from unsolved data. Dataset consumers must use the corrected postprocessed files from the validation-audit archive, whose provenance records formal runner `49e6e2d...`, witness-path correction `65ebfb2...`, and stratum correction `cc898db...`.

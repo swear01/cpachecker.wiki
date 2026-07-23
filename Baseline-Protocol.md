@@ -27,7 +27,7 @@ The paper mechanism targets loop invariants, so the preregistered scope is C Rea
 
 ## Gates
 
-Clean status, revision pins, configuration closure, compiled-class hash, machine topology and task manifest are checked before execution. A fixed 5 TRUE / 5 FALSE calibration set declared in `scripts/vguide/baseline.py` is run three times before the full run; per-task CPU/wall median, p95 and relative median absolute deviation are recorded. These tasks are fast stock-solvable infrastructure probes and neither select nor score the 764-task scientific corpus. The original hash-first pilot set was rejected before the full run because it contained two stock timeouts; its retained `r3` artifacts document that protocol failure. The two replacements were screened only for correct, fast stock execution and then pinned before the accepted baseline attempt. All calibration results must be correct. Infrastructure failures are not counted as verifier UNKNOWN. Any wrong result stops interpretation.
+Clean status, revision pins, configuration closure, compiled-class hash, machine topology and task manifest are checked before execution. A fixed 5 TRUE / 5 FALSE calibration set declared in `scripts/vguide/baseline.py` is run three times before the full run; per-task CPU/wall median, p95 and relative median absolute deviation are recorded. These tasks are fast stock-solvable infrastructure probes and neither select nor score the 764-task scientific corpus. The original hash-first pilot set was rejected before the full run because it contained two stock timeouts; its retained `r3` artifacts document that protocol failure. The two replacements were screened only for correct, fast stock execution and then pinned before the next baseline attempt. All calibration results must be correct. Infrastructure failures are not counted as verifier UNKNOWN. Any wrong result stops acceptance and paper interpretation; descriptive forensic reporting and quarantine remain required.
 
 The full result is accepted only if its task names match the selection manifest exactly. The postprocessor reports overall and per-source-set counts plus CPU, wall and memory min/median/p95/max/mean distributions. It then emits hard-over-200-second and unsolved manifests.
 
@@ -36,3 +36,7 @@ Every correct result must have a non-empty YAML witness in BenchExec's retrieved
 ## Optional future rebaseline
 
 A later SV-COMP freeze/RC/final tag does not block or automatically supersede baseline v1. If the project owner chooses to rebaseline during paper preparation, register a new immutable experiment, repeat every clean gate, and report both revisions without rewriting v1 provenance.
+
+## `r4` protocol outcome
+
+The first complete formal measurement passed the environment, calibration, manifest, and execution gates but failed the wrong-result acceptance gate. A separate audit recovered and ran the official validators after correcting the retrieved-witness path. Because 181/498 validations did not pass, `r4` remains rejected evidence. See [Results](Results) and [Decision Records](Decision-Records); this outcome does not weaken the protocol by retroactively accepting incomplete validation.

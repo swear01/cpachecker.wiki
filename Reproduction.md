@@ -62,7 +62,7 @@ scripts/vguide/baseline.py summarize \
   --output-dir baseline-v1/summary
 ```
 
-The formal runner invokes this automatically, verifies exact manifest membership, produces overall/per-set resource distributions and dataset strata, and then validates every correct YAML witness. It renders separate validation definitions from the pinned official `cpachecker-validate-correctness-witnesses-v2.xml` and `cpachecker-validate-violation-witnesses-v2.xml` files; the resulting evidence is written to `provenance/witness-validation-manifest.json` and `summary/witness-validation.json`. The `provenance/artifact-manifest.json` file is written last, including on a post-preflight failure when possible.
+The formal runner invokes this automatically, verifies exact manifest membership, produces overall/per-set resource distributions and dataset strata, and then validates every correct YAML witness. `hard-over-200s.csv` contains only correct results above the CPU threshold; `unsolved.csv` contains only UNKNOWN/resource/verifier failures; wrong verdicts are quarantined from both. BenchExec preserves CPAchecker's relative `output/` directory when retrieving results, so witness discovery and generated validator requirements use `${taskdef_name}/output/witness.yml`. It renders separate validation definitions from the pinned official `cpachecker-validate-correctness-witnesses-v2.xml` and `cpachecker-validate-violation-witnesses-v2.xml` files; the resulting evidence is written to `provenance/witness-validation-manifest.json` and `summary/witness-validation.json`. The `provenance/artifact-manifest.json` file is written last, including on a post-preflight failure when possible.
 
 ## Wiki integrity and backup
 
