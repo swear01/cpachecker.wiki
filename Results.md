@@ -11,7 +11,7 @@ This page intentionally does not copy legacy positive numbers into the clean rew
 - clean implementation build: passed;
 - final full unit suite in the pinned CPAchecker CI runtime: passed in 11 min 37 s (the preceding clean-rebuild run also passed in 12 min 8 s);
 - integration suite: passed in 1 min 4 s (39 tests executed, 11 skipped across integration classes);
-- dedicated Python/Wiki script suite: 17 tests passed;
+- dedicated Python/Wiki script suite: 24 tests passed;
 - configuration checks: 3,760 tests, 0 failures, 0 errors, 720 skipped;
 - formatter, Checkstyle, code-pattern and forbidden-API checks: passed;
 - SpotBugs diff: build passed; it reported only the upstream optional Eclipse filesystem classes as missing;
@@ -48,3 +48,61 @@ The formal driver stopped acceptance after `c/verifythis/duplets.yml` was report
 Official V2 witness validation confirmed 317 of the 498 correct stock results and failed closed on 181: correctness witnesses 212/362 validated and violation witnesses 105/136 validated. The failures were 166 validator timeouts, five recursion errors, four validator wrong results, two Java-memory failures, two memory failures, one unknown, and one interpolation error. Consequently `r4` is a completed measurement but a **rejected acceptance attempt**. It must not support an unqualified soundness or performance claim.
 
 Raw result SHA-256: `ea91fe308a801d8735cd03506be8beb7dcc64d17efde19b17b426c01d687a469`. Raw artifact aggregate: `1b873493b0770a194465b99dadaa2e70e45f2c50917c9bd30101f92db26c0ccb` (712 files). Validation-audit aggregate: `404e425668da42f337222264b6f6a98b4ad081307dd78dc2e0b76bdffcdc5283` (165 files). The checksummed evidence archives are published in the [baseline-v1 r4 prerelease](https://github.com/swear01/cpachecker/releases/tag/baseline-v1-20260722-r4-evidence).
+
+## Hard-case dataset v1
+
+Two complete repetitions of the frozen 391-task candidate screen produced:
+
+| Classification | Count |
+|---|---:|
+| Stable hard-solved | 17 |
+| Stable stock-unsolved | 334 |
+| Stable solved-fast | 36 |
+| Mixed | 1 |
+| Wrong quarantine | 3 |
+
+The stable-unsolved pairs were 291 timeout, 23 verifier error, 11 out-of-memory, four exception, two segmentation-fault, one Java-memory, one interpolation and one unknown pair. The mixed task timed out once and solved correctly once. All three repeated ground-truth disagreements are quarantined.
+
+The outcome-independent publication license audit excluded 11 screen tasks, ten of which were in the screen-hard set. The paper view therefore has 380 candidates and 341 hard tasks:
+
+| Paper stock classification | Count |
+|---|---:|
+| Stable hard-solved | 17 |
+| Stable stock-unsolved | 324 |
+| Stable solved-fast | 35 |
+| Mixed | 1 |
+| Wrong quarantine | 3 |
+
+The 17 hard-solved tasks have repeated-run median CPU times from 205.735 to 643.686 seconds, with median 350.360 seconds. The paper hard portfolio contains 332 SV-Benchmarks, seven ESBMC and two SeaHorn tasks.
+
+### No-candidate CEGAR probe
+
+| Classification | Full 351-task screen-hard census | 341-task paper view |
+|---|---:|---:|
+| CEGAR eligible | 300 | 293 |
+| No event / structurally unreachable within limit | 40 | 39 |
+| Hook reached without loop-head visit | 9 | 7 |
+| Infrastructure failure | 2 | 2 |
+
+The 341-task split-level results are:
+
+| Split | Eligible | No event | Hook/no loop | Infrastructure | Total |
+|---|---:|---:|---:|---:|---:|
+| Development | 252 | 34 | 2 | 2 | 290 |
+| Validation | 33 | 4 | 2 | 0 | 39 |
+| Held-out | 8 | 1 | 3 | 0 | 12 |
+
+All three source runs used the deterministic zero-candidate provider and physical P-cores on Valkyrie. The first run contributed 51 frozen completed tasks; the remaining 300 were split into 151- and 149-task balanced shards. `shard-athena.csv` records the planned assignment, but its machine manifest proves that it ran on Valkyrie because Athena's nested cpuset delegation still failed preflight. No cgroup-free fallback was used.
+
+BenchExec reported CPU thermal throttling and system swapping during the stock and probe runs. Those warnings, the missing second stock post-run snapshot caused by the long-running shell-edit deviation, and both pre-telemetry Java-heap failures are retained in the release audit. They limit cross-machine timing claims but do not hide or change dataset membership.
+
+The verified release assets and hashes are:
+
+| Asset | SHA-256 |
+|---|---|
+| Compact paper dataset | `cddac915a15b9d6dbf43c31c7b8c3fb43cd419d409824a8d6e74775cffca12e0` |
+| Candidate evidence | `fe961a0f1427b6cd50981b591637bd06b43e4d6630308d7b6aa27f70ca549fce` |
+| Stock evidence | `e8c5f21e8e42dd0eea9d7f77f5176f9bb5a73d74e985f867827a61365e690ced` |
+| CEGAR evidence | `e3754a23f423355b3c8eb646b85242a7fbc1b95de8cd7b47653a8ba1449afc96` |
+
+All assets were downloaded again from GitHub and passed `sha256sum -c`. See the [formal dataset release](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v1-20260727).

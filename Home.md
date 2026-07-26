@@ -7,7 +7,7 @@ This Wiki is the active research narrative for the clean, upstream-based VGuide 
 - **Baseline:** frozen SV-COMP 2027 snapshot baseline v1, C ReachSafety Loops, 764 tasks, resolved on 2026-07-22.
 - **Trust boundary:** models and agents propose candidates; CPAchecker and JavaSMT remain the only verification gate.
 - **Implementation:** one post-native-refinement decorator, versioned context, strict response schema, loop-head validation, replacement of prior-round model predicates, fixed role portfolio, provider-neutral interface.
-- **Status:** the 764-task stock measurement is complete. It is retained as fail-closed evidence, not an accepted paper baseline: one explained stock false positive and 181 official witness-validation failures prevent an unqualified soundness or comparative claim. The 13 hard-solved and 265 stock-unsolved candidates remain useful only with the published quarantine rules. Baseline v1 is a pinned SV-COMP 2027 snapshot, not an official competition result.
+- **Status:** hard-case dataset v1 is frozen and published. The paper view contains 341 family-split hard tasks from SV-Benchmarks, ESBMC and SeaHorn: 293 CEGAR eligible, 39 no-event within the frozen probe, seven hook/no-loop and two explicit infrastructure failures. The original 764-task measurement remains fail-closed evidence rather than an accepted competition baseline. Dataset v1 is a hardware/configuration-conditional research corpus, not an official SV-COMP result.
 
 ## Pages
 

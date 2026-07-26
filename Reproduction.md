@@ -51,7 +51,14 @@ The runner checks all four revisions, clean stock status, forbidden LLM environm
 
 Every BenchExec scope changes to the stock checkout before container setup, exposes only that checkout through an ephemeral overlay, keeps the remainder of `/` read-only and hides `/home`. This prevents a caller working directory below `/home` from disappearing during tool-info initialization while preserving writable, captured witness output without host writes. BenchExec is started with a fixed minimal environment (`HOME`, locale, `PATH`, `JAVA`, and `PYTHONPATH`) so its result XML cannot persist unrelated credentials or session-specific variables from the invoking account.
 
-BenchExec's preflight must report `cpuset`, `cpu`, and `memory` cgroups. On this host, `/etc/systemd/system/user@1058.service.d/90-benchexec-delegate.conf` delegates `cpu cpuset memory pids`. If an already-running user hierarchy has not enabled `cpuset`, an administrator can add it live to `user@1058.service/cgroup.subtree_control`; the owner can then add it to `benchexec.slice/cgroup.subtree_control`. The exact `python3 -m benchexec.check_cgroups --no-thread` preflight must pass before calibration. These live writes persist only for the current hierarchy; the systemd drop-in is the persistent configuration. An affinity-only run is not an accepted substitute.
+BenchExec's preflight must report `cpuset`, `cpu`, and `memory` cgroups. On this host, `/etc/systemd/system/user@1058.service.d/90-benchexec-delegate.conf` delegates `cpu cpuset memory pids`. Because of the systemd cpuset delegation bug, the persistent drop-in may enable the parent while leaving the already-created nested slice empty. An administrator must then apply the live workaround as root:
+
+```bash
+echo +cpuset | sudo tee \
+  /sys/fs/cgroup/user.slice/user-1058.slice/user@1058.service/benchexec.slice/cgroup.subtree_control
+```
+
+The exact `python3 -m benchexec.check_cgroups --no-thread` preflight must pass afterward. The live write persists only for the current hierarchy; the systemd drop-in remains the persistent configuration. An affinity-only run is not an accepted substitute.
 
 ## Result processing
 
@@ -63,6 +70,55 @@ scripts/vguide/baseline.py summarize \
 ```
 
 The formal runner invokes this automatically, verifies exact manifest membership, produces overall/per-set resource distributions and dataset strata, and then validates every correct YAML witness. `hard-over-200s.csv` contains only correct results above the CPU threshold; `unsolved.csv` contains only UNKNOWN/resource/verifier failures; wrong verdicts are quarantined from both. BenchExec preserves CPAchecker's relative `output/` directory when retrieving results, so witness discovery and generated validator requirements use `${taskdef_name}/output/witness.yml`. It renders separate validation definitions from the pinned official `cpachecker-validate-correctness-witnesses-v2.xml` and `cpachecker-validate-violation-witnesses-v2.xml` files; the resulting evidence is written to `provenance/witness-validation-manifest.json` and `summary/witness-validation.json`. The `provenance/artifact-manifest.json` file is written last, including on a post-preflight failure when possible.
+
+## Hard-case dataset v1
+
+Run the frozen 391-task stock screen twice:
+
+```bash
+env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
+  JAVA_HOME=/path/to/pinned-jdk-21 \
+  scripts/vguide/run-stock-dataset.sh \
+  "$WORK/cpachecker-stock" "$WORK/sv-benchmarks" "$WORK/benchexec" \
+  /path/to/candidate-manifest.json /path/to/stock-output
+```
+
+Apply the outcome-independent publication license audit:
+
+```bash
+scripts/vguide/dataset.py license-audit \
+  --manifest /path/to/candidate-manifest.json \
+  --sv-benchmarks "$WORK/sv-benchmarks" \
+  --external-root /path/to/frozen-source-checkouts \
+  --output-dir /path/to/audited-candidate-corpus
+```
+
+The frozen screen hashes to `c6d914c1...`; the audited 380-task manifest hashes to `4f014fa7...`. The audit outputs complete and quarantined CSV files and fails if repository revisions or task/source hashes drift.
+
+The no-candidate probe command is:
+
+```bash
+env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
+  JAVA_HOME=/path/to/pinned-jdk-21 \
+  scripts/vguide/run-cegar-probe.sh \
+  "$WORK/cpachecker" "$WORK/sv-benchmarks" "$WORK/benchexec" \
+  /path/to/candidate-manifest.json /path/to/hard-portfolio.csv \
+  /path/to/probe-output
+```
+
+PredicateCPA is single-threaded, so the runner uses eight one-core jobs on physical P-cores `0,2,4,6,8,10,12,14`. It rejects any LLM credential, validates cgroups and hashes, and records an empty telemetry file before analysis so zero-event tasks remain observable.
+
+Verify the published release:
+
+```bash
+gh release download hard-case-dataset-v1-20260727 \
+  --repo swear01/cpachecker --dir hard-case-v1
+(cd hard-case-v1 && sha256sum -c SHA256SUMS)
+tar -xJf hard-case-v1/hard-case-dataset-v1-paper.tar.xz
+python3 scripts/vguide/dataset.py validate \
+  --manifest paper-dataset/candidates/candidate-manifest-license-audited.json \
+  --sv-benchmarks "$WORK/sv-benchmarks"
+```
 
 ## Wiki integrity and backup
 
