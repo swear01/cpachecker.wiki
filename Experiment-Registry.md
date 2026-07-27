@@ -14,7 +14,7 @@ Every formal experiment receives an immutable entry containing:
 
 ## Registered foundation
 
-Current clean implementation revision: `0fafda6f835850671bf29635dea5117cfa90e805` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Dataset measurement used `a654149ffc05ae8dc9658e225df0eb006b70e215`; `0fafda6f...` adds the outcome-independent license audit without rewriting raw results. Baseline-v1 data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`.
+Current clean implementation revision: `f0bff04b85ebdb56d8e27c0aa781a7f1913aca84` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Dataset measurement used `a654149ffc05ae8dc9658e225df0eb006b70e215`; `0fafda6f...` adds the outcome-independent v1 license audit, and `f0bff04b...` preregisters the strict v2 screen without rewriting v1 results. Baseline-v1 data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`.
 
 | ID | Status | Purpose |
 |---|---|---|
@@ -29,4 +29,5 @@ Current clean implementation revision: `0fafda6f835850671bf29635dea5117cfa90e805
 | `hard-case-dataset-v1-license-audit` | complete | Outcome-independent evidence audit quarantined 11 tasks and froze a 380-candidate, 341-hard paper view. Audited manifest `4f014fa7...`; paper hard portfolio `f2306697...`. |
 | `hard-case-dataset-v1-cegar-probe` | complete | Full 351-task screen-hard census and 341-task paper view completed with a deterministic zero-candidate provider. Paper strata: 293 eligible, 39 no-event, seven hook/no-loop and two infrastructure failures. Consolidated aggregate `094cf282...`. |
 | `hard-case-dataset-v1-publication` | complete | Four release assets plus checksums were published and downloaded again successfully at tag `hard-case-dataset-v1-20260727`. |
+| `hard-case-dataset-v2-discovery-screen` | preregistered; not started | License-audited cap-8 universe `e867aa7d...` minus audited v1 `4f014fa7...` freezes 320 new SV tasks as incremental manifest `6b5b997c...`; deterministic stratified host shards are Athena 107 (`5b0224af...`), Cthulhu 107 (`40bda9c7...`) and Valkyrie 106 (`64f25378...`). Phase A runs once at 120/130/140 s CPU/hard-CPU/wall limits; only explicit timeout/OOM/UNKNOWN survivors with parseable CPU/wall metrics proceed to two same-host 900-second runs. Thermal-throttle or swap-I/O counter changes reject a shard. |
 | `future-stock-rebaseline` | optional, not scheduled | Created only by a future explicit paper-preparation decision. |

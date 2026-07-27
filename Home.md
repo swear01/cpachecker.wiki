@@ -8,6 +8,7 @@ This Wiki is the active research narrative for the clean, upstream-based VGuide 
 - **Trust boundary:** models and agents propose candidates; CPAchecker and JavaSMT remain the only verification gate.
 - **Implementation:** one post-native-refinement decorator, versioned context, strict response schema, loop-head validation, replacement of prior-round model predicates, fixed role portfolio, provider-neutral interface.
 - **Status:** hard-case dataset v1 is frozen and published. The paper view contains 341 family-split hard tasks from SV-Benchmarks, ESBMC and SeaHorn: 293 CEGAR eligible, 39 no-event within the frozen probe, seven hook/no-loop and two explicit infrastructure failures. The original 764-task measurement remains fail-closed evidence rather than an accepted competition baseline. Dataset v1 is a hardware/configuration-conditional research corpus, not an official SV-COMP result.
+- **Dataset v2 discovery:** Issue #16 preregisters a strict 320-task, SV-only cap-8 expansion. Phase A is not yet accepted; verifier crashes are quarantined and thermal-throttle or swap-I/O activity rejects a shard.
 
 ## Pages
 

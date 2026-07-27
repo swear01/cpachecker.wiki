@@ -73,15 +73,54 @@ The formal runner invokes this automatically, verifies exact manifest membership
 
 ## Hard-case dataset v1
 
-Run the frozen 391-task stock screen twice:
+The v1 release tag retains the frozen 391-task runner. The current discovery
+branch intentionally advances `run-stock-dataset.sh` to v2.
+
+## Hard-case dataset v2 discovery
+
+Create the outcome-independent incremental and per-host manifests:
+
+```bash
+scripts/vguide/dataset.py difference \
+  --manifest /path/to/cap8/candidate-manifest-license-audited.json \
+  --exclude-manifest /path/to/v1/candidate-manifest-license-audited.json \
+  --sv-benchmarks "$WORK/sv-benchmarks" \
+  --output-dir /path/to/incremental-screen-manifests
+```
+
+Verify the three shards by recomputing their assignment:
+
+```bash
+scripts/vguide/dataset.py validate-shards \
+  --manifest /path/to/incremental-screen-manifests/candidate-manifest.json \
+  --shard-manifest /path/to/incremental-screen-manifests/candidate-manifest-athena.json \
+  --shard-manifest /path/to/incremental-screen-manifests/candidate-manifest-cthulhu.json \
+  --shard-manifest /path/to/incremental-screen-manifests/candidate-manifest-valkyrie.json \
+  --sv-benchmarks "$WORK/sv-benchmarks"
+```
+
+On each assigned host, run its pinned Phase-A manifest once:
 
 ```bash
 env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
   JAVA_HOME=/path/to/pinned-jdk-21 \
   scripts/vguide/run-stock-dataset.sh \
   "$WORK/cpachecker-stock" "$WORK/sv-benchmarks" "$WORK/benchexec" \
-  /path/to/candidate-manifest.json /path/to/stock-output
+  /path/to/candidate-manifest-$(hostname -s).json /path/to/stock-output
 ```
+
+The runner rejects a manifest assigned to another host. It renders 120 s CPU,
+130 s hard-CPU and 140 s wall limits. Its screen summary emits the five
+outcome strata and `candidate-manifest-analysis-survivors.json`. The two
+subsequent 900-second stock repetitions use that manifest on the same host;
+Phase A itself is not passed to the two-repetition summarizer.
+The runner also requires unchanged package thermal-throttle and kernel
+swap-I/O counters during a ten-second preflight and across the screen. A
+changed counter rejects the shard and preserves failure evidence.
+Failures after output initialization retain after-state and an artifact
+manifest without replacing the original nonzero exit status.
+
+## Dataset v1 publication audit and probe
 
 Apply the outcome-independent publication license audit:
 

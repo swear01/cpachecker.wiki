@@ -3,7 +3,7 @@
 Hard cases are derived only from the clean stock baseline, never selected using augmented outcomes.
 
 - **Hard-Solved:** stock result is correct and CPU time is greater than 200 seconds.
-- **Stock-Unsolved:** stock status is UNKNOWN, timeout, out-of-memory, or verifier error; infrastructure failures are a separate stratum.
+- **Stock-Unsolved:** for dataset v2, both stock repetitions are UNKNOWN, timeout, or out-of-memory; verifier and infrastructure failures are separate strata.
 - **Wrong:** quarantined and investigated; never included as ordinary unsolved data.
 
 The machine-readable outputs are `results.csv`, `hard-over-200s.csv`, `unsolved.csv`, `summary.json`, and the full task manifest with source hashes. Dataset construction must pin the baseline result hash, code revision, task revision and this Wiki revision.
@@ -11,6 +11,24 @@ The machine-readable outputs are `results.csv`, `hard-over-200s.csv`, `unsolved.
 Official competition witness validation is supplemental evidence. It is not a dataset-acceptance gate because its validator templates and resource limits answer the competition question, not this study's fixed-stock difficulty question. Ground-truth disagreement in a stock run still enters the wrong-result quarantine.
 
 Selection and development/validation/held-out splits are performed after stock measurement and before augmented evaluation. Baseline v1 remains authoritative unless the project owner separately registers and approves a future rebaseline.
+
+## Dataset-v2 strict outcome rule
+
+Dataset v2 admits a stock-unsolved task only when both repetitions are timeout, out-of-memory, or UNKNOWN analysis outcomes. Verifier errors, exceptions, segmentation faults and other non-analysis failures enter `verifier_failure_quarantine`; missing harness or manifest results remain `infrastructure_failure`. Mixed and wrong results retain their existing quarantines. The frozen v1 release and its counts are unchanged.
+
+The preregistered cap-8 universe contains 729 tasks and hashes to `f26d97455aaf90466a2da5e8c89a80a1ef32cee74c032cbae212c6cf624f9853`. The outcome-independent license audit retains 700 tasks (`e867aa7d...`). Subtracting the record-identical audited 380-task v1 manifest (`4f014fa7...`) produces 320 new SV-Benchmarks tasks, hash `6b5b997c424c8649d9492a84caae1b486b6936e2e843a1d43a22944cae39ac3c`. Derived manifests remove the parent's aggregate audit counts and instead carry an explicit `parent_license_audit` reference to `e867aa7d...`; per-task license evidence remains intact.
+
+Sharding groups by `(family, seed_class, expected_verdict)`, processes larger strata first, orders tasks by SHA-256 and assigns each task to the lexicographically least host count for stratum, family, seed, verdict, total and fixed host order. The executable validator recomputes this assignment and rejects overlap, omission or changed task records.
+
+| Host | Tasks | Manifest SHA-256 |
+|---|---:|---|
+| Athena | 107 | `5b0224af541b371fd8f882cf71099b774fdd33dc3187cf6dca31cc3c8ca55cef` |
+| Cthulhu | 107 | `40bda9c755c88d9b617269aaa6e1c66ceea07fb818e0741f8a1f960536bd6d4b` |
+| Valkyrie | 106 | `64f25378a401f1936fc836b5901c96d304f9c654f5c9d4cf17327e086463930d` |
+
+Phase A runs each task once with stock `svcomp27`, 120 CPU seconds, 130 hard-CPU seconds, 140 wall seconds, 15 GB and four cores. It fails closed if CPU or wall metrics are absent or unparsable. UNKNOWN survives only when BenchExec explicitly reports `unknown` as its status or category; an unrecognized fallback enters verifier-failure quarantine. It emits the five strata plus a hashed survivor manifest. Each survivor's two later 900-second stock repetitions remain on its Phase-A host. No augmented result participates in difference, shard or survivor selection.
+
+Each host records a ten-second idle preflight and before/after screen snapshots. Any increase in the package thermal-throttle counters or kernel `pswpin`/`pswpout` counters rejects the shard; the failure path still emits the final machine snapshot and artifact manifest.
 
 ## Baseline-v1 `r4` candidates
 
