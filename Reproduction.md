@@ -111,6 +111,12 @@ env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
   /path/to/candidate-manifest-$(hostname -s).json /path/to/stock-output
 ```
 
+A sparse SV-Benchmarks checkout must also include `c/properties/` and
+`c/eca-rers2018/properties/`. Before launch, load every selected YAML with the
+pinned BenchExec task-definition parser and resolve all input, required and
+property-file patterns. Git revision and clean-status checks alone do not
+prove that a sparse worktree materialized those tracked dependencies.
+
 The runner rejects a manifest assigned to another host. It renders 120 s CPU,
 130 s hard-CPU and 140 s wall limits. Its screen summary emits the five
 outcome strata and `candidate-manifest-analysis-survivors.json`. The two
