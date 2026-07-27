@@ -139,7 +139,8 @@ scripts/vguide/dataset.py validate-athena-recovery \
 
 The only valid r5 output is the Valkyrie-only 160-task manifest
 `59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04`.
-It remains pending release preregistration and execution. Run each pinned
+Its [r5 preregistration](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-prereg-r5-20260727)
+was remotely downloaded and verified before execution. Run each pinned
 Phase-A manifest once in a distinct output directory:
 
 ```bash

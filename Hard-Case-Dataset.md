@@ -46,7 +46,7 @@ reading either partial result:
 
 | r5 recovery host | Tasks | Manifest SHA-256 | Status |
 |---|---:|---|---|
-| Valkyrie | 160 | `59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04` | Frozen locally; preregistration and execution pending |
+| Valkyrie | 160 | `59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04` | [r5 preregistration](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-prereg-r5-20260727) published; execution pending |
 
 Thus all 320 source tasks remain covered exactly once by three final
 Valkyrie packages: accepted original 106, accepted reroute 54, and pending
