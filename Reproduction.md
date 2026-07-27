@@ -78,6 +78,8 @@ branch intentionally advances `run-stock-dataset.sh` to v2.
 
 ## Hard-case dataset v2 discovery
 
+Capture every full Git revision with `git rev-parse HEAD`; never expand an abbreviated hash by hand in provenance or release assets.
+
 Create the outcome-independent incremental and per-host manifests:
 
 ```bash

@@ -14,7 +14,7 @@ Every formal experiment receives an immutable entry containing:
 
 ## Registered foundation
 
-Current clean implementation revision: `f0bff04b85ebdb56d8e27c0aa781a7f1913aca84` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Dataset measurement used `a654149ffc05ae8dc9658e225df0eb006b70e215`; `0fafda6f...` adds the outcome-independent v1 license audit, and `f0bff04b...` preregisters the strict v2 screen without rewriting v1 results. Baseline-v1 data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`.
+Current clean implementation revision: `f0bff04b85230420362e785dbc89889e04ad6993` (draft PR #15), rooted at upstream `1848f9eb597ca99a170fd98af8aad716743a2bfe`. Dataset measurement used `a654149ffc05ae8dc9658e225df0eb006b70e215`; `0fafda6f...` adds the outcome-independent v1 license audit, and `f0bff04b...` preregisters the strict v2 screen without rewriting v1 results. Baseline-v1 data pins are CPAchecker `1848f9eb...`, sv-benchmarks `9cf91981...`, benchmark-definitions `22caeaa1...` and BenchExec `edb95ed3...`.
 
 | ID | Status | Purpose |
 |---|---|---|
