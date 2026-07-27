@@ -59,6 +59,21 @@ Phase A runs each task once with stock `svcomp27`, 120 CPU seconds, 130 hard-CPU
 
 Each host records a ten-second idle preflight and before/after screen snapshots. Package thermal-throttle and kernel `pswpin`/`pswpout` deltas are retained as provenance warnings but do not reject a shard. Cross-host snapshots and missing, non-integer or decreasing counters remain fail-closed; the failure path still emits the final machine snapshot and artifact manifest.
 
+## Dataset-v2 Phase-B formal freeze
+
+r6 authenticates the three accepted Phase-A evidence sets and merges their
+270 survivors in original parent order; no augmented outcome participates.
+The Valkyrie-only formal manifest is
+`e8aed1d26a0920bfef4964d495d86b69bbad666efb8d72e87462f297ca243855`.
+Its self-contained package has artifact-manifest SHA-256
+`a20797345df1bef6d5be5356906ee106b75b374b0d6cd2adfbc56cc5c3e65fef`
+and aggregate
+`6c4592e158e037179d431f161c87cb494c7a22b00a9774d689ebe9b94b58f14c`.
+Code `45398816634b556c6280b29a4cdf72762347afb9` freezes the runner for two
+sequential 900 s CPU / 910 s hard-CPU / 920 s wall repetitions. This is an
+input and protocol freeze only: formal execution and the preregistration
+release remain pending.
+
 ## Baseline-v1 `r4` candidates
 
 The corrected `r4` postprocessing yields:

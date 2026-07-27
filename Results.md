@@ -102,6 +102,27 @@ swap-I/O deltas remain warnings, not acceptance failures; complete metrics,
 container/cgroup isolation, result correctness and host/manifest
 authentication remain mandatory.
 
+## Hard-case dataset v2 Phase-B formal freeze
+
+Phase B is frozen locally but has **not** been formally executed. Code
+`45398816634b556c6280b29a4cdf72762347afb9` authenticates the three exact
+Phase-A manifest/raw-result/survivor evidence sets above and merges their
+91 + 45 + 134 survivors in parent order:
+
+| Frozen r6 artifact | SHA-256 |
+|---|---|
+| 270-task formal manifest | `e8aed1d26a0920bfef4964d495d86b69bbad666efb8d72e87462f297ca243855` |
+| Package artifact manifest | `a20797345df1bef6d5be5356906ee106b75b374b0d6cd2adfbc56cc5c3e65fef` |
+| Package aggregate | `6c4592e158e037179d431f161c87cb494c7a22b00a9774d689ebe9b94b58f14c` |
+
+The frozen Valkyrie-only runner closes over the evidence, repositories,
+formal package, build/runtime dependencies, semantic CPAchecker JAR and saved
+runner scripts. It schedules two sequential repetitions at 900 s CPU, 910 s
+hard-CPU and 920 s wall time. Its process monitor records possible
+interference but does not guarantee exclusivity; a dedicated host with no
+foreign load is an operational prerequisite. No formal result exists yet,
+and no r6 preregistration release has been published.
+
 ## Hard-case dataset v1
 
 Two complete repetitions of the frozen 391-task candidate screen produced:

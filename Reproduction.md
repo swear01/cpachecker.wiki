@@ -195,6 +195,43 @@ warnings rather than acceptance failures. Container isolation, P-core
 cgroups, complete results, parseable CPU/wall metrics, correctness checks and
 host/manifest authentication remain mandatory.
 
+## Hard-case dataset v2 Phase B
+
+Code `45398816634b556c6280b29a4cdf72762347afb9` freezes the three accepted
+Phase-A manifest/raw-result/survivor triples listed in
+[Hard-Case Dataset](Hard-Case-Dataset#dataset-v2-strict-outcome-rule) and
+[Results](Results#hard-case-dataset-v2-phase-a-discovery-complete). It
+reauthenticates their task topology, exact evidence hashes and 91 + 45 + 134
+survivor counts before producing the parent-ordered 270-task formal package:
+
+| Phase-B r6 artifact | SHA-256 |
+|---|---|
+| `candidate-manifest-valkyrie-formal.json` | `e8aed1d26a0920bfef4964d495d86b69bbad666efb8d72e87462f297ca243855` |
+| Package `artifact-manifest.json` | `a20797345df1bef6d5be5356906ee106b75b374b0d6cd2adfbc56cc5c3e65fef` |
+| Package aggregate | `6c4592e158e037179d431f161c87cb494c7a22b00a9774d689ebe9b94b58f14c` |
+
+`scripts/vguide/run-stock-formal-dataset.sh` is Valkyrie-only. Its arguments
+are the clean stock, SV-Benchmarks and BenchExec checkouts; the frozen formal
+package and 320-task parent; the three ordered Phase-A
+manifest/result/survivor triples; and a new output directory. It renders
+900 s CPU, 910 s hard-CPU and 920 s wall limits, then runs exactly two
+sequential four-P-core BenchExec repetitions.
+
+The runner fails closed on evidence, repository, package-topology or runtime
+drift. Its closure pins the stock/SV-Benchmarks/BenchExec revisions, JDK, Ant,
+system Python and Python libraries, stock `lib/java`, semantic CPAchecker JAR,
+formal package and saved research scripts; it rechecks them during success
+and failure teardown. LLM-related environment variables, a nonempty or
+overlapping output path, loose compiled classes and a non-Valkyrie host are
+rejected.
+
+The cooperative P-core lock excludes only another compliant VGuide runner.
+The 60-second process monitor is record-only provenance and cannot guarantee
+or certify exclusive CPU use. A dedicated Valkyrie host with no foreign load
+is therefore an operational prerequisite. The formal measurement has not
+been executed, and the r6 preregistration release has not been published;
+neither status may be inferred from the completed local freeze.
+
 ## Dataset v1 publication audit and probe
 
 Apply the outcome-independent publication license audit:
