@@ -27,9 +27,9 @@ Sharding groups by `(family, seed_class, expected_verdict)`, processes larger st
 | Valkyrie | 106 | `64f25378a401f1936fc836b5901c96d304f9c654f5c9d4cf17327e086463930d` |
 
 Cthulhu remained occupied by six unrelated 95–96% CPU jobs that had already
-run for 41–53 days. No Cthulhu measurement launched. Before consulting any
-Phase-A outcome, r4 applies the same stratified assignment algorithm only to
-the frozen 107-task Cthulhu manifest with fixed target order
+run for 41–53 days. No Cthulhu measurement launched. Without using any
+Phase-A outcome as an input, r4 applies the same stratified assignment
+algorithm only to the frozen 107-task Cthulhu manifest with fixed target order
 `(athena, valkyrie)`.
 
 | r4 reroute host | Additional tasks | Manifest SHA-256 |
