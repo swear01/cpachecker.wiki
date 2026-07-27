@@ -20,11 +20,28 @@ The preregistered cap-8 universe contains 729 tasks and hashes to `f26d97455aaf9
 
 Sharding groups by `(family, seed_class, expected_verdict)`, processes larger strata first, orders tasks by SHA-256 and assigns each task to the lexicographically least host count for stratum, family, seed, verdict, total and fixed host order. The executable validator recomputes this assignment and rejects overlap, omission or changed task records.
 
-| Host | Tasks | Manifest SHA-256 |
+| Original r3 host | Tasks | Manifest SHA-256 |
 |---|---:|---|
 | Athena | 107 | `5b0224af541b371fd8f882cf71099b774fdd33dc3187cf6dca31cc3c8ca55cef` |
 | Cthulhu | 107 | `40bda9c755c88d9b617269aaa6e1c66ceea07fb818e0741f8a1f960536bd6d4b` |
 | Valkyrie | 106 | `64f25378a401f1936fc836b5901c96d304f9c654f5c9d4cf17327e086463930d` |
+
+Cthulhu remained occupied by six unrelated 95–96% CPU jobs that had already
+run for 41–53 days. No Cthulhu measurement launched. Before consulting any
+Phase-A outcome, r4 applies the same stratified assignment algorithm only to
+the frozen 107-task Cthulhu manifest with fixed target order
+`(athena, valkyrie)`.
+
+| r4 reroute host | Additional tasks | Manifest SHA-256 |
+|---|---:|---|
+| Athena | 53 | `477374a2bbab9fd8559e1945e6781b5484e26afec7808266332423c1db9cddd6` |
+| Valkyrie | 54 | `6c5e9d46d83f9cb644cc37d9651511102cc27ce539bed7024e8b14f1698aae29` |
+
+The effective plan is 160 tasks on Athena and 160 on Valkyrie. The executable
+validator recomputes the reroute and rejects overlap, omission, changed rows
+or changed provenance. Original r3 and reroute runs use distinct runner
+commits, output directories and BenchExec names. Each survivor remains bound
+to the host that actually performed its Phase-A run.
 
 Phase A runs each task once with stock `svcomp27`, 120 CPU seconds, 130 hard-CPU seconds, 140 wall seconds, 15 GB and four cores. It fails closed if CPU or wall metrics are absent or unparsable. UNKNOWN survives only when BenchExec explicitly reports `unknown` as its status or category; an unrecognized fallback enters verifier-failure quarantine. It emits the five strata plus a hashed survivor manifest. Each survivor's two later 900-second stock repetitions remain on its Phase-A host. No augmented result participates in difference, shard or survivor selection.
 

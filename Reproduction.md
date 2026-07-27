@@ -101,7 +101,26 @@ scripts/vguide/dataset.py validate-shards \
   --sv-benchmarks "$WORK/sv-benchmarks"
 ```
 
-On each assigned host, run its pinned Phase-A manifest once:
+Because the frozen Cthulhu host remained persistently occupied, generate and
+validate its fixed outcome-independent r4 reroute:
+
+```bash
+scripts/vguide/dataset.py reroute-cthulhu \
+  --manifest /path/to/candidate-manifest-cthulhu.json \
+  --sv-benchmarks "$WORK/sv-benchmarks" \
+  --output-dir /path/to/cthulhu-reroute
+scripts/vguide/dataset.py validate-reroute \
+  --manifest /path/to/candidate-manifest-cthulhu.json \
+  --reroute-manifest /path/to/cthulhu-reroute/candidate-manifest-athena.json \
+  --reroute-manifest /path/to/cthulhu-reroute/candidate-manifest-valkyrie.json \
+  --sv-benchmarks "$WORK/sv-benchmarks"
+```
+
+Use r3 code `99bc3800cce4da16ec0cbf108af6197595a54ff3` for the
+original Athena and Valkyrie shards. Use r4 code
+`9701fce2b28672ba6da91ea2b1b10df3f715d6ba` only for the two reroute
+manifests. Run each pinned Phase-A manifest once in a distinct output
+directory:
 
 ```bash
 env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
@@ -122,6 +141,10 @@ The runner rejects a manifest assigned to another host. It renders 120 s CPU,
 outcome strata and `candidate-manifest-analysis-survivors.json`. The two
 subsequent 900-second stock repetitions use that manifest on the same host;
 Phase A itself is not passed to the two-repetition summarizer.
+The r4 runner authenticates the result XML hostname against both its CLI host
+and manifest provenance. It accepts exactly one combined or official-only
+result XML, compressed or uncompressed; this corrects the r3 postprocessing
+lookup without changing completed raw measurements.
 The runner records package thermal-throttle and kernel swap-I/O counter
 deltas during a ten-second preflight and across the screen. Nonzero deltas are
 provenance warnings, not acceptance failures. Cross-host snapshots and
