@@ -122,6 +122,57 @@ changed counter rejects the shard and preserves failure evidence.
 Failures after output initialization retain after-state and an artifact
 manifest without replacing the original nonzero exit status.
 
+### Phase-A host remediation
+
+The first launch audit accepted zero measurements. Athena's frozen
+`python3 -m benchexec.benchexec --container` attachment was denied by Ubuntu's
+AppArmor user-namespace restriction. An administrator may open only the
+measurement window without rebooting:
+
+```bash
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+```
+
+Before rerunning, verify the pinned container and cgroup paths:
+
+```bash
+env -i HOME=/home/benchexec LANG=C.UTF-8 LC_ALL=C.UTF-8 PATH=/usr/bin:/bin \
+  PYTHONPATH=/var/tmp/swear01-cpachecker-paper/benchexec \
+  /usr/bin/python3 -m benchexec.containerexecutor \
+  --read-only-dir / /usr/bin/true
+systemd-run --user --quiet --scope --slice=benchexec -p Delegate=yes \
+  taskset -c 0,2,4,6,8,10,12,14 \
+  env PYTHONPATH=/var/tmp/swear01-cpachecker-paper/benchexec \
+  /usr/bin/python3 -m benchexec.check_cgroups --no-thread
+```
+
+Restore the host after measurement with
+`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1`.
+
+Valkyrie's rejected attempt showed both thermal throttling and swap-ins from
+pre-existing swapped background processes despite ample available memory. An
+administrator must leave swap disabled and turbo disabled for the complete
+measurement window:
+
+```bash
+sudo /sbin/swapoff /swapfile
+printf '1\n' | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo >/dev/null
+```
+
+The same recorded turbo state is required on every accepted host. Before
+rerunning, exercise two four-core groups for ten minutes and require unchanged
+`package_throttle_count`, `package_throttle_total_time_ms`, `pswpin` and
+`pswpout`. Restore Valkyrie afterward:
+
+```bash
+printf '0\n' | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo >/dev/null
+sudo /sbin/swapon /swapfile
+```
+
+Do not replace these steps with `--no-container`, relaxed counter checks,
+reduced concurrency or host redistribution. Incomplete attempts remain
+evidence only and never enter survivor selection.
+
 ## Dataset v1 publication audit and probe
 
 Apply the outcome-independent publication license audit:
