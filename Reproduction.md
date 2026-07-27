@@ -240,6 +240,15 @@ Remote-download verification passed both checksum layers, safe archive-member
 validation, direct-asset comparison, tag resolution, manifest validation and
 byte-identical formal-package reconstruction from the downloaded evidence.
 
+The first r6 invocation failed at the pre-output overlap gate and wrote only a
+sibling launcher log/exit status; it did not initialize the formal output,
+start BenchExec or run a task. The cause was Bash parsing `$10`–`$15` as `$1`
+followed by a digit. Code `16253c29cc6566c67c5acee9149d34c2493a0f0c`
+changes all six references to `${10}`–`${15}` and adds a regression assertion
+that rejects any unbraced multi-digit positional parameter. Formal inputs,
+limits, repetitions and classification are unchanged. A corrected r7
+preregistration release must be published and remotely verified before retry.
+
 ## Dataset v1 publication audit and probe
 
 Apply the outcome-independent publication license audit:

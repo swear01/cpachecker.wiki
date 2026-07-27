@@ -124,6 +124,10 @@ foreign load is an operational prerequisite. No formal result exists yet. The pr
 `hard-case-dataset-v2-formal-prereg-r6-20260727` was published and remotely
 verified before either repetition; archive SHA-256
 `e0a5421ff9cdc5147ce035e3df4dfbff201925ed4781ee712c8d7e8ef02ea590`.
+Its first launch failed closed before output initialization because Bash
+misparsed unbraced arguments 10–15; zero formal tasks ran. Corrected code
+`16253c29cc6566c67c5acee9149d34c2493a0f0c` leaves the formal manifest and
+protocol unchanged. The r7 preregistration release and execution are pending.
 
 ## Hard-case dataset v1
 
