@@ -78,8 +78,11 @@ Formal execution remains pending. The first r6 launch was rejected before
 output initialization: Bash interpreted unbraced positional parameters
 `$10`–`$15` as `$1` plus a digit, so no BenchExec process or formal task
 started. Code `16253c29cc6566c67c5acee9149d34c2493a0f0c` corrects those references
-without changing any frozen input, limit, repetition or acceptance rule. The
-corrected r7 preregistration release remains pending.
+without changing any frozen input, limit, repetition or acceptance rule. The corrected r7 preregistration release
+`hard-case-dataset-v2-formal-prereg-r7-20260727` was published and remotely
+verified before retry; archive SHA-256
+`64fdf34992b5cec6577d425eb98d4a51a2775705ed52493377de437b1520854d`.
+Formal execution remains pending.
 
 ## Baseline-v1 `r4` candidates
 

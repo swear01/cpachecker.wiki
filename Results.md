@@ -127,7 +127,10 @@ verified before either repetition; archive SHA-256
 Its first launch failed closed before output initialization because Bash
 misparsed unbraced arguments 10–15; zero formal tasks ran. Corrected code
 `16253c29cc6566c67c5acee9149d34c2493a0f0c` leaves the formal manifest and
-protocol unchanged. The r7 preregistration release and execution are pending.
+protocol unchanged. The r7 preregistration release `hard-case-dataset-v2-formal-prereg-r7-20260727`
+is published and remotely verified; archive SHA-256
+`64fdf34992b5cec6577d425eb98d4a51a2775705ed52493377de437b1520854d`.
+Execution remains pending.
 
 ## Hard-case dataset v1
 

@@ -246,8 +246,14 @@ start BenchExec or run a task. The cause was Bash parsing `$10`–`$15` as `$1`
 followed by a digit. Code `16253c29cc6566c67c5acee9149d34c2493a0f0c`
 changes all six references to `${10}`–`${15}` and adds a regression assertion
 that rejects any unbraced multi-digit positional parameter. Formal inputs,
-limits, repetitions and classification are unchanged. A corrected r7
-preregistration release must be published and remotely verified before retry.
+limits, repetitions and classification are unchanged. The corrected release
+`hard-case-dataset-v2-formal-prereg-r7-20260727` was published from code
+`16253c29cc6566c67c5acee9149d34c2493a0f0c` and preregistration Wiki
+`5adb3382f8fa5f9fc35affe0c99288a9fb012391`, then remotely verified before
+retry. Archive SHA-256 is
+`64fdf34992b5cec6577d425eb98d4a51a2775705ed52493377de437b1520854d`;
+outer `SHA256SUMS` is
+`07c5afbc52c33771ffadd5ef6d10f91aa1e45c44fd5139220037a24adec1f942`.
 
 ## Dataset v1 publication audit and probe
 
