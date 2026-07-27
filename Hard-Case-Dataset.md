@@ -82,7 +82,10 @@ without changing any frozen input, limit, repetition or acceptance rule. The cor
 `hard-case-dataset-v2-formal-prereg-r7-20260727` was published and remotely
 verified before retry; archive SHA-256
 `64fdf34992b5cec6577d425eb98d4a51a2775705ed52493377de437b1520854d`.
-Formal execution remains pending.
+The first corrected execution attempt started two tasks, then was intentionally
+stopped and rejected because startup/process provenance showed a persistent
+unrelated process on the experimental P-cores. Its XML is marked incomplete;
+no partial outcome is accepted or used. A clean full rerun remains pending.
 
 ## Baseline-v1 `r4` candidates
 

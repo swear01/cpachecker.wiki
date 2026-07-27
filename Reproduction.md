@@ -255,6 +255,17 @@ retry. Archive SHA-256 is
 outer `SHA256SUMS` is
 `07c5afbc52c33771ffadd5ef6d10f91aa1e45c44fd5139220037a24adec1f942`.
 
+The first corrected launch passed cgroup, runtime, build and machine preflight,
+but startup monitoring showed an unrelated process persistently scheduled on
+the P-core set. It was stopped after two tasks started. Exit 130 teardown
+cleanly stopped the monitor, reverified research/runtime closure, captured the
+after-state and wrote artifact manifest
+`385d369692fa7ed31b753a234d9d150a14ef4586d6583f0157556538450183a6`.
+The result XML is incomplete and excluded. Before rerun, the unrelated user
+slice must be stopped or temporarily restricted to E-cores 16–31; the full
+270-task repetition restarts from an empty output and consumes no partial
+outcome.
+
 ## Dataset v1 publication audit and probe
 
 Apply the outcome-independent publication license audit:

@@ -130,7 +130,13 @@ misparsed unbraced arguments 10–15; zero formal tasks ran. Corrected code
 protocol unchanged. The r7 preregistration release `hard-case-dataset-v2-formal-prereg-r7-20260727`
 is published and remotely verified; archive SHA-256
 `64fdf34992b5cec6577d425eb98d4a51a2775705ed52493377de437b1520854d`.
-Execution remains pending.
+The first corrected attempt was intentionally interrupted with exit 130 after
+two tasks started because startup provenance showed persistent unrelated
+P-core load. The 270-row XML has `error="incomplete"` and no end time; it and
+all partial outcomes are excluded. Failure capture completed, with artifact
+manifest SHA-256
+`385d369692fa7ed31b753a234d9d150a14ef4586d6583f0157556538450183a6`.
+A clean full rerun remains pending.
 
 ## Hard-case dataset v1
 
