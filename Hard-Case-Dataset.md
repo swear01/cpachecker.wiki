@@ -37,11 +37,22 @@ algorithm only to the frozen 107-task Cthulhu manifest with fixed target order
 | Athena | 53 | `477374a2bbab9fd8559e1945e6781b5484e26afec7808266332423c1db9cddd6` |
 | Valkyrie | 54 | `6c5e9d46d83f9cb644cc37d9651511102cc27ce539bed7024e8b14f1698aae29` |
 
-The effective plan is 160 tasks on Athena and 160 on Valkyrie. The executable
-validator recomputes the reroute and rejects overlap, omission, changed rows
-or changed provenance. Original r3 and reroute runs use distinct runner
-commits, output directories and BenchExec names. Each survivor remains bound
-to the host that actually performed its Phase-A run.
+The original Valkyrie 106-task shard and its 54-task r4 reroute completed,
+producing 91 and 45 survivors. Athena rebooted after 24/107 and 57/107 rows in
+two attempts at its original shard; both partial measurements are excluded,
+and the 53-task r4 Athena reroute was not launched there. r5 therefore merges
+the frozen Athena 107-task and 53-task manifests in parent order, without
+reading either partial result:
+
+| r5 recovery host | Tasks | Manifest SHA-256 | Status |
+|---|---:|---|---|
+| Valkyrie | 160 | `59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04` | Frozen locally; preregistration and execution pending |
+
+Thus all 320 source tasks remain covered exactly once by three final
+Valkyrie packages: accepted original 106, accepted reroute 54, and pending
+recovery 160. The executable validators reject overlap, omission, changed
+rows, order or provenance. See [Results](Results#hard-case-dataset-v2-phase-a-discovery-in-progress)
+for accepted and partial evidence hashes.
 
 Phase A runs each task once with stock `svcomp27`, 120 CPU seconds, 130 hard-CPU seconds, 140 wall seconds, 15 GB and four cores. It fails closed if CPU or wall metrics are absent or unparsable. UNKNOWN survives only when BenchExec explicitly reports `unknown` as its status or category; an unrecognized fallback enters verifier-failure quarantine. It emits the five strata plus a hashed survivor manifest. Each survivor's two later 900-second stock repetitions remain on its Phase-A host. No augmented result participates in difference, shard or survivor selection.
 

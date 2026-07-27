@@ -117,10 +117,30 @@ scripts/vguide/dataset.py validate-reroute \
 ```
 
 Use r3 code `99bc3800cce4da16ec0cbf108af6197595a54ff3` for the
-original Athena and Valkyrie shards. Use r4 code
-`9701fce2b28672ba6da91ea2b1b10df3f715d6ba` only for the two reroute
-manifests. Run each pinned Phase-A manifest once in a distinct output
-directory:
+original shards and r4 code
+`9701fce2b28672ba6da91ea2b1b10df3f715d6ba` only for the two Cthulhu
+reroute manifests. Athena's two original-shard attempts were interrupted by
+reboots and are not reused. Generate and independently validate the
+outcome-independent r5 recovery with code
+`9c8776e1c3493e3153a7d0b0fc036a915b4b2679`:
+
+```bash
+scripts/vguide/dataset.py athena-recovery \
+  --athena-manifest /path/to/r3/candidate-manifest-athena.json \
+  --athena-reroute-manifest /path/to/r4/candidate-manifest-athena.json \
+  --sv-benchmarks "$WORK/sv-benchmarks" \
+  --output-dir /path/to/r5-athena-recovery
+scripts/vguide/dataset.py validate-athena-recovery \
+  --athena-manifest /path/to/r3/candidate-manifest-athena.json \
+  --athena-reroute-manifest /path/to/r4/candidate-manifest-athena.json \
+  --manifest /path/to/r5-athena-recovery/candidate-manifest-valkyrie.json \
+  --sv-benchmarks "$WORK/sv-benchmarks"
+```
+
+The only valid r5 output is the Valkyrie-only 160-task manifest
+`59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04`.
+It remains pending release preregistration and execution. Run each pinned
+Phase-A manifest once in a distinct output directory:
 
 ```bash
 env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
@@ -154,39 +174,18 @@ manifest without replacing the original nonzero exit status.
 
 ### Phase-A host launch notes
 
-The first launch audit accepted zero measurements. Athena's frozen
-`python3 -m benchexec.benchexec --container` attachment was denied by Ubuntu's
-AppArmor user-namespace restriction. An administrator may open only the
-measurement window without rebooting:
+The accepted original 106-task and r4 reroute 54-task packages both ran on
+Valkyrie and produced 91 and 45 survivors. Athena rebooted during two attempts
+after 24/107 and 57/107 complete rows; both are evidence only and never enter
+survivor selection. The r5 160-task recovery has not yet run. Once it
+completes, all three final accepted Phase-A packages will have run on
+Valkyrie. Exact accepted and partial hashes are centralized in
+[Results](Results#hard-case-dataset-v2-phase-a-discovery-in-progress).
 
-```bash
-sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-```
-
-Before rerunning, verify the pinned container and cgroup paths:
-
-```bash
-env -i HOME=/home/benchexec LANG=C.UTF-8 LC_ALL=C.UTF-8 PATH=/usr/bin:/bin \
-  PYTHONPATH=/var/tmp/swear01-cpachecker-paper/benchexec \
-  /usr/bin/python3 -m benchexec.containerexecutor \
-  --read-only-dir / /usr/bin/true
-systemd-run --user --quiet --scope --slice=benchexec -p Delegate=yes \
-  taskset -c 0,2,4,6,8,10,12,14 \
-  env PYTHONPATH=/var/tmp/swear01-cpachecker-paper/benchexec \
-  /usr/bin/python3 -m benchexec.check_cgroups --no-thread
-```
-
-Restore the host after measurement with
-`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1`.
-
-Valkyrie's incomplete attempt observed `+373` package-throttle events,
-`+1554 ms` throttling and `+11` swap-in pages while the benchmark cgroup had
-no swap, OOM or memory pressure. The project owner approved treating these
-small host-level deltas as disclosed provenance instead of requiring
-swap-off or turbo changes. This revision was frozen before any accepted
-Phase-A measurement. Container isolation, P-core cgroups, complete results
-and outcome checks remain mandatory. Incomplete attempts remain evidence
-only and never enter survivor selection.
+Package thermal-throttle and kernel swap-I/O deltas are disclosed provenance
+warnings rather than acceptance failures. Container isolation, P-core
+cgroups, complete results, parseable CPU/wall metrics, correctness checks and
+host/manifest authentication remain mandatory.
 
 ## Dataset v1 publication audit and probe
 

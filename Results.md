@@ -49,6 +49,43 @@ Official V2 witness validation confirmed 317 of the 498 correct stock results an
 
 Raw result SHA-256: `ea91fe308a801d8735cd03506be8beb7dcc64d17efde19b17b426c01d687a469`. Raw artifact aggregate: `1b873493b0770a194465b99dadaa2e70e45f2c50917c9bd30101f92db26c0ccb` (712 files). Validation-audit aggregate: `404e425668da42f337222264b6f6a98b4ad081307dd78dc2e0b76bdffcdc5283` (165 files). The checksummed evidence archives are published in the [baseline-v1 r4 prerelease](https://github.com/swear01/cpachecker/releases/tag/baseline-v1-20260722-r4-evidence).
 
+## Hard-case dataset v2 Phase-A discovery (in progress)
+
+Two complete Phase-A packages are accepted. The final recovery plan places all
+three complete packages on Valkyrie, but the third package remains pending and
+must not be reported as measured.
+
+| Package | Status | Tasks → survivors | Raw XML SHA-256 | Survivor manifest SHA-256 | Artifact manifest SHA-256 / aggregate |
+|---|---|---:|---|---|---|
+| r3 original Valkyrie | accepted after authenticated r4 postprocessing | 106 → 91 | `c4e8b1d3d375c35f666f8b31c34ad7381be7119016071f739a873d817bcddca1` | `95e59919dbabe5c9a3e6de18b459214be7c849840191455b08794b91fb299b77` | `fb4b97b0f1bedc33e303ad5141b5f06a0151937eb1a9f4b542243e0ccd2ae8ad` / `e403b5e9a1efab6011295deeae69e088884146b4739f07c6856d7e10bd5f8a0f` |
+| r4 Cthulhu reroute to Valkyrie | accepted | 54 → 45 | `3b0ba3c391523935f9470e2cadad2709c9249322ed25f70669c291d77c8ba6c3` | `21635e3fe3ad5ae80b4be4e7801cd400b88284aff1ce358ffd1a9c970e82da2b` | `306edd46a84d91927cf1327f15ed7bfdea719618a2b524d6ec4801c3a84be686` / `0876365c05b4689e01dedd3faa7402055be7a49bc79478966cf22ad19ccf4a92` |
+| r5 Athena recovery on Valkyrie | **not yet preregistered or run** | 160 → pending | — | — | — |
+
+The r3 runner completed all 106 tasks but exited during its obsolete
+official-only XML lookup. Exact r4 code then authenticated the single raw XML
+hostname, CLI host and frozen manifest and wrote explicit postprocessing
+provenance; the raw result was not rerun or changed. Its summary SHA-256 is
+`6a9a67b4e861c48269d4b869192a46901115771fa963a9d21358340bd08f1e82`.
+The native r4 summary SHA-256 is
+`66929abd3df3e8ed499751123fe079c9c78428d68ef4cb6f41870867fd09fc7a`.
+
+Athena rebooted during two attempts at its original 107-task shard. The first
+has 24 complete rows and partial raw XML SHA-256
+`07e7a8b0695d71b95edbec5a709bad828cd842e68b234592d8b3b413028dd98b`;
+the second has 57 complete rows and partial raw XML SHA-256
+`294e29e77c2face70c53a273ed07604f56e7f554f969cb4f102476ed38bfe0f5`.
+Neither reached after-state, artifact-manifest or summary generation. Both are
+excluded from survivor selection, and the r4 Athena 53-task reroute was never
+launched there.
+
+r5 instead merges the two frozen Athena inputs, 107 + 53, without reading any
+partial result. Its outcome-independent Valkyrie-only manifest is
+`59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04`;
+release preregistration and execution are still pending. Thermal-throttle and
+swap-I/O deltas in complete runs are retained as warnings, not acceptance
+failures; complete metrics, container/cgroup isolation, result correctness and
+host/manifest authentication remain mandatory.
+
 ## Hard-case dataset v1
 
 Two complete repetitions of the frozen 391-task candidate screen produced:
