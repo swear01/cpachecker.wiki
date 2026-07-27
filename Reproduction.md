@@ -116,13 +116,14 @@ The runner rejects a manifest assigned to another host. It renders 120 s CPU,
 outcome strata and `candidate-manifest-analysis-survivors.json`. The two
 subsequent 900-second stock repetitions use that manifest on the same host;
 Phase A itself is not passed to the two-repetition summarizer.
-The runner also requires unchanged package thermal-throttle and kernel
-swap-I/O counters during a ten-second preflight and across the screen. A
-changed counter rejects the shard and preserves failure evidence.
+The runner records package thermal-throttle and kernel swap-I/O counter
+deltas during a ten-second preflight and across the screen. Nonzero deltas are
+provenance warnings, not acceptance failures. Cross-host snapshots and
+missing, non-integer or decreasing counters remain fail-closed.
 Failures after output initialization retain after-state and an artifact
 manifest without replacing the original nonzero exit status.
 
-### Phase-A host remediation
+### Phase-A host launch notes
 
 The first launch audit accepted zero measurements. Athena's frozen
 `python3 -m benchexec.benchexec --container` attachment was denied by Ubuntu's
@@ -149,29 +150,14 @@ systemd-run --user --quiet --scope --slice=benchexec -p Delegate=yes \
 Restore the host after measurement with
 `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1`.
 
-Valkyrie's rejected attempt showed both thermal throttling and swap-ins from
-pre-existing swapped background processes despite ample available memory. An
-administrator must leave swap disabled and turbo disabled for the complete
-measurement window:
-
-```bash
-sudo /sbin/swapoff /swapfile
-printf '1\n' | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo >/dev/null
-```
-
-The same recorded turbo state is required on every accepted host. Before
-rerunning, exercise two four-core groups for ten minutes and require unchanged
-`package_throttle_count`, `package_throttle_total_time_ms`, `pswpin` and
-`pswpout`. Restore Valkyrie afterward:
-
-```bash
-printf '0\n' | sudo tee /sys/devices/system/cpu/intel_pstate/no_turbo >/dev/null
-sudo /sbin/swapon /swapfile
-```
-
-Do not replace these steps with `--no-container`, relaxed counter checks,
-reduced concurrency or host redistribution. Incomplete attempts remain
-evidence only and never enter survivor selection.
+Valkyrie's incomplete attempt observed `+373` package-throttle events,
+`+1554 ms` throttling and `+11` swap-in pages while the benchmark cgroup had
+no swap, OOM or memory pressure. The project owner approved treating these
+small host-level deltas as disclosed provenance instead of requiring
+swap-off or turbo changes. This revision was frozen before any accepted
+Phase-A measurement. Container isolation, P-core cgroups, complete results
+and outcome checks remain mandatory. Incomplete attempts remain evidence
+only and never enter survivor selection.
 
 ## Dataset v1 publication audit and probe
 

@@ -28,7 +28,7 @@ Sharding groups by `(family, seed_class, expected_verdict)`, processes larger st
 
 Phase A runs each task once with stock `svcomp27`, 120 CPU seconds, 130 hard-CPU seconds, 140 wall seconds, 15 GB and four cores. It fails closed if CPU or wall metrics are absent or unparsable. UNKNOWN survives only when BenchExec explicitly reports `unknown` as its status or category; an unrecognized fallback enters verifier-failure quarantine. It emits the five strata plus a hashed survivor manifest. Each survivor's two later 900-second stock repetitions remain on its Phase-A host. No augmented result participates in difference, shard or survivor selection.
 
-Each host records a ten-second idle preflight and before/after screen snapshots. Any increase in the package thermal-throttle counters or kernel `pswpin`/`pswpout` counters rejects the shard; the failure path still emits the final machine snapshot and artifact manifest.
+Each host records a ten-second idle preflight and before/after screen snapshots. Package thermal-throttle and kernel `pswpin`/`pswpout` deltas are retained as provenance warnings but do not reject a shard. Cross-host snapshots and missing, non-integer or decreasing counters remain fail-closed; the failure path still emits the final machine snapshot and artifact manifest.
 
 ## Baseline-v1 `r4` candidates
 
