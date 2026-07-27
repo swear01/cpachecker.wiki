@@ -228,9 +228,17 @@ rejected.
 The cooperative P-core lock excludes only another compliant VGuide runner.
 The 60-second process monitor is record-only provenance and cannot guarantee
 or certify exclusive CPU use. A dedicated Valkyrie host with no foreign load
-is therefore an operational prerequisite. The formal measurement has not
-been executed, and the r6 preregistration release has not been published;
-neither status may be inferred from the completed local freeze.
+is therefore an operational prerequisite. The formal measurement has not been executed. The preregistration release
+`hard-case-dataset-v2-formal-prereg-r6-20260727` was published from code
+`45398816634b556c6280b29a4cdf72762347afb9` and preregistration Wiki
+`09b9d924f71d6c3042b30c0f8d8a6439011d8487` before either repetition. Its
+deterministic archive is
+`e0a5421ff9cdc5147ce035e3df4dfbff201925ed4781ee712c8d7e8ef02ea590`;
+outer `SHA256SUMS` is
+`887de28b6cb787c31a8f6062b233a55f135ed81f289c74a41702fe5fb6d125bb`.
+Remote-download verification passed both checksum layers, safe archive-member
+validation, direct-asset comparison, tag resolution, manifest validation and
+byte-identical formal-package reconstruction from the downloaded evidence.
 
 ## Dataset v1 publication audit and probe
 

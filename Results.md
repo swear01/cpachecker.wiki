@@ -120,8 +120,10 @@ formal package, build/runtime dependencies, semantic CPAchecker JAR and saved
 runner scripts. It schedules two sequential repetitions at 900 s CPU, 910 s
 hard-CPU and 920 s wall time. Its process monitor records possible
 interference but does not guarantee exclusivity; a dedicated host with no
-foreign load is an operational prerequisite. No formal result exists yet,
-and no r6 preregistration release has been published.
+foreign load is an operational prerequisite. No formal result exists yet. The preregistration release
+`hard-case-dataset-v2-formal-prereg-r6-20260727` was published and remotely
+verified before either repetition; archive SHA-256
+`e0a5421ff9cdc5147ce035e3df4dfbff201925ed4781ee712c8d7e8ef02ea590`.
 
 ## Hard-case dataset v1
 

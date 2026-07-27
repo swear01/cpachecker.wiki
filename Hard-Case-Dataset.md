@@ -70,9 +70,11 @@ Its self-contained package has artifact-manifest SHA-256
 and aggregate
 `6c4592e158e037179d431f161c87cb494c7a22b00a9774d689ebe9b94b58f14c`.
 Code `45398816634b556c6280b29a4cdf72762347afb9` freezes the runner for two
-sequential 900 s CPU / 910 s hard-CPU / 920 s wall repetitions. This is an
-input and protocol freeze only: formal execution and the preregistration
-release remain pending.
+sequential 900 s CPU / 910 s hard-CPU / 920 s wall repetitions. The preregistration release
+`hard-case-dataset-v2-formal-prereg-r6-20260727` was published and remotely
+verified before formal execution; its deterministic archive SHA-256 is
+`e0a5421ff9cdc5147ce035e3df4dfbff201925ed4781ee712c8d7e8ef02ea590`.
+Formal execution remains pending.
 
 ## Baseline-v1 `r4` candidates
 
