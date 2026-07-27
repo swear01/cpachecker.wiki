@@ -175,13 +175,20 @@ manifest without replacing the original nonzero exit status.
 
 ### Phase-A host launch notes
 
-The accepted original 106-task and r4 reroute 54-task packages both ran on
-Valkyrie and produced 91 and 45 survivors. Athena rebooted during two attempts
-after 24/107 and 57/107 complete rows; both are evidence only and never enter
-survivor selection. The r5 160-task recovery has not yet run. Once it
-completes, all three final accepted Phase-A packages will have run on
-Valkyrie. Exact accepted and partial hashes are centralized in
-[Results](Results#hard-case-dataset-v2-phase-a-discovery-in-progress).
+The accepted original 106-task, r4 reroute 54-task and r5 recovery 160-task
+packages all ran on Valkyrie and produced 91, 45 and 134 survivors: 270 total.
+Athena rebooted during two attempts after 24/107 and 57/107 complete rows;
+both are evidence only and never enter survivor selection. Exact accepted and
+partial hashes are centralized in
+[Results](Results#hard-case-dataset-v2-phase-a-discovery-complete).
+
+The r5 run output's `provenance/candidate-manifest.json` is a provenance copy,
+not a standalone input bundle: its relative
+`corpus/properties/unreach-call.prp` was not copied beside it. Use the released
+preregistered input, which includes that relative property copy, for reruns.
+The raw XML and the summary survivor bundle (including
+`summary/corpus/properties/unreach-call.prp`) remain independently verifiable;
+this packaging caveat does not alter classification or survivor selection.
 
 Package thermal-throttle and kernel swap-I/O deltas are disclosed provenance
 warnings rather than acceptance failures. Container isolation, P-core

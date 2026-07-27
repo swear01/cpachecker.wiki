@@ -49,17 +49,16 @@ Official V2 witness validation confirmed 317 of the 498 correct stock results an
 
 Raw result SHA-256: `ea91fe308a801d8735cd03506be8beb7dcc64d17efde19b17b426c01d687a469`. Raw artifact aggregate: `1b873493b0770a194465b99dadaa2e70e45f2c50917c9bd30101f92db26c0ccb` (712 files). Validation-audit aggregate: `404e425668da42f337222264b6f6a98b4ad081307dd78dc2e0b76bdffcdc5283` (165 files). The checksummed evidence archives are published in the [baseline-v1 r4 prerelease](https://github.com/swear01/cpachecker/releases/tag/baseline-v1-20260722-r4-evidence).
 
-## Hard-case dataset v2 Phase-A discovery (in progress)
+## Hard-case dataset v2 Phase-A discovery (complete)
 
-Two complete Phase-A packages are accepted. The final recovery plan places all
-three complete packages on Valkyrie, but the third package remains pending and
-must not be reported as measured.
+All three complete Phase-A packages are accepted on Valkyrie. They cover all
+320 preregistered tasks exactly once and produce 270 survivors.
 
 | Package | Status | Tasks → survivors | Raw XML SHA-256 | Survivor manifest SHA-256 | Artifact manifest SHA-256 / aggregate |
 |---|---|---:|---|---|---|
 | r3 original Valkyrie | accepted after authenticated r4 postprocessing | 106 → 91 | `c4e8b1d3d375c35f666f8b31c34ad7381be7119016071f739a873d817bcddca1` | `95e59919dbabe5c9a3e6de18b459214be7c849840191455b08794b91fb299b77` | `fb4b97b0f1bedc33e303ad5141b5f06a0151937eb1a9f4b542243e0ccd2ae8ad` / `e403b5e9a1efab6011295deeae69e088884146b4739f07c6856d7e10bd5f8a0f` |
 | r4 Cthulhu reroute to Valkyrie | accepted | 54 → 45 | `3b0ba3c391523935f9470e2cadad2709c9249322ed25f70669c291d77c8ba6c3` | `21635e3fe3ad5ae80b4be4e7801cd400b88284aff1ce358ffd1a9c970e82da2b` | `306edd46a84d91927cf1327f15ed7bfdea719618a2b524d6ec4801c3a84be686` / `0876365c05b4689e01dedd3faa7402055be7a49bc79478966cf22ad19ccf4a92` |
-| r5 Athena recovery on Valkyrie | **preregistered; not yet run** | 160 → pending | — | — | — |
+| r5 Athena recovery on Valkyrie | accepted | 160 → 134 | `bfb0d1182a8e0797a6507b03942eb7f4fa3508931e5be84d70ca515e09d64ab2` | `235a4f5c70aa9322197329a572ea21af12ec36758e3afedb69fc8931ea27a628` | `151bb100c2446a01e19730a7d335e30fdc781e2c18ab11d067e64a661588c719` / `2623bd5aa145a850fb688107e810cd787fd85ed9f539c7d6767c91205a426fde` |
 
 The r3 runner completed all 106 tasks but exited during its obsolete
 official-only XML lookup. Exact r4 code then authenticated the single raw XML
@@ -86,8 +85,20 @@ was published and remotely verified before execution; archive SHA-256 is
 `d985a3e28c09da5727995fcd1dd0837a1161b7db7abf01085c5e29ee3a17b262`
 and outer `SHA256SUMS` SHA-256 is
 `afdd7e5ad2a59e2277eca303972c03e4233045919659b5a71a1c0ce550e3075e`.
-Execution remains pending. Thermal-throttle and swap-I/O deltas in complete
-runs are retained as warnings, not acceptance failures; complete metrics,
+The accepted r5 screen classified 134 analysis survivors, 16 correct-fast and
+10 verifier-failure results, with zero wrong or infrastructure failures. Its
+summary SHA-256 is
+`5a177e431fccfe7b9d4bf2f6d72d985eeba5ec5d07d4fb8bd0addfbf2905f935`.
+The recorded warning deltas are +19,557 package thermal-throttle events,
++63,678 ms package throttling time and +64 swap-in pages.
+
+The artifact manifest is valid evidence for the captured files, but its
+`provenance/candidate-manifest.json` copy is not a standalone input bundle
+because the referenced relative property copy is absent beside it. The
+released preregistered input contains that property, and the raw XML and
+summary survivor bundle are verifiable. This is a packaging caveat only; it
+does not alter classification or survivor selection. Thermal-throttle and
+swap-I/O deltas remain warnings, not acceptance failures; complete metrics,
 container/cgroup isolation, result correctness and host/manifest
 authentication remain mandatory.
 

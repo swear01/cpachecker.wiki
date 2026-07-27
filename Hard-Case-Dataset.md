@@ -46,12 +46,13 @@ reading either partial result:
 
 | r5 recovery host | Tasks | Manifest SHA-256 | Status |
 |---|---:|---|---|
-| Valkyrie | 160 | `59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04` | [r5 preregistration](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-prereg-r5-20260727) published; execution pending |
+| Valkyrie | 160 | `59681ac7dbbf177ae6a4ce3cfd3bd5e5b45d57658c1d6ed467c74e1cd4f60f04` | accepted: 134 survivors |
 
 Thus all 320 source tasks remain covered exactly once by three final
-Valkyrie packages: accepted original 106, accepted reroute 54, and pending
-recovery 160. The executable validators reject overlap, omission, changed
-rows, order or provenance. See [Results](Results#hard-case-dataset-v2-phase-a-discovery-in-progress)
+Valkyrie packages: accepted original 106, accepted reroute 54, and accepted
+recovery 160. They yield 270 survivors total. The executable validators reject
+overlap, omission, changed rows, order or provenance. See
+[Results](Results#hard-case-dataset-v2-phase-a-discovery-complete)
 for accepted and partial evidence hashes.
 
 Phase A runs each task once with stock `svcomp27`, 120 CPU seconds, 130 hard-CPU seconds, 140 wall seconds, 15 GB and four cores. It fails closed if CPU or wall metrics are absent or unparsable. UNKNOWN survives only when BenchExec explicitly reports `unknown` as its status or category; an unrecognized fallback enters verifier-failure quarantine. It emits the five strata plus a hashed survivor manifest. Each survivor's two later 900-second stock repetitions remain on its Phase-A host. No augmented result participates in difference, shard or survivor selection.
