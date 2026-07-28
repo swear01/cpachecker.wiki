@@ -207,5 +207,4 @@ row to its source result.
 | Deterministic archive | `a541027c02b05d854e211f735d1ac958cb313dc4b10b2527a3709f9611ff8ba8` |
 | Outer `SHA256SUMS` | `8341646327e34547193562fd9f34f2f057ee7ea2b052890b9cd084efec33980d` |
 
-The release and remote-download verification must precede the first cap-16
-launch. At preregistration publication, zero cap-16 tasks have been measured.
+The r1 release was remotely verified, but a launch audit then found that the archive omitted sourced `run-stock-formal-dataset.sh` and the runtime closure pinned Valkyrie Python 3.10 instead of Athena Python 3.12. r1 is immutable failed preregistration evidence; zero cap-16 tasks ran. A corrected r2 release and remote verification must precede the first launch.
