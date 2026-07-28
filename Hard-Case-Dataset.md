@@ -270,3 +270,11 @@ The independent remote audit again reproduced Athena's selected inventory `9b217
 The r2 invocation then applied only the authenticated restore transaction: the 50-row primary is canonical, the zero-row rerun is quarantined, and the exact selection ledger is present. It failed closed before creating the recovered attempt marker because the pre-reboot and post-reboot machine snapshots reported `memory_bytes` as `134795411456` and `134795423744`, a 12,288-byte Linux `MemTotal` difference. All other fixed machine identity fields matched.
 
 Invocation ID `a927a9b7627a4f8b862d9776e2597572` exited 1. No taint, repetition plan, summary, completion sentinel, replacement scope or new benchmark task exists. The restore transaction is valid and idempotent; r2 remains immutable failed recovery evidence. A minimal r3 must stop treating reboot-dependent `MemTotal` as fixed machine identity, retain the remaining hardware/runtime identity and reboot/process proof, and be published and freshly verified before reentry.
+
+### Recovery r3 preregistration
+
+Branch `research/hard-case-dataset-v2-cap16-formal-recovery-r3-20260728` at `9b79494439b4215e7e5223b02e252986e049cd29` removes only `memory_bytes` from the recovered snapshot equality check. It continues to require exact hostname, platform, kernel, CPU model, online CPUs, allowed physical P-cores and Java identity, plus the existing reboot, process-death, inventory and replacement-set authentication. No tolerance or compatibility option was added.
+
+The 65-test suite passes with two environment-gated skips, including the exact Athena 12,288-byte difference, arbitrary larger `MemTotal` differences, and adversarial changes to every retained identity field. Python compilation, Bash syntax, diff checks and independent review pass.
+
+Patched read-only preflight on Athena validated the durable r2 selection ledger twice, preserved the formal output inventory, and derived all 174 remaining tasks as `interrupted_incomplete`. Result evidence SHA-256 is `67b3f98f73338e35ec22410f880f62fed918b51fe63e0f042f23545cbd3eb535`. No recovered marker, taint, plan or benchmark launch occurred. An immutable r3 release and fresh remote verification are still required before reentry.
