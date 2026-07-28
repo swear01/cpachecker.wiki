@@ -395,3 +395,6 @@ Before launch, download `hard-case-dataset-v2-cap16-prereg-r2-20260728` and veri
 ### Cap-16 r2 first-invocation rejection
 
 The first r2 invocation at 2026-07-28 12:42:42 Asia/Taipei exited 1 during pre-output manifest validation: the shared Athena SV-Benchmarks sparse checkout had no materialized `c/array-cav19/array_doub_access_init_const.yml`. No output directory was created and zero benchmark tasks ran. The release, manifest and outcome rules remain unchanged. A retry must use a new isolated checkout at the same SV-Benchmarks commit, materialize every task/source/license/property declared by the frozen manifest, validate it before launch, and preserve the failed launcher log as evidence.
+
+
+Before r2 retry, isolated checkout `/var/tmp/swear01-cpachecker-paper/sv-benchmarks-cap16-athena-r2-20260728` at the same frozen commit materialized 530 manifest/YAML paths and two license-symlink targets. Every relevant Git object, non-skip-worktree path, parent manifest, Athena shard and runtime closure passed. Evidence inventory SHA-256 is `2fb43034020d5600a731b033ada030267c0e4534745bcfbf8f58c8c4bbc3bf13`; evidence `SHA256SUMS` SHA-256 is `4946739edf2ebf035bc592fca5c7bab84a9b303f53c23d2790f79de81b649357`. Retry had not started at this publication.
