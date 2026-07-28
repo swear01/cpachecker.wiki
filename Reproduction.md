@@ -390,3 +390,8 @@ Before launch, download `hard-case-dataset-v2-cap16-prereg-r2-20260728` and veri
 ### Cap-16 r1 preregistration rejection
 
 `hard-case-dataset-v2-cap16-prereg-r1-20260728` passed archive and manifest verification but was rejected by the pre-launch audit before any task: the archive omitted the sourced `run-stock-formal-dataset.sh`, and the runner inherited Valkyrie Python 3.10 closure pins while Athena provides Python 3.12. Do not launch r1. Corrected r2 must include every sourced script, pin the measured Athena runtime closure, and pass remote hardware preflight before measurement.
+
+
+### Cap-16 r2 first-invocation rejection
+
+The first r2 invocation at 2026-07-28 12:42:42 Asia/Taipei exited 1 during pre-output manifest validation: the shared Athena SV-Benchmarks sparse checkout had no materialized `c/array-cav19/array_doub_access_init_const.yml`. No output directory was created and zero benchmark tasks ran. The release, manifest and outcome rules remain unchanged. A retry must use a new isolated checkout at the same SV-Benchmarks commit, materialize every task/source/license/property declared by the frozen manifest, validate it before launch, and preserve the failed launcher log as evidence.
