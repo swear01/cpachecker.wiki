@@ -158,8 +158,16 @@ an over-sanitized environment omitted the user D-Bus address required by
 Attempt 2 retained the sanitized environment while explicitly restoring only
 `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`. It passed runtime/cgroup
 closure, the pinned build, stable machine preflight and the ten-sample load
-gate, then began repetition 1 at 2026-07-28 10:27:23 Asia/Taipei. Results are
-not yet available.
+gate, then began repetition 1 at 2026-07-28 10:27:23 Asia/Taipei. Repetition 1
+completed all 270 primary rows and an exact 18-case replacement with zero
+replacement taints. During repetition 2, the E-core monitor exited after an
+uncaught `ProcessLookupError` while a `/proc` entry disappeared; BenchExec
+continued until the run was stopped fail-closed. The preserved XML has 17
+complete rows: 13 execution intervals are wholly before the last authenticated
+monitor sample, two cross it and two completed after it. No repetition-2 row
+is accepted until r9 authenticates the covered subset and reruns every
+uncovered or incomplete task. The 146-file failure tree aggregate is
+`5d36fc0fe6a867ec93b8bb437ede510c26279e66029de22dd68625ed8eacdf2c`.
 
 ## Hard-case dataset v1
 

@@ -232,7 +232,7 @@ CPU deltas by process and observes P-core logical CPUs 0–15. The preregistered
 contention threshold is at least 50% of one CPU equivalent for 10 consecutive
 seconds by one foreign process. Launch waits until ten samples exist and the
 latest has no sustained contender; smaller or shorter background activity
-does not block the experiment. The formal measurement has not been executed. The preregistration release
+does not block the experiment. The preregistration release
 `hard-case-dataset-v2-formal-prereg-r6-20260727` was published from code
 `45398816634b556c6280b29a4cdf72762347afb9` and preregistration Wiki
 `09b9d924f71d6c3042b30c0f8d8a6439011d8487` before either repetition. Its
@@ -287,8 +287,7 @@ subset definition containing exactly its declared tasks. A completed but
 contaminated replacement is retained as evidence and rerun from a new
 directory; earlier completed cases remain valid. `row-provenance.json` binds
 every accepted row to its primary or replacement result hash and reason.
-Result artifacts cannot be reused across repetitions. r8 has not yet been
-executed. It was preregistered from code
+Result artifacts cannot be reused across repetitions. r8 was preregistered from code
 `558e54c5da5982db46ffb8fbca4704f4b6e03f21` and Wiki
 `d5928e079cc180bcf2bf7d1735649b6c8d75ddca` in release
 `hard-case-dataset-v2-formal-prereg-r8-20260728`. The remotely verified
@@ -299,6 +298,30 @@ outer `SHA256SUMS` is
 Verification covered the direct assets, internal and external checksum
 layers, safe archive members, exact tag target and byte-identical formal
 package reconstruction.
+
+Attempt 2 completed repetition 1 with a 270-row primary, 18-task taint set and
+clean 18-task replacement. Repetition 2 then exposed a monitor race:
+`dataset.py`'s first `/proc/*/status` parent scan did not catch
+`ProcessLookupError`, although its second scan did. The monitor PID disappeared
+at 2026-07-29 06:27:24 +08 after 3,464 valid zero-offender samples; no
+`.stopped` marker exists. BenchExec was stopped through the owning tmux once
+the failure was detected. Runner, BenchExec, Java and monitor processes are
+gone; both outer exit statuses are 130.
+
+The repetition-2 XML has 270 nodes and 17 complete rows. Exactly 13 completed
+execution intervals are wholly covered by the monitor; two cross the last
+sample, two completed after it, two more post-monitor tasks were interrupted,
+and 251 never started. Treat all but the 13 covered rows as pending; do not
+accept even those 13 until a reviewed recovery authenticates their intervals
+and the full frozen evidence. The 146-file failure tree aggregate is
+`5d36fc0fe6a867ec93b8bb437ede510c26279e66029de22dd68625ed8eacdf2c`,
+and artifact manifest SHA-256 is
+`6f737f3c48f9632a844367c3f3c4f9286150f520756ce5e09423f73b9ca00ecb`.
+The saved repetition-1 plan validates 270 accepted rows and 18 replacements,
+but the old end-to-end summarizer rejects the authentic
+`../../../../sv-benchmarks` generated-definition spelling. R9 must repair that
+exact anchor and make monitor death stop active BenchExec promptly before any
+resumption.
 
 ## Dataset v1 publication audit and probe
 

@@ -95,7 +95,20 @@ plans plus per-row provenance authenticate the merge. r8 preregistration
 release `hard-case-dataset-v2-formal-prereg-r8-20260728` is published and
 remotely verified; archive SHA-256 is
 `c22881383c54d1d29b1af0215fdf49312393ce92606a801b18747b60f16f79fb`.
-Formal measurement has not started.
+Attempt 2 completed repetition 1: primary XML has 270 complete rows, the taint
+set contains 18 tasks, and the exact 18-task replacement completed with zero
+replacement taints. During repetition 2, the load monitor's first `/proc`
+parent scan failed to catch `ProcessLookupError` when a process disappeared.
+The monitor ended at 2026-07-29 06:27:24 +08 with 3,464 valid samples and zero
+offenders; BenchExec continued until the run was stopped fail-closed. The
+preserved XML has 17 complete rows, but only 13 intervals have full monitoring
+coverage. No repetition-2 row is accepted yet. Failure capture contains 146
+files with aggregate
+`5d36fc0fe6a867ec93b8bb437ede510c26279e66029de22dd68625ed8eacdf2c`.
+R9 must stop BenchExec promptly on monitor death, authenticate only fully
+covered rows, and repair the frozen summarizer's exact generated-definition
+path anchor before it may reuse repetition 1 or construct repetition 2
+replacements.
 
 ## Baseline-v1 `r4` candidates
 
@@ -345,7 +358,7 @@ The first r6 invocation was externally interrupted by an Athena reboot 15 second
 
 Retry unit `vguide-cap16-formal-recovery-r6-published-retry1-20260729.service`, InvocationID `f81f202534eb4e9f8a1079a2a1917068`, atomically published the exact three-file recovery namespace and then wrote marker and taint in the preregistered order. Independent filesystem observation saw a hidden preparation containing only `monitor-stopped`; 30.641 ms later it disappeared as the complete three-file namespace appeared, followed by marker, taint, replacement root, descriptor and outputs. No partial published topology was observed.
 
-Independent live report `/var/tmp/cap16-r6-live-observer-0H4zcq/retry-live-audit.json` has SHA-256 `e8eb5c9db53d80714fa934cb496f61d95fa72e16fb318652bce8ef3d37ed41ac`; all 21 assertions pass. Marker is version 4 and hashes all versioned evidence. Taint and replacement definition contain the same exact 174 tasks, all `interrupted_incomplete`, aggregate `0a1a6ac866744f89f71827e2cb6775ad6651fde297f8215e2a2e3eb90de1a034`; their intersection with the 50 completed primary rows is empty. Two four-core scopes use exactly `0,2,4,6` and `8,10,12,14`; monitor uses E-cores. Replacement repetition 1 is running, with no plan yet by design and zero load offenders.
+Independent live report `/var/tmp/cap16-r6-live-observer-0H4zcq/retry-live-audit.json` has SHA-256 `e8eb5c9db53d80714fa934cb496f61d95fa72e16fb318652bce8ef3d37ed41ac`; all 21 assertions pass. Marker is version 4 and hashes all versioned evidence. Taint and replacement definition contain the same exact 174 tasks, all `interrupted_incomplete`, aggregate `0a1a6ac866744f89f71827e2cb6775ad6651fde297f8215e2a2e3eb90de1a034`; their intersection with the 50 completed primary rows is empty. Two four-core scopes used exactly `0,2,4,6` and `8,10,12,14`; the monitor used E-cores. At that observation point replacement repetition 1 was running, with no plan yet by design and zero load offenders; the later reboot is recorded below.
 
 Athena then rebooted a second time during that replacement. Read-only post-reboot audit `/var/tmp/cap16-r6-retry1-second-reboot-audit-20260729` is sealed by `SHA256SUMS` SHA-256 `242d7b2d118d5ccd54001a83e6fc328412f5d6ae9922e72ec9802579a9d53f06`. The 361-entry formal tree is preserved. Its replacement XML hashes to `06b98488f825be43a0fde6f4dc81993f3bafcd8459daaea316bd97c266aa0040` and has exactly three nonempty `TIMEOUT` rows. The BenchExec console log records four completions, including `array22_pattern.yml`, but that fourth outcome has no authenticated XML row. The separate load-monitor file ends with an interrupted trailing fragment containing 1,341 NUL bytes. The primary marker and taint remain valid; replacement marker, replacement taint, both repetition plans and summary are absent.
 
