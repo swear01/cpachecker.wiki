@@ -202,10 +202,10 @@ row to its source result.
 | License-audited 954-task manifest | `53c724adc5bbaecdc77b8ceb29989a39496b0da8b535a973f6d5e1327a3960ae` |
 | Incremental 254-task manifest | `490f2337d68fba626f34eed05abb64c772c752289bab31689b354240d2146876` |
 | Athena-only 254-task manifest | `16e5f9ff04ed08ef9c29d8674021c11de3eed87b9da6a8c1e2ef68c6847ec0bb` |
-| Preregistration Wiki | `this preregistration commit (hash recorded after publication)` |
+| Preregistration Wiki | `504a9db04c2f8c3a909369fa30a9c367272a6d1b` |
 | Release | `hard-case-dataset-v2-cap16-prereg-r1-20260728` |
-| Deterministic archive | `pending preregistration archive publication` |
-| Outer `SHA256SUMS` | `pending remote-download verification` |
+| Deterministic archive | `a541027c02b05d854e211f735d1ac958cb313dc4b10b2527a3709f9611ff8ba8` |
+| Outer `SHA256SUMS` | `8341646327e34547193562fd9f34f2f057ee7ea2b052890b9cd084efec33980d` |
 
 The release and remote-download verification must precede the first cap-16
 launch. At preregistration publication, zero cap-16 tasks have been measured.
