@@ -152,7 +152,14 @@ Archive SHA-256 is
 `c22881383c54d1d29b1af0215fdf49312393ce92606a801b18747b60f16f79fb`;
 outer `SHA256SUMS` is
 `d035a370129651cd2913d5ae5e9043e0a3a49731ea32b50d49bf477493470817`.
-Formal measurement has not started.
+The first r8 launcher initialized failure evidence but ran zero tasks because
+an over-sanitized environment omitted the user D-Bus address required by
+`systemd-run`; this does not change the preregistered runner or protocol.
+Attempt 2 retained the sanitized environment while explicitly restoring only
+`XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`. It passed runtime/cgroup
+closure, the pinned build, stable machine preflight and the ten-sample load
+gate, then began repetition 1 at 2026-07-28 10:27:23 Asia/Taipei. Results are
+not yet available.
 
 ## Hard-case dataset v1
 
