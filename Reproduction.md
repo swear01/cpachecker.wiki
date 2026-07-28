@@ -450,3 +450,20 @@ nonempty output, changed file, missing `complete\n` sentinel or different
 aggregate fails closed.
 
 Phase-A results release [`hard-case-dataset-v2-cap16-phase-a-r1-20260728`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-cap16-phase-a-r1-20260728) is published and remotely verified. The deterministic archive is `9bf58723d5723f0024acdd8b66a24ab04bcba4cccead07fa2b3cc15b5525e31a`; outer `SHA256SUMS` is `e4c73e6df70fcb82632d7c92f5ca37924b322dde10dcb9ea6e929f603ec44ebf`; code/tag target is `2e2f8e7694d5d827756c322f788f59ac3c07a39d`. Fresh download verification passed byte comparison, all checksums, `xz`, 145-member safe topology and production package authentication.
+
+## Cap-16 Phase-B formal preregistration r1
+
+Before any cap-16 formal task, code `2e2f8e7694d5d827756c322f788f59ac3c07a39d` freezes the authenticated 224-task portable Phase-A package aggregate `b0ce4f33ad505df816d559a4260d8cc75f96a9914b9396e214fe9c2e3ecf5dee`. The runner accepts no separately supplied survivor manifest: it copies the complete package under `input/evidence/`, reauthenticates every file and derives the only formal manifest from its survivor evidence.
+
+Athena runs two sequential stock repetitions at 900 s CPU, 910 s hard CPU and 920 s wall time, using two four-core slots on physical P-cores `0,2,4,6,8,10,12,14`. A foreign process is sustained contention only at at least 50% of one CPU equivalent on P-core logical CPUs for ten consecutive one-second samples. Complete untainted rows survive interruption; only active overlapping or incomplete cases enter authenticated replacement definitions. Each accepted repetition plan binds every row to one primary or replacement result, and the final summary keeps wrong, verifier failure, infrastructure failure and mixed cases outside the hard set. No augmented outcome is an input. Formal execution is disabled until the immutable r1 preregistration release is published and remotely verified; no cap-16 formal task has started.
+After downloading and verifying the preregistration release, invoke only the packaged scripts and portable evidence:
+
+```bash
+env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
+  JAVA_HOME=/path/to/pinned-jdk-21 ANT_HOME=/path/to/pinned-ant \
+  /path/to/release/scripts/run-stock-cap16-formal-dataset.sh \
+  /path/to/cpachecker-stock /path/to/sv-benchmarks /path/to/benchexec \
+  /path/to/release/phase-a /path/to/new-cap16-formal-output
+```
+
+The output directory must be absent or an authenticated incomplete recovery target. The runner rejects a different host, package aggregate, code/runtime/cgroup closure, dirty checkout, forbidden model environment, active owned attempt or unsupported summary state. It never uses an affinity-only or no-container fallback.
