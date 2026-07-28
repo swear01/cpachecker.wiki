@@ -384,7 +384,7 @@ untainted rows and repeatedly renders only the tainted subset into a new
 replacement directory. The final `screen-plan.json` and row provenance bind
 all 254 accepted rows without cross-attempt ambiguity.
 
-Before launch, download `hard-case-dataset-v2-cap16-prereg-r2-20260728` and verify both checksum layers, safe archive members, tag resolution, exact manifests, the exact four-script closure, and a byte-identical reconstruction. Corrected code is `ca1528b591ee2c30cb84bb4ed098ddf172834759`; the r2 Wiki, archive and outer checksum hashes are recorded after publication and remote verification.
+Before launch, download `hard-case-dataset-v2-cap16-prereg-r2-20260728` and verify both checksum layers, safe archive members, tag resolution, exact manifests, the exact four-script closure, and a byte-identical reconstruction. Corrected code is `ca1528b591ee2c30cb84bb4ed098ddf172834759`, preregistration Wiki is `95a3385a85984fbd486357f8a9ebb6bc80a33f05`, archive is `8b6bdf7fed66e14fad9171c228e5de8b4b512658a43462e37ed85f13c5fc280a`, and outer `SHA256SUMS` is `65c26a20deb6600e4f18e5fecbb8023d97d077858701d4b7e6ba4a55a6d3afe0`. Remote byte comparison, both checksum layers, safe topology, tag target, exact four-script closure, preflight evidence and manifest reconstruction passed before launch.
 
 
 ### Cap-16 r1 preregistration rejection

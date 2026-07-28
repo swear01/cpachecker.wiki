@@ -202,9 +202,9 @@ row to its source result.
 | License-audited 954-task manifest | `53c724adc5bbaecdc77b8ceb29989a39496b0da8b535a973f6d5e1327a3960ae` |
 | Incremental 254-task manifest | `490f2337d68fba626f34eed05abb64c772c752289bab31689b354240d2146876` |
 | Athena-only 254-task manifest | `16e5f9ff04ed08ef9c29d8674021c11de3eed87b9da6a8c1e2ef68c6847ec0bb` |
-| Preregistration Wiki | `this r2 preregistration commit (hash recorded after publication)` |
+| Preregistration Wiki | `95a3385a85984fbd486357f8a9ebb6bc80a33f05` |
 | Release | `hard-case-dataset-v2-cap16-prereg-r2-20260728` |
-| Deterministic archive | `pending r2 publication` |
-| Outer `SHA256SUMS` | `pending r2 remote verification` |
+| Deterministic archive | `8b6bdf7fed66e14fad9171c228e5de8b4b512658a43462e37ed85f13c5fc280a` |
+| Outer `SHA256SUMS` | `65c26a20deb6600e4f18e5fecbb8023d97d077858701d4b7e6ba4a55a6d3afe0` |
 
-The r1 release was remotely verified, but a launch audit then found that the archive omitted sourced `run-stock-formal-dataset.sh` and the runtime closure pinned Valkyrie Python 3.10 instead of Athena Python 3.12. r1 is immutable failed preregistration evidence; zero cap-16 tasks ran. Corrected code `ca1528b591ee2c30cb84bb4ed098ddf172834759` pins Athena Python 3.12.3/PyYAML 6.0.1, includes the exact four-script closure, and passed an Athena zero-task runtime preflight plus two reproducible stock builds. An r2 release and remote verification must precede the first launch.
+The r1 release was remotely verified, but a launch audit then found that the archive omitted sourced `run-stock-formal-dataset.sh` and the runtime closure pinned Valkyrie Python 3.10 instead of Athena Python 3.12. r1 is immutable failed preregistration evidence; zero cap-16 tasks ran. Corrected code `ca1528b591ee2c30cb84bb4ed098ddf172834759` pins Athena Python 3.12.3/PyYAML 6.0.1, includes the exact four-script closure, and passed an Athena zero-task runtime preflight plus two reproducible stock builds. The r2 release is published and remotely verified; the first launch has not started.
