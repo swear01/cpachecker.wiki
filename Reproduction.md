@@ -266,16 +266,13 @@ slice must be stopped or temporarily restricted to E-cores 16–31; the full
 270-task repetition restarts from an empty output and consumes no partial
 outcome.
 
-The unattended retry uses an external fail-closed load gate without modifying
-the frozen r7 runner. It samples `pidstat` for 60 seconds and counts aggregate
-CPU use by all human users other than the experiment account. Counting all
-cores conservatively captures shared memory and I/O pressure as well as direct
-P-core contention. Launch requires ten consecutive samples below 1.00% foreign
-CPU. The same check runs throughout measurement; a sample at or above 1.00%
-interrupts and rejects the complete attempt. The supervisor then waits for a
-new ten-minute clean window and restarts from a new empty output directory. It
-never suspends BenchExec, resumes an interrupted attempt or reuses partial
-rows, because suspension would consume the frozen wall-time limit.
+The proposed unattended 1.00%-CPU/ten-minute gate was withdrawn before it
+launched a formal attempt: it rejected harmless background activity and would
+have discarded completed cases after later contention. No result was produced
+under that policy. A replacement must gate substantial foreign P-core use and
+retain completed, non-overlapping cases. Because BenchExec runs two cases in
+parallel, a contention interval can taint both cases active during that
+interval; only those cases require replacement measurements.
 
 ## Dataset v1 publication audit and probe
 
