@@ -444,4 +444,7 @@ python3 scripts/vguide/dataset.py validate-cap16-phase-a \
   --sv-benchmarks /path/to/sv-benchmarks
 ```
 
-The validator must report Athena, 224 tasks, survivor `7ad21cb5...49f`, and package aggregate `b0ce4f33...5dee`; a nonempty output, changed file, missing `complete\n` sentinel or different aggregate fails closed.
+The validator must report Athena, 224 tasks and survivor `7ad21cb5...49f`,
+while internally authenticating package aggregate `b0ce4f33...5dee`; a
+nonempty output, changed file, missing `complete\n` sentinel or different
+aggregate fails closed.
