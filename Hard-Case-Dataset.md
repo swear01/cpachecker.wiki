@@ -92,7 +92,10 @@ equivalent on P-core logical CPUs for 10 consecutive seconds before the
 interval is contention. Only active cases are tainted; complete untainted rows
 survive, exactly the tainted or incomplete cases are rerun, and repetition
 plans plus per-row provenance authenticate the merge. r8 preregistration
-remains pending.
+release `hard-case-dataset-v2-formal-prereg-r8-20260728` is published and
+remotely verified; archive SHA-256 is
+`c22881383c54d1d29b1af0215fdf49312393ce92606a801b18747b60f16f79fb`.
+Formal measurement has not started.
 
 ## Baseline-v1 `r4` candidates
 

@@ -144,7 +144,15 @@ Code `558e54c5da5982db46ffb8fbca4704f4b6e03f21` implements the r8 contention
 monitor and recovery format. It retains complete, untainted rows from future
 interrupted primaries, reruns only explicitly tainted or incomplete cases, and
 rejects contaminated replacement attempts, with a hashed per-row provenance
-map. r8 preregistration and formal measurement remain pending.
+map. Preregistration Wiki `d5928e079cc180bcf2bf7d1735649b6c8d75ddca`
+and release `hard-case-dataset-v2-formal-prereg-r8-20260728` were published
+before r8 execution. Remote download, both checksum layers, safe archive
+topology, exact asset comparison and formal-package reconstruction passed.
+Archive SHA-256 is
+`c22881383c54d1d29b1af0215fdf49312393ce92606a801b18747b60f16f79fb`;
+outer `SHA256SUMS` is
+`d035a370129651cd2913d5ae5e9043e0a3a49731ea32b50d49bf477493470817`.
+Formal measurement has not started.
 
 ## Hard-case dataset v1
 
