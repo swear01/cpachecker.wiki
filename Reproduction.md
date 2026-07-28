@@ -467,3 +467,5 @@ env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
 ```
 
 The output directory must be absent or an authenticated incomplete recovery target. The runner rejects a different host, package aggregate, code/runtime/cgroup closure, dirty checkout, forbidden model environment, active owned attempt or unsupported summary state. It never uses an affinity-only or no-container fallback.
+
+Formal preregistration release [`hard-case-dataset-v2-cap16-formal-prereg-r1-20260728`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-cap16-formal-prereg-r1-20260728) is published and remotely verified before launch. Code/tag target is `2e2f8e7694d5d827756c322f788f59ac3c07a39d`; preregistration Wiki is `82119d8ef99e285d37566867d7f0e28ab65cb566`; deterministic archive is `9f826b030e1423f4a00642392c45e735ace05232826df9ed40b078aecc01d087`; outer `SHA256SUMS` is `6ba309a642d67e697b7ddb17889cc6fb7f884be643ec0af082c816ee1ef3ebc0`. Fresh download verification passed byte equality, both checksum layers, `xz`, 154-member safe topology, exact scripts/tag and production Phase-A authentication. No cap-16 formal task had started at publication.
