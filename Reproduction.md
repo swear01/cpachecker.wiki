@@ -448,3 +448,5 @@ The validator must report Athena, 224 tasks and survivor `7ad21cb5...49f`,
 while internally authenticating package aggregate `b0ce4f33...5dee`; a
 nonempty output, changed file, missing `complete\n` sentinel or different
 aggregate fails closed.
+
+Phase-A results release [`hard-case-dataset-v2-cap16-phase-a-r1-20260728`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-cap16-phase-a-r1-20260728) is published and remotely verified. The deterministic archive is `9bf58723d5723f0024acdd8b66a24ab04bcba4cccead07fa2b3cc15b5525e31a`; outer `SHA256SUMS` is `e4c73e6df70fcb82632d7c92f5ca37924b322dde10dcb9ea6e929f603ec44ebf`; code/tag target is `2e2f8e7694d5d827756c322f788f59ac3c07a39d`. Fresh download verification passed byte comparison, all checksums, `xz`, 145-member safe topology and production package authentication.
