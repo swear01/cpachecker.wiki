@@ -286,3 +286,11 @@ Fresh download verification reproduced all nine assets, the safe 158-member arch
 The packaged r3 prelaunch then failed closed before systemd unit creation. `activate_formal_research_provenance()` found the immutable r2 recovery code already stored at `input/recovery-research` with head `6b78ae338c...`, while r3 required head `9b79494439...` at the same location. Exact provenance verification rejected the conflict; overwriting the r2 evidence would be invalid, so no fallback was used.
 
 Blocker evidence SHA-256 is `64f276d68a467cc00a7da78044452014486824dc1b6408b8cdf4de099dc337ba`. The formal output remains the exact 249-entry aggregate above; selection ledger is unchanged and marker, taint, plan, summary, sentinel and replacement task remain absent. A new reviewed recovery must preserve r2 provenance and store the current recovery revision at a distinct deterministic path before another immutable preregistration.
+
+### Recovery r4 preregistration
+
+Branch `research/hard-case-dataset-v2-cap16-formal-recovery-r4-20260729` at `58d9d944530ae8e4ecf7bec298b6cce70477c97c` fixes the provenance lifecycle without overwriting evidence. The existing `input/recovery-research` must remain the exact r2 closure at `6b78ae338c687c32d905679243fb1d3a3f916733`; each later cap-16 recovery uses `input/recovery-research-<full-research-head>`.
+
+Activation and teardown verify the original closure, fixed r2 closure and every revision-addressed closure against exact node topology, a recomputed inventory and its Git object. Missing legacy provenance, extra or modified nodes, path/head mismatch, symlinks, non-directory conflicts, prior-revision tamper and use by cap-8 all fail closed. Process descriptors accept a revision path only when its full-head suffix and saved head agree.
+
+The full suite passes 66 tests with two environment-gated skips; Python compilation, Bash syntax, diff checks and independent review pass. Athena read-only preflight keeps the 249-entry aggregate `b2bddce1b398b6cb2300f0cf2917a1254b6f60d68d109370b1666f55210bd0cf`, validates ledger `7faf2061...52d1`, and derives exactly 174 `interrupted_incomplete` cases. It creates no r4 provenance, marker, taint, plan or task. Evidence SHA-256 is `60af7280350a3979327b2cad8282efca7eb7ce716ed133d409e0b3ef6d950c9b`. Immutable r4 publication and fresh remote verification are required before execution.
