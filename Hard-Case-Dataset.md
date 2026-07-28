@@ -246,3 +246,11 @@ Code `e2a91cbf62b0c1f90beb57ebd6924e3de3693220` on branch `research/hard-case-da
 The finalizer preserves complete task and license records, requires identical repository and corpus provenance across both inputs, copies the declared corpus files, and splits only by the existing deterministic `source:family` rule. Development, validation and heldout manifests must have exact union with no task or family overlap; augmented outcomes never adjust heldout membership. Full draft topology, artifact hashes and byte reproduction are validated before `.complete` is written atomically, so an acceptance failure leaves no completion sentinel.
 
 `PENDING_AFTER_CAP8_PHASE_C_COMPLETION` and `PENDING_AFTER_CAP16_PHASE_C_COMPLETION` reject finalization before output creation. Verification passed 85 tests with two environment-gated skips, Python compilation, Bash syntax, diff checks, a pending-gate smoke test and independent adversarial review. No Phase-D output has been created.
+
+## Cap-16 formal reboot and recovery correction
+
+Athena rebooted at 2026-07-28 21:25:17 +08 during cap-16 repetition 1. The incomplete pre-reboot XML contains 50 completed rows: 49 timeouts and one out-of-memory result. It is preserved under the formal output's authenticated abandoned-evidence tree with SHA-256 `6cad08833bc31ce47e071af7af043275b801523b98abcd27f05c3a9e64916967`.
+
+The frozen runner correctly rejected a missing atomic attempt marker but implemented that rejection by archiving the whole incomplete result and starting all 224 tasks again. This contradicted the required per-case policy. The unintended rerun was stopped with zero completed rows; its incomplete XML remains preserved at SHA-256 `de61373424e90c41d0b06d620a114bcdfa4e7c6887302b0f9584396b4ec9a665`. The service is inactive, its detached scope has no live process, and no attempt marker, repetition plan, summary or completion sentinel exists.
+
+The 50 completed rows remain measurement evidence, but they are not accepted into a formal closure yet. Execution stays paused until a reviewed recovery authenticates process death and both incomplete attempts, restores the original primary, marks every missing/in-flight case for replacement, proves exact row union without overlap, and is published in a new preregistration before any further task starts.
