@@ -85,7 +85,11 @@ verified before retry; archive SHA-256
 The first corrected execution attempt started two tasks, then was intentionally
 stopped and rejected because startup/process provenance showed a persistent
 unrelated process on the experimental P-cores. Its XML is marked incomplete;
-no partial outcome is accepted or used. A clean full rerun remains pending.
+neither started task completed, so it contains no reusable outcome. Code
+`f8b7a98079de11727a61a22eb3257c6d12bb950f` implements an r8 recovery format
+that retains complete untainted rows from an interrupted primary, reruns
+exactly the tainted or incomplete cases, and authenticates the merge with
+repetition plans and per-row provenance. r8 preregistration remains pending.
 
 ## Baseline-v1 `r4` candidates
 

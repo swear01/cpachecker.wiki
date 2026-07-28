@@ -262,17 +262,25 @@ cleanly stopped the monitor, reverified research/runtime closure, captured the
 after-state and wrote artifact manifest
 `385d369692fa7ed31b753a234d9d150a14ef4586d6583f0157556538450183a6`.
 The result XML is incomplete and excluded. Before rerun, the unrelated user
-slice must be stopped or temporarily restricted to E-cores 16–31; the full
-270-task repetition restarts from an empty output and consumes no partial
-outcome.
+slice must be stopped or temporarily restricted to E-cores 16–31. Neither
+started task produced a completed XML row, so this particular attempt contains
+zero reusable case outcomes.
 
 The proposed unattended 1.00%-CPU/ten-minute gate was withdrawn before it
 launched a formal attempt: it rejected harmless background activity and would
 have discarded completed cases after later contention. No result was produced
-under that policy. A replacement must gate substantial foreign P-core use and
-retain completed, non-overlapping cases. Because BenchExec runs two cases in
-parallel, a contention interval can taint both cases active during that
-interval; only those cases require replacement measurements.
+under that policy.
+
+Code `f8b7a98079de11727a61a22eb3257c6d12bb950f` implements the r8 recovery
+format. It retains every complete primary row not named by a sorted taint
+manifest. An incomplete primary is accepted only through a hashed repetition
+plan: every missing row must be tainted, only tainted rows may be replaced, and
+each complete replacement result must use an authenticated subset definition
+containing exactly its declared tasks. Because BenchExec runs two cases in
+parallel, a contention interval can taint both active cases; earlier completed
+cases remain valid. `row-provenance.json` binds every accepted row to its
+primary or replacement result hash and reason. Result artifacts cannot be
+reused across repetitions. r8 has not yet been preregistered or executed.
 
 ## Dataset v1 publication audit and probe
 

@@ -133,10 +133,14 @@ is published and remotely verified; archive SHA-256
 The first corrected attempt was intentionally interrupted with exit 130 after
 two tasks started because startup provenance showed persistent unrelated
 P-core load. The 270-row XML has `error="incomplete"` and no end time; it and
-all partial outcomes are excluded. Failure capture completed, with artifact
+all empty rows are excluded. Neither started task completed, so the attempt
+contains zero reusable case outcomes. Failure capture completed, with artifact
 manifest SHA-256
 `385d369692fa7ed31b753a234d9d150a14ef4586d6583f0157556538450183a6`.
-A clean full rerun remains pending.
+Code `f8b7a98079de11727a61a22eb3257c6d12bb950f` implements an r8 recovery
+format that retains complete, untainted rows from future interrupted primaries
+and reruns only explicitly tainted or incomplete cases, with a hashed per-row
+provenance map. r8 preregistration and formal measurement remain pending.
 
 ## Hard-case dataset v1
 
