@@ -323,6 +323,10 @@ but the old end-to-end summarizer rejects the authentic
 exact anchor and make monitor death stop active BenchExec promptly before any
 resumption.
 
+Reviewed r9 code is `4cbe5478810fa3ccba8d4f11d251d4b7f383243c` on `research/hard-case-dataset-v2-phase-b-r9-monitor-recovery-20260729`. It authenticates the exact r8 file and directory topology, preserves repetition 1 through a regenerated path-bound 270-row plan, accepts exactly 13 fully monitored repetition-2 rows and renders exactly 257 replacements. The authentic result path is admitted only as the exact result-file-relative spelling.
+
+Monitor death now stops the exact named BenchExec scope. The runner verifies the systemd `Id`, canonical `ControlGroup`, cgroup-v2 mount and launcher membership, then recursively terminates all cgroup members through TERM/KILL until empty. A descendant that calls `setsid()` remains in the owned cgroup and is terminated; an unrelated process survives. If scope/cgroup authentication fails, the runner reaps only the exact launcher and records termination as unverified rather than signalling an untrusted target. Full tests pass 53 with two environment-gated skips; Bash syntax, Python compilation, diff checks, live cgroup integration and frozen 270/13/257 validation pass. Do not execute r9 before immutable preregistration and fresh remote verification.
+
 ## Dataset v1 publication audit and probe
 
 Apply the outcome-independent publication license audit:

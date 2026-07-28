@@ -110,6 +110,14 @@ covered rows, and repair the frozen summarizer's exact generated-definition
 path anchor before it may reuse repetition 1 or construct repetition 2
 replacements.
 
+### Phase-B recovery r9 preregistration
+
+Branch `research/hard-case-dataset-v2-phase-b-r9-monitor-recovery-20260729` at `4cbe5478810fa3ccba8d4f11d251d4b7f383243c` implements the exact recovery. It authenticates the complete 146-file failure manifest and full directory topology, rejects extra empty directories, symlinks and special nodes, and copies the sealed r8 tree before any derived recovery artifact. The authentic `../../../../sv-benchmarks` result spelling is accepted only through its exact result-file-relative representation.
+
+The saved repetition-1 primary, 18-task taint and clean replacement produce a regenerated path-bound 270-row plan without rerunning a task. Repetition 2 accepts only the 13 completed intervals wholly covered by the 3,464-sample zero-offender monitor and marks the other 257 tasks `missing_load_monitor_coverage` or incomplete. The replacement definition is therefore exactly 257 tasks.
+
+The `/proc` race now catches `ProcessLookupError`. A watchdog binds the launcher PID to the exact named systemd scope and authenticated cgroup-v2 path. If the monitor dies, it stops the scope and directly terminates every remaining recursive cgroup member through TERM/KILL until `populated=0`; `setsid()` descendants cannot escape, and unrelated processes remain untouched. Authentication failure never signals an unverified scope. Full tests pass 53 with two environment-gated skips; frozen read-only validation reproduces 270 / 13 / 257 and preserves the tree. Immutable preregistration and fresh verification remain mandatory before r9 execution.
+
 ## Baseline-v1 `r4` candidates
 
 The corrected `r4` postprocessing yields:
