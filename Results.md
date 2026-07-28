@@ -218,3 +218,11 @@ The verified release assets and hashes are:
 | CEGAR evidence | `e3754a23f423355b3c8eb646b85242a7fbc1b95de8cd7b47653a8ba1449afc96` |
 
 All assets were downloaded again from GitHub and passed `sha256sum -c`. See the [formal dataset release](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v1-20260727).
+
+## Cap-16 Phase-A acceptance and portable freeze
+
+The published r5 recovery exited 0 after authenticating the single preserved 254-row attempt; it launched no BenchExec process and created no replacement attempt. The taint manifest contains zero tasks and the screen plan contains zero replacements. Classification is 224 analysis survivors, 19 correct-fast and 11 verifier-failure quarantine rows, with zero wrong or infrastructure failures. The raw XML remains `555eabee8a10b9e033ebe342306f84557a3b7a6a014f5f370b5180bdc1a3caf6`; source survivor manifest is `a39cf6d42d616b79dd1b35f3e05729355160ce5f126fc8059906fbbc720cad4d`; source artifact manifest is `e283470b8ad9972fdadecbe10c3696b570e7977370fa9adf051199715ad506d9` with aggregate `95e08bf15d7a76fd492ff42bb9992734908e5706e9f28ee013381c409ed651ca`.
+
+The formal-input packager produced two byte-identical packages, and a relocated copy validates independently. The portable package has 87 authenticated files: artifact manifest `e5a0d978e73278594d6dca14bd44922a9a581959091238138fcb3aa23eebc8cd`, aggregate `b0ce4f33ad505df816d559a4260d8cc75f96a9914b9396e214fe9c2e3ecf5dee`, result `ad88bffde522ab6a284a5182f643cae240284c1fe6f205b1aadcef79d439df01`, and survivor manifest `7ad21cb5ca4360689f00dca6f3a5eb7ec2385b9793315cfe5828892ded0ab49f`. Code `2e2f8e7694d5d827756c322f788f59ac3c07a39d` binds that exact aggregate and passes 61 tests with two expected skips plus production package authentication.
+
+A completed-output reentry audit of immutable r5 exited 1 because it created an empty comparison sentinel instead of the authenticated `complete\n` bytes. Before/after hashes prove the accepted target tree remained byte-identical (`88321e4e3c2dd9ebedfc409f375ca714801158f350dc04c64d12a80490b1c7e9`). This optional reentry defect does not alter the accepted selection. Current code `67fbf99b6216978a9bea1b0652f1723ea4b00f3c` writes the exact sentinel and passed independent synthetic review.
