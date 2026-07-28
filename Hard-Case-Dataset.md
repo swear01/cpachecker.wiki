@@ -172,3 +172,40 @@ The compact dataset, both complete stock repetitions, all original probe shards,
 ### Claim boundary
 
 `stock_unsolved` is conditional on the frozen stock portfolio and resource limit; it does not mean semantically unsolvable. `structurally_unreachable` means no qualifying native refinement event occurred within the frozen probe, not that such an event is impossible under other resources. BenchExec reported host thermal throttling and system swapping, so timing and event reachability are specific to the disclosed host state. The final paper dataset is suitable for the registered VGuide comparisons, not for an unqualified claim about all CPAchecker programs or an official SV-COMP score.
+
+## Dataset-v2 cap-16 incremental preregistration
+
+Before any cap-16 measurement, the official-family cap is increased from 8 to
+16 with every other frozen inventory and ordering rule unchanged. The raw
+cap-16 manifest has 988 tasks; the outcome-independent license audit removes
+34 and retains 954. Subtracting the complete license-clean cap-8 700-task
+manifest yields 254 previously unscreened SV-Benchmarks tasks from 22 families:
+170 expected true and 84 expected false; 204 are unsolved seeds and 50 are
+hard-solved seeds. No external, stock-result, VGuide or LLM outcome is an input
+to this derivation.
+
+Cthulhu had zero safe P-core capacity in the pre-measurement readiness snapshot
+because of persistent foreign load. The preregistered assignment is therefore a
+single Athena manifest containing all 254 tasks; the host decision precedes and
+is independent of every cap-16 outcome. Athena uses physical P-cores
+`0,2,4,6,8,10,12,14`, two four-core slots, and the existing strict Phase-A
+classification. The screen is fixed at 120/130/140 seconds CPU/hard-CPU/wall.
+Completed untainted cases survive interruption or later contention; only
+incomplete or contention-overlapping active cases enter authenticated
+replacement definitions, and a final hashed screen plan binds each accepted
+row to its source result.
+
+| Frozen cap-16 identifier | SHA-256 / value |
+|---|---|
+| Code | `a5d0e0fca8042046c408affb48220548aed0335c` |
+| Raw 988-task manifest | `68aec5cee4b23833cd967bf8fdd91c9f51aa4d0706fc6aac9ae64ee211bc2152` |
+| License-audited 954-task manifest | `53c724adc5bbaecdc77b8ceb29989a39496b0da8b535a973f6d5e1327a3960ae` |
+| Incremental 254-task manifest | `490f2337d68fba626f34eed05abb64c772c752289bab31689b354240d2146876` |
+| Athena-only 254-task manifest | `16e5f9ff04ed08ef9c29d8674021c11de3eed87b9da6a8c1e2ef68c6847ec0bb` |
+| Preregistration Wiki | `this preregistration commit (hash recorded after publication)` |
+| Release | `hard-case-dataset-v2-cap16-prereg-r1-20260728` |
+| Deterministic archive | `pending preregistration archive publication` |
+| Outer `SHA256SUMS` | `pending remote-download verification` |
+
+The release and remote-download verification must precede the first cap-16
+launch. At preregistration publication, zero cap-16 tasks have been measured.

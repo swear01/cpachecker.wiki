@@ -342,3 +342,48 @@ python3 scripts/vguide/dataset.py validate \
 ## Wiki integrity and backup
 
 Clone the Wiki, run `scripts/vguide/wiki.py check <wiki-dir>`, then create a mirror bundle with `scripts/vguide/wiki.py backup <wiki-url> <bundle>`.
+
+## Hard-case dataset v2 cap-16 incremental screen
+
+Recreate the outcome-independent cap-16-minus-cap-8 cohort and its single-host
+assignment:
+
+```bash
+scripts/vguide/dataset.py difference \
+  --manifest /path/to/cap16/candidate-manifest-license-audited.json \
+  --exclude-manifest /path/to/cap8/candidate-manifest-license-audited.json \
+  --sv-benchmarks "$WORK/sv-benchmarks" \
+  --output-dir /path/to/cap16-minus-cap8 \
+  --host athena
+scripts/vguide/dataset.py validate-shards \
+  --manifest /path/to/cap16-minus-cap8/candidate-manifest.json \
+  --shard-manifest /path/to/cap16-minus-cap8/candidate-manifest-athena.json \
+  --sv-benchmarks "$WORK/sv-benchmarks" \
+  --host athena
+```
+
+The only accepted input is the frozen Athena-only 254-task manifest
+`16e5f9ff04ed08ef9c29d8674021c11de3eed87b9da6a8c1e2ef68c6847ec0bb`. Run it on Athena with the pinned JDK and Ant:
+
+```bash
+env -u VGUIDE_LLM -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
+  JAVA_HOME=/path/to/pinned-jdk-21 \
+  ANT_HOME=/path/to/pinned-ant \
+  scripts/vguide/run-stock-cap16-dataset.sh \
+  "$WORK/cpachecker-stock" "$WORK/sv-benchmarks" "$WORK/benchexec" \
+  /path/to/candidate-manifest-athena.json /path/to/new-output
+```
+
+The runner rejects other hosts, manifest drift, a non-clean or wrong stock
+checkout, forbidden LLM/VGuide environment variables, bad cgroups, and a
+an output directory whose frozen saved inputs or completed evidence do not match. The same output directory is the only accepted recovery target after interruption. It uses physical P-cores
+`0,2,4,6,8,10,12,14`, BenchExec `-N 2 -c 4`, and fixed 120/130/140-second
+CPU/hard-CPU/wall limits. Its load monitor taints only incomplete or active
+cases overlapping sustained foreign P-core contention. It retains complete
+untainted rows and repeatedly renders only the tainted subset into a new
+replacement directory. The final `screen-plan.json` and row provenance bind
+all 254 accepted rows without cross-attempt ambiguity.
+
+Before launch, download `hard-case-dataset-v2-cap16-prereg-r1-20260728` and verify both checksum
+layers, safe archive members, tag resolution, exact manifests and a
+byte-identical reconstruction. The preregistration code is `a5d0e0fca8042046c408affb48220548aed0335c`; the exact Wiki commit and archive hash are recorded after remote publication and verification, before launch.
