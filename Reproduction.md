@@ -477,3 +477,25 @@ Formal r1 was then launched on Athena only after the release and preregistration
 Branch `research/hard-case-dataset-v2-phase-c-prep-r2-20260728` at `330e2f4ccce0a65f16bace537d1509a244915a7d` contains fixed cap-8/Valkyrie and cap-16/Athena wrappers over one reviewed strict zero-candidate runner. The cap-8 adapter authenticates the immutable r8 package, three Phase-A inputs, saved `558e54c5` scripts and byte-reproduced legacy summary; the cap-16 adapter reuses the newer complete closure. Both use a separate clean runtime checkout at `a80db518765174c582e2574eee1f527eff18c910`, reject model credentials or non-EMPTY telemetry, and use eight one-core slots with authenticated per-case recovery. Missing, in-flight, contended and infrastructure rows cannot become no-event silently.
 
 Do not package or invoke Phase C yet. The code intentionally rejects both `PENDING_AFTER_CAP8_R8_FORMAL_COMPLETION` and `PENDING_AFTER_CAP16_FORMAL_COMPLETION` before creating output or building CPAchecker. After each Phase B completes, independently validate its native closure and replace only the matching placeholder with the accepted artifact aggregate. Then run the full tests again, preregister and publish an immutable release, verify a fresh remote download, and only then invoke the packaged wrappers on their fixed hosts. Two Valkyrie clean builds already reproduced JAR-content digest `34953059634f4a708ef0fc9f9bd288d6d4f0172c980b95033fd8d75229535a69`; build evidence inventory is `ea8ba08067541f7f0b4c55c9e8abbede560d5ea6af7dca40a25f1faf286b004b`. No Phase-C task has started.
+
+## Dataset-v2 Phase-D preparation
+
+Branch `research/hard-case-dataset-v2-phase-d-prep-20260728` at `e2a91cbf62b0c1f90beb57ebd6924e3de3693220` contains the offline finalizer and validator. Do not invoke finalization while `PENDING_AFTER_CAP8_PHASE_C_COMPLETION` or `PENDING_AFTER_CAP16_PHASE_C_COMPLETION` remains. A pending pin fails before output creation.
+
+After both strict probes complete, independently validate each native closure and replace only its matching aggregate placeholder. Re-run the full VGuide suite, preregister and publish the immutable Phase-D finalizer, verify a fresh remote download, then run:
+
+```bash
+scripts/vguide/dataset.py finalize-phase-d \
+  --cap8-probe-output /path/to/completed-cap8-probe \
+  --cap16-probe-output /path/to/completed-cap16-probe \
+  --sv-benchmarks /path/to/frozen-sv-benchmarks \
+  --output-dir /path/to/phase-d
+
+scripts/vguide/dataset.py validate-phase-d \
+  --cap8-probe-output /path/to/completed-cap8-probe \
+  --cap16-probe-output /path/to/completed-cap16-probe \
+  --sv-benchmarks /path/to/frozen-sv-benchmarks \
+  --output-dir /path/to/phase-d
+```
+
+The validator reauthenticates both inputs, exact topology, artifact hashes, source backlinks, repository/corpus provenance, standard split manifests and byte reproduction. `.complete` is the last artifact operation. No Phase-D output exists yet.
