@@ -226,9 +226,13 @@ overlapping output path, loose compiled classes and a non-Valkyrie host are
 rejected.
 
 The cooperative P-core lock excludes only another compliant VGuide runner.
-The 60-second process monitor is record-only provenance and cannot guarantee
-or certify exclusive CPU use. A dedicated Valkyrie host with no foreign load
-is therefore an operational prerequisite. The formal measurement has not been executed. The preregistration release
+For r8, a standard-library monitor on E-core CPUs 16–23 samples `/proc` once
+per second, excludes the formal runner process tree, groups all other thread
+CPU deltas by process and observes P-core logical CPUs 0–15. The preregistered
+contention threshold is at least 50% of one CPU equivalent for 10 consecutive
+seconds by one foreign process. Launch waits until ten samples exist and the
+latest has no sustained contender; smaller or shorter background activity
+does not block the experiment. The formal measurement has not been executed. The preregistration release
 `hard-case-dataset-v2-formal-prereg-r6-20260727` was published from code
 `45398816634b556c6280b29a4cdf72762347afb9` and preregistration Wiki
 `09b9d924f71d6c3042b30c0f8d8a6439011d8487` before either repetition. Its
@@ -271,16 +275,20 @@ launched a formal attempt: it rejected harmless background activity and would
 have discarded completed cases after later contention. No result was produced
 under that policy.
 
-Code `f8b7a98079de11727a61a22eb3257c6d12bb950f` implements the r8 recovery
-format. It retains every complete primary row not named by a sorted taint
-manifest. An incomplete primary is accepted only through a hashed repetition
-plan: every missing row must be tainted, only tainted rows may be replaced, and
-each complete replacement result must use an authenticated subset definition
-containing exactly its declared tasks. Because BenchExec runs two cases in
-parallel, a contention interval can taint both active cases; earlier completed
-cases remain valid. `row-provenance.json` binds every accepted row to its
-primary or replacement result hash and reason. Result artifacts cannot be
-reused across repetitions. r8 has not yet been preregistered or executed.
+Code `558e54c5da5982db46ffb8fbca4704f4b6e03f21` implements the r8 monitor and
+recovery format. The monitor records its fixed policy, timestamps, process
+identity, measured percentage and streak duration as JSON lines. BenchExec
+start/completion events map each sustained-contention interval to only the
+active case or cases. The plan retains every complete primary row not named by
+a sorted taint manifest. An incomplete primary is accepted only through a
+hashed repetition plan: every missing row must be tainted, only tainted rows
+may be replaced, and each complete replacement result must use an authenticated
+subset definition containing exactly its declared tasks. A completed but
+contaminated replacement is retained as evidence and rerun from a new
+directory; earlier completed cases remain valid. `row-provenance.json` binds
+every accepted row to its primary or replacement result hash and reason.
+Result artifacts cannot be reused across repetitions. r8 has not yet been
+preregistered or executed.
 
 ## Dataset v1 publication audit and probe
 

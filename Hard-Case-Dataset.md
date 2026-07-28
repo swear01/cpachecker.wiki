@@ -86,10 +86,13 @@ The first corrected execution attempt started two tasks, then was intentionally
 stopped and rejected because startup/process provenance showed a persistent
 unrelated process on the experimental P-cores. Its XML is marked incomplete;
 neither started task completed, so it contains no reusable outcome. Code
-`f8b7a98079de11727a61a22eb3257c6d12bb950f` implements an r8 recovery format
-that retains complete untainted rows from an interrupted primary, reruns
-exactly the tainted or incomplete cases, and authenticates the merge with
-repetition plans and per-row provenance. r8 preregistration remains pending.
+`558e54c5da5982db46ffb8fbca4704f4b6e03f21` implements the r8 monitor and
+recovery format. One foreign process must consume at least 50% of one CPU
+equivalent on P-core logical CPUs for 10 consecutive seconds before the
+interval is contention. Only active cases are tainted; complete untainted rows
+survive, exactly the tainted or incomplete cases are rerun, and repetition
+plans plus per-row provenance authenticate the merge. r8 preregistration
+remains pending.
 
 ## Baseline-v1 `r4` candidates
 

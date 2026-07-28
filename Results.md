@@ -118,9 +118,12 @@ Phase-A manifest/raw-result/survivor evidence sets above and merges their
 The frozen Valkyrie-only runner closes over the evidence, repositories,
 formal package, build/runtime dependencies, semantic CPAchecker JAR and saved
 runner scripts. It schedules two sequential repetitions at 900 s CPU, 910 s
-hard-CPU and 920 s wall time. Its process monitor records possible
-interference but does not guarantee exclusivity; a dedicated host with no
-foreign load is an operational prerequisite. No formal result exists yet. The preregistration release
+hard-CPU and 920 s wall time. r8 replaces the record-only monitor with a
+one-second `/proc` monitor over P-core logical CPUs 0–15. A foreign process is
+sustained contention only at at least 50% of one CPU equivalent for 10
+consecutive seconds; launch waits for no current sustained contender, and only
+cases active during a later interval are tainted. A completely idle dedicated
+host is not required. No formal result exists yet. The preregistration release
 `hard-case-dataset-v2-formal-prereg-r6-20260727` was published and remotely
 verified before either repetition; archive SHA-256
 `e0a5421ff9cdc5147ce035e3df4dfbff201925ed4781ee712c8d7e8ef02ea590`.
@@ -137,10 +140,11 @@ all empty rows are excluded. Neither started task completed, so the attempt
 contains zero reusable case outcomes. Failure capture completed, with artifact
 manifest SHA-256
 `385d369692fa7ed31b753a234d9d150a14ef4586d6583f0157556538450183a6`.
-Code `f8b7a98079de11727a61a22eb3257c6d12bb950f` implements an r8 recovery
-format that retains complete, untainted rows from future interrupted primaries
-and reruns only explicitly tainted or incomplete cases, with a hashed per-row
-provenance map. r8 preregistration and formal measurement remain pending.
+Code `558e54c5da5982db46ffb8fbca4704f4b6e03f21` implements the r8 contention
+monitor and recovery format. It retains complete, untainted rows from future
+interrupted primaries, reruns only explicitly tainted or incomplete cases, and
+rejects contaminated replacement attempts, with a hashed per-row provenance
+map. r8 preregistration and formal measurement remain pending.
 
 ## Hard-case dataset v1
 
