@@ -197,7 +197,7 @@ row to its source result.
 
 | Frozen cap-16 identifier | SHA-256 / value |
 |---|---|
-| Code | `a5d0e0fca8042046c408affb48220548aed0335c` |
+| Code | `d8a759d05fb4d6a23d55f63ae9391ffe00fa42f7` |
 | Raw 988-task manifest | `68aec5cee4b23833cd967bf8fdd91c9f51aa4d0706fc6aac9ae64ee211bc2152` |
 | License-audited 954-task manifest | `53c724adc5bbaecdc77b8ceb29989a39496b0da8b535a973f6d5e1327a3960ae` |
 | Incremental 254-task manifest | `490f2337d68fba626f34eed05abb64c772c752289bab31689b354240d2146876` |

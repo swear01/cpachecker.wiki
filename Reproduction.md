@@ -386,4 +386,4 @@ all 254 accepted rows without cross-attempt ambiguity.
 
 Before launch, download `hard-case-dataset-v2-cap16-prereg-r1-20260728` and verify both checksum
 layers, safe archive members, tag resolution, exact manifests and a
-byte-identical reconstruction. The preregistration code is `a5d0e0fca8042046c408affb48220548aed0335c`; the exact Wiki commit and archive hash are recorded after remote publication and verification, before launch.
+byte-identical reconstruction. The preregistration code is `d8a759d05fb4d6a23d55f63ae9391ffe00fa42f7`; the exact Wiki commit and archive hash are recorded after remote publication and verification, before launch.
