@@ -3,6 +3,7 @@
 - [Soundness](Soundness-and-Trust-Boundary)
 - [Baseline Protocol](Baseline-Protocol)
 - [Hard Cases](Hard-Case-Dataset)
+- [Generic Formal Recovery](Generic-Formal-Recovery-Amendment)
 - [Context Schemas](Context-Schemas)
 - [Predicate Lifecycle](Predicate-Lifecycle)
 - [Multi-Agent Design](Multi-Agent-Design)

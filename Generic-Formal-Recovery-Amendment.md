@@ -1,0 +1,60 @@
+# Generic Formal Recovery Amendment
+
+This is the single attempt-independent Dataset-v2 formal-recovery amendment.
+It replaces revision-specific interrupted-attempt selectors without changing
+task selection, stock CPAchecker semantics, resource limits, classifiers, or
+the Phase-B cohorts.
+
+## Frozen implementation
+
+- Code: `6d35de92f61f0686259b71f05a6d8417b60c0694`
+- Cap-8: `N2/c4`, 16-task deterministic micro-shards
+- Cap-16: `N1/c4`, one case at a time, 8-task deterministic micro-shards
+- P-cores: `0,2,4,6,8,10,12,14`
+- Limits: 900 s CPU, 910 s hard CPU, 920 s wall, 15 GB memory, 10,000 MB heap
+- Stock closure: CPAchecker `1848f9eb...`, SV-Benchmarks `9cf91981...`,
+  BenchExec `edb95ed3...`, pinned JDK `867ff62e...`, MathSAT5
+
+Each migration authenticates its parent manifest, exact task-set hash,
+per-attempt runtime closure and worker count, host, result and evidence
+hashes, boot identity, monitor evidence, and completion state. Rows are
+classified independently as reusable, tainted, structurally incomplete,
+verifier failure, or invalid evidence. Ambiguity, duplicate identities,
+mutated evidence, mixed definitions, missing provenance, or incompatible
+schema versions fail closed.
+
+Pending work is derived only from settled `(repetition, task)` identities in
+the append-only seed and ledger. Every new shard has an authorization,
+definition, task-set hash, process descriptor, result, monitor evidence,
+attempt marker, taint record, ledger entry, and completion state. A pre-task
+launcher failure may be abandoned only with authenticated lifecycle evidence;
+otherwise the same authorization is reused.
+
+Historical definitions whose absolute prefix changed when their result tree
+was preserved are accepted only by the migration validator. Their exact XML
+hash, fixed topology, task-set basename, sibling task-set contents, parent
+manifest, and task-set hash must still agree. Markerless legacy monitor gaps
+taint every uncovered row. New authorized attempts retain complete-monitor
+requirements.
+
+## Actual interrupted-tree migration tests
+
+| Cohort | Attempts replayed | Settled rows | Reusable | Verifier failure | Seed SHA-256 | Audit |
+|---|---:|---:|---:|---:|---|---|
+| cap-8 | 4 | 350 | 347 | 3 | `00360802...0213` | `145ae476...8d42` |
+| cap-16 | 5 | 97 | 93 | 4 | `48550c7a...97dd` | `66beaa67...6a28` |
+
+Both host-local environment-gated tests replayed every migration against the
+actual append-only interrupted trees and passed. The cap-8 counts are
+repetition 1 = 270 and repetition 2 = 80 before the still-running authorized
+attempt. The cap-16 audit covers attempts 0–4; sealed attempt 5 remains
+separate until its previously authorized marker recovery is completed.
+
+## Operational corrections
+
+A new preregistration is required for task selection, host policy,
+concurrency, limits, classification, acceptance, recovery trust boundaries,
+benchmark code, configuration closure, or artifact schema. A logged
+pre-task correction does not require a new experimental revision when proof
+shows zero benchmark tasks ran, including a launcher path, D-Bus environment,
+missing historical Git object, pinned-JDK path, or clean-checkout repair.
