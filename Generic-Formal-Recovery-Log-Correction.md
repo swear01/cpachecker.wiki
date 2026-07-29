@@ -141,3 +141,16 @@ skips; log SHA-256 is
 The test executes both an ancestor acceptance and an unrelated-commit
 rejection. Use remains disabled until v4 is immutable and a mandatory fresh
 download verifies it.
+
+Release
+`hard-case-dataset-v2-generic-formal-recovery-prereg-v4-20260730`
+(`362012768`) is immutable. The archive and outer checksum-manifest SHA-256
+values are
+`6bd8bcc9033c4919b240dc720ff7e4f0d1d6250d97e65837ee59f3e49abe47a9`
+and
+`599783a5b1ab3ebf663e23283f013a79ebc07739621f3a924259fc7b1a9c6600`.
+Mandatory fresh download passed both checksum layers, safe topology, exact
+code/Wiki pins, pre-task evidence, and all 63 tests with three
+environment-gated skips. Verification-report SHA-256 is
+`227e9a20f07b5915a495fae6f3b14a2ad36bf5acae1056fc19a62603af3183dc`.
+Use is enabled.
