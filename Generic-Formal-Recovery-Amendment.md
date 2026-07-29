@@ -7,7 +7,7 @@ the Phase-B cohorts.
 
 ## Frozen implementation
 
-- Code: `6d35de92f61f0686259b71f05a6d8417b60c0694`
+- Code: `6d35de92f6c9de65a4a9b72cf54228b5f652ff61`
 - Cap-8: `N2/c4`, 16-task deterministic micro-shards
 - Cap-16: `N1/c4`, one case at a time, 8-task deterministic micro-shards
 - P-cores: `0,2,4,6,8,10,12,14`
