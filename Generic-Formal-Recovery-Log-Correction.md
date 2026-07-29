@@ -93,3 +93,19 @@ evidence was not modified.
 No attempt-6 row may be accepted and no further cap-16 shard may launch until
 the corrective release is immutable and a mandatory fresh download verifies
 the code, this preregistration, checksums, tests, and diagnostic evidence.
+
+## Publication
+
+Release
+`hard-case-dataset-v2-generic-formal-recovery-prereg-v3-20260730`
+(`362002229`) is immutable. The archive SHA-256 is
+`c66847fdef40663ea272c190b573b28758ac4d4a2313ceb6a97b59904370519f`
+and its outer checksum manifest SHA-256 is
+`220ce20112904865a29459e415255a8bd83d4bb6fe33dd91062b80a502f6d200`.
+
+Mandatory fresh-download verification passed both checksum layers, safe
+archive topology, exact code and preregistration pins, diagnostic evidence,
+and all 63 tests with three environment-gated skips. The verification report
+SHA-256 is
+`eefa2ddf3ae73520a48d6658aa15e2a074a889d68140ada93a25af87d2a2642b`.
+Use is enabled.
