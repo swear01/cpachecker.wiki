@@ -108,4 +108,36 @@ archive topology, exact code and preregistration pins, diagnostic evidence,
 and all 63 tests with three environment-gated skips. The verification report
 SHA-256 is
 `eefa2ddf3ae73520a48d6658aa15e2a074a889d68140ada93a25af87d2a2642b`.
-Use is enabled.
+
+## Source-ancestry correction
+
+The first post-publication launch (`launch-002`) failed closed before output
+initialization because the runner required the frozen protocol
+`source_commit` (`6d35de92f6`) to equal the externally preregistered recovery
+implementation (`23b702d818`). The launch ran zero benchmark tasks and
+created no attempt 7. Its authorization and launch-log SHA-256 values are
+`8802c08e9390e78107c7a5634053b1f1419f337d86504ddd268f4ea96ca23a3e`
+and
+`df63b7d063db7c77f922b7344f7289eecc5998718d8b8ae272092956ba350d30`.
+The authenticated live-gate SHA-256 is
+`09fa18021eeba6618649d09076e1e633c5a8359ba3ee494fdc5f42310388d090`.
+
+This preregisters one minimal fail-closed correction:
+
+- Code: `c8619b6c21dc018226da695f7c832ce375917d24`
+- Intended release:
+  `hard-case-dataset-v2-generic-formal-recovery-prereg-v4-20260730`
+- The protocol `source_commit` must exist and be a Git ancestor of the exact
+  revision-addressed active recovery implementation.
+- A missing, unrelated, or malformed source commit fails closed.
+- The exact active implementation remains pinned by saved research
+  provenance and its immutable external release.
+
+This changes no protocol byte, task, shard, stock closure, resource limit,
+host, concurrency, classifier, result acceptance rule, monitor rule, or
+artifact schema. The full 63-test suite passed with three environment-gated
+skips; log SHA-256 is
+`8a2e35a6a06f4357c864927875d42e15ad4db5c42f19e6dcffb2680b89406779`.
+The test executes both an ancestor acceptance and an unrelated-commit
+rejection. Use remains disabled until v4 is immutable and a mandatory fresh
+download verifies it.
