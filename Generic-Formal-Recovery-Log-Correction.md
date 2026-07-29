@@ -20,31 +20,35 @@ unaccepted.
 
 The failure exposed two general `N1` log forms that the synthetic concurrent
 tests did not cover: nested tasks shortened to a basename and sequential
-compact rows without explicit `starting` records.
+compact rows without explicit `starting` records. Actual-tree replay then
+exposed a third form: a canonical task path with only the leading `c/`
+directory omitted.
 
 ## Frozen correction
 
-- Code: `10bc2aac1591e1b6038e1ff79babb62f985868dc`
+- Code: `23b702d8186466b79331d523fbd96924cedbaefc`
 - Parent immutable release:
   `hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730`
 - Intended corrective release:
-  `hard-case-dataset-v2-generic-formal-recovery-prereg-v2-20260730`
+  `hard-case-dataset-v2-generic-formal-recovery-prereg-v3-20260730`
 
 The parser applies these rules:
 
 1. A logged path token must match the authenticated shard task identity
    exactly.
-2. A token with no directory may resolve by basename only when exactly one
+2. A token may restore exactly one omitted leading canonical `c/` directory.
+   Any other path rewrite fails closed.
+3. A token with no directory may resolve by basename only when exactly one
    authenticated shard task has that basename. Zero or multiple matches fail
    closed.
-3. If any explicit `starting` record exists, the log uses concurrent grammar:
+4. If any explicit `starting` record exists, the log uses concurrent grammar:
    every unmarked task row must pair with an explicit start, and mixed
    unpaired rows fail closed.
-4. If no explicit `starting` record exists, the log uses sequential compact
+5. If no explicit `starting` record exists, the log uses sequential compact
    grammar: each task-row timestamp is its start. A structurally complete
    row's end is start plus the authenticated XML wall time. An incomplete row
    receives no derived completion.
-5. XML/log row-set equality, monitor coverage, timeline bounds, duplicate
+6. XML/log row-set equality, monitor coverage, timeline bounds, duplicate
    detection, and contention classification remain unchanged.
 
 The correction never derives a verdict or reusable row from a console status.
@@ -54,17 +58,37 @@ Authenticated structured XML remains the only completion/outcome oracle.
 
 The 63-test suite passed with three environment-gated external-evidence skips;
 log SHA-256 is
-`8ed5c21507aa97f456ed1c821f73b7488ac1a813f0adc5a05d77086a4b800b98`.
-The tests include nested unique and ambiguous basenames, concurrent
-start/completion records, and sequential compact rows whose ends are bounded
-from XML wall time.
+`690f2ac9f946064af62957965877c7df41739cfd8bf6f8a45de2d0d8b94c2834`.
+The tests include canonical `c/` restoration, nested unique and ambiguous
+basenames, concurrent start/completion records, and sequential compact rows
+whose ends are bounded from XML wall time.
 
 A zero-benchmark-task diagnostic against the preserved attempt first exposed
 the compact-row condition (`command.stderr`
 `f545ca96fe17293e3eff2d8462da56def0505b4a84f28d9dd031c83318aa66e0`).
-The final code then parsed the same immutable inputs with zero tainted rows;
-diagnostic report SHA-256 is
-`c71f55cb1de240b601f70de0e5c8ae6141d4976d462c5fd5ef79e64d8c3025b4`.
+The interim `v2` tag
+`3fdd7f73726ce12c1881b223ca99275b3dd69190` was rejected before publication:
+cap-8 and cap-16 actual-tree replays failed closed on the missing canonical
+`c/` prefix. No release was created and zero benchmark tasks ran. The failed
+replay logs are preserved with SHA-256
+`cd6d6ee54d64868fbe9343a223ef4a680bef7b93a908bc293e48455bfbfa4861`
+and
+`06dd5d771fddacb603b40b8038b1da8a09b847ed1cf68b24be560fdefc1b96a3`.
+
+The final code passed both actual-tree replays. The cap-8 log SHA-256 is
+`58c9622fedb8c9583cf25349e11ecdc55531c0f823e16308fa8a2bdd4414a57e`.
+The fresh cap-16 diagnostic report and actual-tree log SHA-256 values are
+`7a1f63fac7999d8dd8f045338b8d1a95b5201398ca10b3e4da51f370a67f9f9d`
+and
+`8245fc7416b4aa55f361b880ce78daef8d6ea83ca32819e9bfc806c12bf8ad48`.
+It parsed the immutable attempt inputs with zero tainted rows and ran zero
+benchmark tasks.
+
+The earlier cap-16 diagnostic directory at code `10bc2aac15` was modified
+after its report when follow-up parser replays staged new source into it. Its
+failed replay log remains evidence, but its directory checksum manifest and
+report are invalid and excluded from the corrective release. Formal attempt
+evidence was not modified.
 
 No attempt-6 row may be accepted and no further cap-16 shard may launch until
 the corrective release is immutable and a mandatory fresh download verifies
