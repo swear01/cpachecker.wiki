@@ -7,7 +7,8 @@ the Phase-B cohorts.
 
 ## Frozen implementation
 
-- Code: `6d35de92f6c9de65a4a9b72cf54228b5f652ff61`
+- Protocol source: `6d35de92f6c9de65a4a9b72cf54228b5f652ff61`
+- Active immutable descendant: `c8619b6c21dc018226da695f7c832ce375917d24`
 - Cap-8: `N2/c4`, 16-task deterministic micro-shards
 - Cap-16: `N1/c4`, one case at a time, 8-task deterministic micro-shards
 - P-cores: `0,2,4,6,8,10,12,14`
@@ -41,14 +42,32 @@ requirements.
 
 | Cohort | Attempts replayed | Settled rows | Reusable | Verifier failure | Seed SHA-256 | Audit |
 |---|---:|---:|---:|---:|---|---|
-| cap-8 | 4 | 350 | 347 | 3 | `00360802...0213` | `145ae476...8d42` |
+| cap-8 | 5 | 350 | 347 | 3 | `6b4f37c3...e2bc` | `abd8dc43...6eb7` |
 | cap-16 | 5 | 97 | 93 | 4 | `48550c7a...97dd` | `66beaa67...6a28` |
 
 Both host-local environment-gated tests replayed every migration against the
 actual append-only interrupted trees and passed. The cap-8 counts are
-repetition 1 = 270 and repetition 2 = 80 before the still-running authorized
-attempt. The cap-16 audit covers attempts 0–4; sealed attempt 5 remains
-separate until its previously authorized marker recovery is completed.
+repetition 1 = 270 and repetition 2 = 80. Its fifth legacy attempt completed
+190 rows, but all are tainted by authenticated P-core contention and add no
+settled row. The cap-16 table records the original migration seed; subsequent
+accepted micro-shards are append-only ledger entries.
+
+### Cap-8 activation correction
+
+Two pre-task cap-8 activations ran zero benchmark tasks and failed closed.
+Protocol v1 pinned the legacy runtime-closure digest instead of the closure
+emitted by the immutable generic runner. Protocol v2 corrected that pin, then
+actual-tree replay found that the seed still named the mutable legacy
+`provenance/runtime-closure.txt` after the runner had archived it byte-for-byte.
+
+Migration v3 binds the same 350 rows to the pre-existing immutable archive
+`provenance/invocations/1785366914415336988/runtime-closure.txt`. Row
+identities, classifications, results and task outcomes are unchanged.
+Actual-tree replay passes with migration `53dc2201...0014`, seed
+`6b4f37c3...e2bc`, and audit `abd8dc43...6eb7`. Frozen protocol
+`f77b1a55...3e3a` then replays 270/80 settled and 0/190 pending, with the same
+eleven 16-task shards and final 14-task shard. Rejected protocol copies remain
+byte-preserved; no benchmark task was authorized under them.
 
 ## Operational corrections
 
