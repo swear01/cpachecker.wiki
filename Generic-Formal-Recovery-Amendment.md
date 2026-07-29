@@ -58,3 +58,9 @@ benchmark code, configuration closure, or artifact schema. A logged
 pre-task correction does not require a new experimental revision when proof
 shows zero benchmark tasks ran, including a launcher path, D-Bus environment,
 missing historical Git object, pinned-JDK path, or clean-checkout repair.
+
+## Immutable publication
+
+Prerelease [`hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730) is release `361958562` with GitHub `immutable=true`. Annotated tag object `fe898b54cb42705972807620181c950907ec0118` peels to the frozen code above. Archive and outer-checksum hashes are `e6044665ce258ed44cbd9d87733efaa2a1bc90777b8a08db924b4dbf63217ec4` and `0f4ad27c9f890e8c69528cd65e6f40fd7cdad6329a22a617d62b295aeed46aee`.
+
+Mandatory fresh download verification passed all seven remote assets, both checksum layers, safe 31-member extraction, exact nine-file code closure, exact Wiki protocol, and 63 tests with three environment-gated skips. Verification summary SHA-256 is `45df31d142986bc1cbbd3486c0e2e4e83774a76c37158853a4a943ea298d9e56`. The amendment is authorized for new append-only attempts; historical evidence remains unchanged.

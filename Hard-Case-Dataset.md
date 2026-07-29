@@ -470,3 +470,5 @@ rows: 347 reusable, three verifier failures) and cap-16 attempts 0–4
 (97 settled rows: 93 reusable, four verifier failures). The frozen remaining
 work uses 16-task cap-8 and 8-task cap-16 micro-shards; cap-16 remains
 single-case `N1/c4`. See [[Generic Formal Recovery Amendment]].
+
+The generic amendment prerelease [`hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730) is immutable release `361958562`. Archive SHA-256 is `e6044665ce258ed44cbd9d87733efaa2a1bc90777b8a08db924b4dbf63217ec4`; outer checksums are `0f4ad27c9f890e8c69528cd65e6f40fd7cdad6329a22a617d62b295aeed46aee`. Mandatory fresh download verification passed both checksum layers, safe extraction, exact code/Wiki pins and 63 tests; summary `45df31d142986bc1cbbd3486c0e2e4e83774a76c37158853a4a943ea298d9e56`. New append-only micro-shard recovery attempts are now authorized.
