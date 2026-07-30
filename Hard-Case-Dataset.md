@@ -472,3 +472,34 @@ work uses 16-task cap-8 and 8-task cap-16 micro-shards; cap-16 remains
 single-case `N1/c4`. See [[Generic Formal Recovery Amendment]].
 
 The generic amendment prerelease [`hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730) is immutable release `361958562`. Archive SHA-256 is `e6044665ce258ed44cbd9d87733efaa2a1bc90777b8a08db924b4dbf63217ec4`; outer checksums are `0f4ad27c9f890e8c69528cd65e6f40fd7cdad6329a22a617d62b295aeed46aee`. Mandatory fresh download verification passed both checksum layers, safe extraction, exact code/Wiki pins and 63 tests; summary `45df31d142986bc1cbbd3486c0e2e4e83774a76c37158853a4a943ea298d9e56`. New append-only micro-shard recovery attempts are now authorized.
+
+## Cap-16 pending-only host migration preregistration
+
+Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
+triggered the frozen migration gate. The owner chose pending-only migration
+to Valkyrie: authenticated Athena rows remain byte-preserved, and neither
+completed repetition-1 rows nor the full cohort are rerun. The frozen seed
+contains 161 settled repetition-1 rows (155 reusable and six verifier
+failures); exactly 63 repetition-1 and 224 repetition-2 rows remain pending.
+The pending order is the unchanged 224-task parent manifest and is partitioned
+into eight and 28 deterministic 8-task shards.
+
+The stock CPAchecker, SV-Benchmarks, BenchExec, JDK, solver, property,
+configuration closure and 900/910/920-second limits are unchanged. Valkyrie
+runs one four-core cap-16 case at a time and only after cap-8 releases the
+experiment P-cores. Host-stratified classification never applies the
+200-second threshold across hosts: mixed-host correct/correct is
+`cross_host_runtime_out_of_scope`; repeated timeout, OOM or semantic UNKNOWN
+may be `stable_analysis_unsolved`; correct/unsolved is `mixed`; verifier,
+wrong-result and infrastructure failures remain excluded or quarantined.
+
+The frozen implementation is `8fb50099c89afb3c557f765e20a20e89dd1aa392`.
+Manifest, export, migration, seed and protocol SHA-256 values are
+`7ad21cb5...49f`, `31151a15...c4`, `6e9ab8ab...253`,
+`77b88336...e6e` and `7059921c...a846`; the package inventory is
+`e621fc42...7f8`. Local full-evidence replay passed with report
+`3b1661c1...e00f`; live-state snapshot `40d3c1aa...f7084` records cap-8
+160/110 and cap-16 161/63 + 0/224 before publication. Failed exporter
+development attempts were preprocessing-only, preserved append-only and ran
+zero benchmark tasks. No migrated cap-16 task may start until the Wiki commit,
+immutable prerelease and mandatory fresh numeric-ID download replay all pass.
