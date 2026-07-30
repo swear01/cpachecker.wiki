@@ -501,5 +501,25 @@ Manifest, export, migration, seed and protocol SHA-256 values are
 `3b1661c1...e00f`; live-state snapshot `40d3c1aa...f7084` records cap-8
 160/110 and cap-16 161/63 + 0/224 before publication. Failed exporter
 development attempts were preprocessing-only, preserved append-only and ran
-zero benchmark tasks. No migrated cap-16 task may start until the Wiki commit,
-immutable prerelease and mandatory fresh numeric-ID download replay all pass.
+zero benchmark tasks. The Wiki commit, immutable prerelease `362273889` and
+mandatory fresh numeric-ID replay `0e31a627...e58f5` all passed; migrated
+execution remains queued behind the active cap-8 run.
+
+## Phase-C Valkyrie host alignment
+
+Phase-C preparation `268a81fe60` supersedes the never-executed Athena
+cap-16 probe profile. The already-triggered hardware migration gate fixes both
+strict EMPTY-provider cohorts to Valkyrie, `/usr/bin/python3.10`, PyYAML 5.4.1,
+the Valkyrie P-core lock, and BenchExec `N8/c1`. This changes no task,
+classification, limit, CPAchecker runtime, provider, telemetry rule or
+downstream split; it only prevents cap-16 Phase C from returning to the host
+that crossed the frozen reboot threshold. The combined Phase-B/Phase-C/Phase-D
+branch is `issue16-phase-cd-host-migration-integration`.
+
+The cap-16 probe identity, plan, result, process descriptor and markerless
+recovery fixtures now authenticate Valkyrie and reject the superseded host
+profile. Full verification passed 115 tests with three expected
+environment-dependent skips; log SHA-256 is
+`f73ab9463822ff3d2173a6dbcaf9f758da03d8442a458490a32ec3933b6d0e0c`.
+All Phase-B aggregate pins remain pending, so no Phase-C output can be created
+and no Phase-C benchmark task has started.
