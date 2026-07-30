@@ -558,6 +558,16 @@ report and postpublication audit hashes are `f090f998...d05` and
 `0cbca8e9...bb88`. Only affected or pending tasks run; accepted rows are never
 rerun.
 
+The first postpublication waiter ran zero benchmark tasks and produced no launch
+authorization. Its availability gate observed only the eight measurement CPUs,
+so it could miss foreign work on their sibling SMT threads. It was stopped
+before the runner and replaced under the frozen pre-task operational-correction
+policy. Invocation `7fd71a72...8ff5` keeps measurement CPUs
+`0,2,4,6,8,10,12,14` unchanged but observes every P-core logical CPU `0-15`.
+A separate 60-second availability monitor now records Valkyrie, Athena and
+Cthulhu without changing the frozen host assignment or touching foreign
+processes.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution

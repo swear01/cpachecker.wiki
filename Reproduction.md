@@ -670,3 +670,16 @@ checksum file, verification report and postpublication audit hashes are
 A clean v3 stage may now resume: accept the seven uncontended attempt-8 rows
 atomically, rerun its nine affected rows, and continue only the deterministic
 pending micro-shards.
+
+The initial v3 waiter was stopped before authorization, runner entry or any
+benchmark task because its inherited live gate sampled only the eight
+measurement CPUs. Physical P-core siblings share execution resources, so the
+replacement waiter observes logical CPUs `0-15` while leaving the fixed
+measurement affinity `0,2,4,6,8,10,12,14` unchanged. Correction report SHA-256
+is `a2e8607c...620c`; active InvocationID is `7fd71a72...8ff5`.
+
+Fleet availability is independently sampled every 60 seconds by
+`vguide-three-host-availability-monitor-20260731.service` on an E-core. Its
+append-only JSONL covers Valkyrie, Athena and Cthulhu. This monitor is
+informational: it neither launches work nor changes the preregistered host
+policy.
