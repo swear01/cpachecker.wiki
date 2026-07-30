@@ -658,10 +658,15 @@ machine-after and machine-check paths; a markerless incomplete result still
 requires the exact versioned recovered trio. Partial, symlinked, relocated,
 mixed or malformed evidence fails closed.
 
-Preregister v3, verify every release asset from the numeric release ID, and
-replay `recover-formal-attempt` read-only against the production tree before
-staging. The replay must select the canonical normal teardown, leave the
-production directory digest and 270/0 + 160/110 state unchanged, and create no
-marker. Only then may a clean v3 stage resume: accept the seven uncontended
-attempt-8 rows atomically, rerun its nine affected rows, and continue only the
-deterministic pending micro-shards.
+Immutable prerelease
+[`hard-case-dataset-v2-load-monitor-rounding-prereg-v3-20260731`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-load-monitor-rounding-prereg-v3-20260731)
+is release `362580781`. Fresh numeric-ID download verified all 18 assets, the
+annotated tag and exact code pin, 116 tests, the 17-page Wiki archive, unchanged
+production digest `3eacb930...e7c1`, unchanged 270/0 + 160/110 state and the
+canonical attempt-8 teardown selection without creating a marker. The outer
+checksum file, verification report and postpublication audit hashes are
+`2c3baace...7558`, `f090f998...d05` and `0cbca8e9...bb88`.
+
+A clean v3 stage may now resume: accept the seven uncontended attempt-8 rows
+atomically, rerun its nine affected rows, and continue only the deterministic
+pending micro-shards.

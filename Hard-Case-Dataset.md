@@ -548,10 +548,15 @@ for the canonical normal teardown of the complete attempt; every prior byte is
 preserved. Actual-tree read-only replay selects the canonical evidence and
 leaves the 983-entry production digest unchanged. Both bounded reviewers
 approved; 116 tests pass with three configured external-evidence skips
-(`e8d08657...b29c`). No recovery or measurement may run until immutable
-`hard-case-dataset-v2-load-monitor-rounding-prereg-v3-20260731` publication and
-mandatory fresh numeric-ID verification pass. Afterward, only affected or
-pending tasks run; accepted rows are never rerun.
+(`e8d08657...b29c`). Immutable prerelease
+[`hard-case-dataset-v2-load-monitor-rounding-prereg-v3-20260731`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-load-monitor-rounding-prereg-v3-20260731)
+is release `362580781` / `RE_kwDOSgQXyM4VnIst`; outer checksums are
+`2c3baace...7558`. Mandatory fresh numeric-ID download verified all 18 assets,
+the annotated tag and code pin, 116 tests, the 17-page Wiki archive, unchanged
+production state and the canonical attempt-8 teardown selection. Verification
+report and postpublication audit hashes are `f090f998...d05` and
+`0cbca8e9...bb88`. Only affected or pending tasks run; accepted rows are never
+rerun.
 
 ## Cap-16 pending-only host migration preregistration
 
