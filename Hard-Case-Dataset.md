@@ -473,6 +473,29 @@ single-case `N1/c4`. See [[Generic Formal Recovery Amendment]].
 
 The generic amendment prerelease [`hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730`](https://github.com/swear01/cpachecker/releases/tag/hard-case-dataset-v2-generic-formal-recovery-prereg-v1-20260730) is immutable release `361958562`. Archive SHA-256 is `e6044665ce258ed44cbd9d87733efaa2a1bc90777b8a08db924b4dbf63217ec4`; outer checksums are `0f4ad27c9f890e8c69528cd65e6f40fd7cdad6329a22a617d62b295aeed46aee`. Mandatory fresh download verification passed both checksum layers, safe extraction, exact code/Wiki pins and 63 tests; summary `45df31d142986bc1cbbd3486c0e2e4e83774a76c37158853a4a943ea298d9e56`. New append-only micro-shard recovery attempts are now authorized.
 
+## Load-monitor duration serialization amendment
+
+Cap-8 repetition-2 attempt 8 completed all 16 structural XML rows, then failed
+before its completion marker, taint manifest or ledger mutation because the
+loader compared a rounded `10.0`-second duration to the contention boolean.
+The producer had measured `9.999520` seconds and correctly emitted
+`contended=false`. Result, BenchExec log and monitor SHA-256 values are
+`6fda96c4...12f5`, `3b6f35fc...bb04` and `b13d206e...cd7f`;
+postfailure state `cac98d6b...ee9` still reports repetition 2 as 160 accepted
+and 110 pending.
+
+Reviewed code `f0649300aa9b865641f180b72f93155e91b0dd40` fixes the shared
+trust boundary without naming an attempt. It accepts either contention boolean
+only in the canonical millisecond bin that straddles exactly ten seconds,
+requires finite canonical numeric evidence, and bounds the independent
+wall/monotonic comparison to half a millisecond plus ten microseconds. Values
+outside that bin still fail closed. Both bounded reviewers approved the final
+diff; 116 tests pass with three environment skips. Read-only replay taints nine
+contention-overlapping rows and leaves seven structurally complete rows
+eligible for authenticated reuse, but no row may be accepted until this
+outcome-independent amendment is published immutably and freshly downloaded
+and verified.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
