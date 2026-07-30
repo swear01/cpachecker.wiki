@@ -497,8 +497,9 @@ outcome-independent amendment is published immutably and freshly downloaded
 and verified.
 
 Immutable v1 preregistration release `362322120` and its mandatory numeric-ID
-fresh replay passed (`1e035783...cf7`), but the subsequent lock-held production
-preflight stopped before any benchmark task or output mutation. Integrated
+fresh replay passed (`1e035783...cf7`), but the subsequent pre-run production
+state validation stopped before the runner, benchmark task or output mutation.
+Integrated
 Phase-C code had accidentally made markerless legacy missing-monitor coverage
 reject instead of conservatively tainting uncovered rows. After restoring that
 documented rule, actual-tree replay exposed a maximum authenticated
