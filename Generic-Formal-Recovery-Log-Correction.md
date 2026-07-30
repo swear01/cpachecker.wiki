@@ -142,6 +142,46 @@ The test executes both an ancestor acceptance and an unrelated-commit
 rejection. Use remains disabled until v4 is immutable and a mandatory fresh
 download verifies it.
 
+## Marker-addressed taint correction
+
+Cap-8 `repetition-2-replacement-attempt-1` completed its frozen 16-task shard
+with BenchExec exit zero and wrote a structurally complete marker, but ledger
+acceptance failed closed before mutation. A legacy root-level taint file from
+the preserved r10 attempt had the same attempt label and was therefore read
+instead of a taint computed from the new marker.
+
+- Marker: `3e6da73a446bcc42030522c1ad67e51f11e2a88a3c7dbdb88fcf1e6d493dd995`
+- Result: `deabfa6349c2beed9ded19dc0bc6886fc36a82e37edaf550841addf58ed9a7b8`
+- Stale legacy taint:
+  `23f384bd4587fc59e590b30a023aad85f150575ac1ed512b1a526ab584a1c787`
+- Rejection: `formal taint manifest identity does not match`
+- Current state: 80 settled repetition-2 rows, 190 pending, one
+  `invalid_evidence` attempt; the completed 16 rows are not yet accepted
+
+This preregisters one attempt-independent correction at code
+`cf5500ff52f3c26e143400c46e3e6abd79e31d64`:
+
+1. A new formal taint path is addressed by the SHA-256 of its authenticated
+   completion marker, so historical attempts sharing a human-readable label
+   cannot alias it.
+2. The generic allocator reserves attempt labels found in every supported
+   historical artifact namespace, including root-level legacy taints and
+   generated/result/provenance trees.
+3. Unknown or malformed artifact names in those namespaces fail closed.
+4. Historical artifacts remain byte-for-byte unchanged.
+
+This changes the recovery artifact naming and allocator trust boundary only.
+It changes no task selection or order, protocol bytes, shard size, stock
+closure, resource limit, host, concurrency, classifier, monitor rule, or row
+eligibility. A fresh read-only replay against the preserved marker produced
+zero tainted rows and exact primary result hash
+`deabfa6349c2beed9ded19dc0bc6886fc36a82e37edaf550841addf58ed9a7b8`;
+audit SHA-256 is
+`11552ceba0a58963422a71bd0b9d0c3f0264baabce8b6d378fdcd3c8c819ef6d`.
+The 65-test suite passed with three environment-gated skips. Execution and
+ledger acceptance remain disabled until the v5 immutable prerelease is
+published and its mandatory fresh download is verified.
+
 Release
 `hard-case-dataset-v2-generic-formal-recovery-prereg-v4-20260730`
 (`362012768`) is immutable. The archive and outer checksum-manifest SHA-256
