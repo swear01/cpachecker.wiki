@@ -8,7 +8,7 @@ the Phase-B cohorts.
 ## Frozen implementation
 
 - Protocol source: `6d35de92f6c9de65a4a9b72cf54228b5f652ff61`
-- Active immutable descendant: `c8619b6c21dc018226da695f7c832ce375917d24`
+- Active immutable descendant: `cf5500ff52f3c26e143400c46e3e6abd79e31d64`
 - Cap-8: `N2/c4`, 16-task deterministic micro-shards
 - Cap-16: `N1/c4`, one case at a time, 8-task deterministic micro-shards
 - P-cores: `0,2,4,6,8,10,12,14`

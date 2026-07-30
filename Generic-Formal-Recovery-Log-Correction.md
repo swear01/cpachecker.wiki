@@ -179,8 +179,22 @@ zero tainted rows and exact primary result hash
 audit SHA-256 is
 `11552ceba0a58963422a71bd0b9d0c3f0264baabce8b6d378fdcd3c8c819ef6d`.
 The 65-test suite passed with three environment-gated skips. Execution and
-ledger acceptance remain disabled until the v5 immutable prerelease is
-published and its mandatory fresh download is verified.
+ledger acceptance remained disabled until the v5 immutable prerelease was
+published and its mandatory fresh download was verified.
+
+Release
+`hard-case-dataset-v2-generic-formal-recovery-prereg-v5-20260730`
+(`362164611`) is immutable. The archive and outer checksum-manifest SHA-256
+values are
+`3594f24bfde95f980f7b1c77e0c3b0005587cfae5b94dcc5a9d3324adaf9da08`
+and
+`c036db5ce5bef17670bd3cdb93003a9474e697dc74748f03f3af3b6fffefa37f`.
+Mandatory fresh-download verification passed all seven remote assets, both
+checksum layers, safe 32-member extraction, exact nine-file code and Wiki
+pins, incident checks, and 65 tests with three environment-gated skips.
+Verification SHA-256 is
+`7aca362ae4839197b4365098140fffbeefc3abecda0cbaea2e368033eefbcb01`.
+The correction is authorized for new append-only cap-8 recovery writes.
 
 Release
 `hard-case-dataset-v2-generic-formal-recovery-prereg-v4-20260730`
