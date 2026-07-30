@@ -515,7 +515,17 @@ epsilon from 10 to 50 microseconds. Canonical millisecond, finite-number and
 exact threshold-bin checks are unchanged. Actual cap-8 seed/ledger replay again
 returns 270/0 and 160/110 byte-equivalent state; 116 tests pass with three
 environment skips. Both bounded reviewers approved. V2 immutable publication
-and fresh numeric-ID verification are required before production replay.
+and fresh numeric-ID verification were required before production replay.
+
+Corrected immutable v2 preregistration is release `362329899`; outer checksums
+are `07490dc2...4449`. Mandatory numeric-ID download, safe extraction, exact
+code/Wiki pins, both targeted tests, attempt-8 taint replay and the full actual
+production seed/ledger replay passed with report `5d30932d...159d`. The
+subsequent lock-held production preflight stopped at the expected P-core lock
+with byte-identical state before/after; report `fd6e7ec4...b13c`, zero tasks.
+Unit `vguide-cap8-load-monitor-rounding-v2-wait-20260730.service` is launched
+and waits for unrelated P-core load to clear before authenticating the saved
+attempt and continuing its fixed pending shard.
 
 ## Cap-16 pending-only host migration preregistration
 
