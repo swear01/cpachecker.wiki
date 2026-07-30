@@ -566,7 +566,16 @@ policy. Invocation `7fd71a72...8ff5` keeps measurement CPUs
 `0,2,4,6,8,10,12,14` unchanged but observes every P-core logical CPU `0-15`.
 A separate 60-second availability monitor now records Valkyrie, Athena and
 Cthulhu without changing the frozen host assignment or touching foreign
-processes.
+processes. Its corrected v2 readiness view checks persistent user-manager
+delegation, available controllers and AppArmor rather than requiring an
+inactive `benchexec.slice` to retain `cpuset`. A zero-task transient probe
+confirmed that systemd enables `cpuset cpu memory pids` when a
+`Delegate=yes` scope starts and removes the idle controller state after the
+scope stops. Formal execution still requires its exact in-scope BenchExec
+preflight.
+The v2 monitor runs under Invocation `b91e9814...2c0e`; its script and
+operational-correction report are `523477b5...6d53` and
+`568b7e70...923d`. The v1 script and final log remain preserved.
 
 ## Cap-16 pending-only host migration preregistration
 

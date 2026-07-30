@@ -51,14 +51,20 @@ The runner checks all four revisions, clean stock status, forbidden LLM environm
 
 Every BenchExec scope changes to the stock checkout before container setup, exposes only that checkout through an ephemeral overlay, keeps the remainder of `/` read-only and hides `/home`. This prevents a caller working directory below `/home` from disappearing during tool-info initialization while preserving writable, captured witness output without host writes. BenchExec is started with a fixed minimal environment (`HOME`, locale, `PATH`, `JAVA`, and `PYTHONPATH`) so its result XML cannot persist unrelated credentials or session-specific variables from the invoking account.
 
-BenchExec's preflight must report `cpuset`, `cpu`, and `memory` cgroups. On this host, `/etc/systemd/system/user@1058.service.d/90-benchexec-delegate.conf` delegates `cpu cpuset memory pids`. Because of the systemd cpuset delegation bug, the persistent drop-in may enable the parent while leaving the already-created nested slice empty. An administrator must then apply the live workaround as root:
+BenchExec's preflight must report `cpuset`, `cpu`, and `memory` cgroups. On
+this host,
+`/etc/systemd/system/user@1058.service.d/90-benchexec-delegate.conf`
+persistently delegates `cpu cpuset memory pids`. Systemd enables these
+controllers dynamically while the launcher-created
+`systemd-run --user --scope --slice=benchexec -p Delegate=yes` scope is
+active and may remove them again after the scope stops. Consequently, an
+idle or absent `benchexec.slice`, or an empty idle
+`benchexec.slice/cgroup.subtree_control`, is not a readiness failure.
 
-```bash
-echo +cpuset | sudo tee \
-  /sys/fs/cgroup/user.slice/user-1058.slice/user@1058.service/benchexec.slice/cgroup.subtree_control
-```
-
-The exact `python3 -m benchexec.check_cgroups --no-thread` preflight must pass afterward. The live write persists only for the current hierarchy; the systemd drop-in remains the persistent configuration. An affinity-only run is not an accepted substitute.
+The exact `python3 -m benchexec.check_cgroups --no-thread` preflight must pass
+inside the delegated transient scope before a benchmark starts. A manual
+`subtree_control` write, an idle-slice file check, or an affinity-only run is
+not an accepted substitute.
 
 ## Result processing
 
