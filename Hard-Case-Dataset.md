@@ -527,6 +527,32 @@ Unit `vguide-cap8-load-monitor-rounding-v2-wait-20260730.service` is launched
 and waits for unrelated P-core load to clear before authenticating the saved
 attempt and continuing its fixed pending shard.
 
+The v2 gate later passed and the stock build and machine checks completed, but
+recovery stopped before any new benchmark task. The generic recovery command
+had synthesized incomplete-attempt teardown and reserved exit `125` even
+though attempt 8 already had structurally complete XML and canonical normal
+monitor/machine teardown. The completion validator correctly rejected that
+mixed state. The failed invocation created only its append-only
+revision-addressed recovery-evidence namespace; no attempt marker, taint,
+replacement plan or aggregate-ledger row was written. The production state
+remains cap-8 270/0 and 160/110, while the cap-16 waiter remains queued.
+
+Outcome-independent correction `977b509732437e12956a6f50a12f1428948debaf`
+does not name attempt 8 or change any task, limit, classifier, host, concurrency
+or acceptance criterion. A markerless complete XML result may reuse only all
+three exact canonical normal teardown files. A markerless incomplete result
+must use all three versioned recovered files. Partial, symlinked, relocated,
+mixed, malformed or conflicting evidence fails closed. If the failed v2
+versioned namespace already exists, it is authenticated but is not substituted
+for the canonical normal teardown of the complete attempt; every prior byte is
+preserved. Actual-tree read-only replay selects the canonical evidence and
+leaves the 983-entry production digest unchanged. Both bounded reviewers
+approved; 116 tests pass with three configured external-evidence skips
+(`e8d08657...b29c`). No recovery or measurement may run until immutable
+`hard-case-dataset-v2-load-monitor-rounding-prereg-v3-20260731` publication and
+mandatory fresh numeric-ID verification pass. Afterward, only affected or
+pending tasks run; accepted rows are never rerun.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
