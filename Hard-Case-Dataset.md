@@ -496,6 +496,26 @@ eligible for authenticated reuse, but no row may be accepted until this
 outcome-independent amendment is published immutably and freshly downloaded
 and verified.
 
+Immutable v1 preregistration release `362322120` and its mandatory numeric-ID
+fresh replay passed (`1e035783...cf7`), but the subsequent lock-held production
+preflight stopped before any benchmark task or output mutation. Integrated
+Phase-C code had accidentally made markerless legacy missing-monitor coverage
+reject instead of conservatively tainting uncovered rows. After restoring that
+documented rule, actual-tree replay exposed a maximum authenticated
+wall/monotonic delta of 0.539 ms in an older monitor, slightly above v1's
+0.510 ms comparison bound. No task, marker, taint or ledger entry was created.
+V1 remains immutable failed preflight evidence and is never used.
+
+Corrected code `0a9f6e75014dacffd574a4b3571adc050691e4b1` retains strict
+rejection for current complete-monitor attempts, restores conservative
+`missing_load_monitor_coverage` classification only for authenticated
+markerless legacy evidence, and changes only the independent clock-comparison
+epsilon from 10 to 50 microseconds. Canonical millisecond, finite-number and
+exact threshold-bin checks are unchanged. Actual cap-8 seed/ledger replay again
+returns 270/0 and 160/110 byte-equivalent state; 116 tests pass with three
+environment skips. Both bounded reviewers approved. V2 immutable publication
+and fresh numeric-ID verification are required before production replay.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
