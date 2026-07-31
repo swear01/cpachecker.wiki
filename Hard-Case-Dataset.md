@@ -595,6 +595,15 @@ The v2 monitor runs under Invocation `b91e9814...2c0e`; its script and
 operational-correction report are `523477b5...6d53` and
 `568b7e70...923d`. The v1 script and final log remain preserved.
 
+A persistent Valkyrie user timer,
+`vguide-three-host-capacity-check-30min.timer`, also invokes the same
+three-host snapshotter at every wall-clock `:00` and `:30`. It is pinned to
+Valkyrie with `ConditionHost=valkyrie`, survives logout and reboot through
+the enabled user timer, and writes a separate append-only 30-minute log plus
+an atomic latest snapshot. The check observes all three independent hosts;
+one sample is capacity evidence, not by itself scientific result acceptance
+or permission to overlap an already reserved four-core slot.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
