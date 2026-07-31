@@ -600,9 +600,13 @@ A persistent Valkyrie user timer,
 three-host snapshotter at every wall-clock `:00` and `:30`. It is pinned to
 Valkyrie with `ConditionHost=valkyrie`, survives logout and reboot through
 the enabled user timer, and writes a separate append-only 30-minute log plus
-an atomic latest snapshot. The check observes all three independent hosts;
-one sample is capacity evidence, not by itself scientific result acceptance
-or permission to overlap an already reserved four-core slot.
+an atomic latest snapshot. The check observes all three independent hosts.
+On Valkyrie it also summarizes a completed structural shard and launches the
+next frozen-order exploratory shard only when no CPAchecker/BenchExec process
+is active and four sibling-complete physical P-cores are below 50% usage.
+Shards 003--007 are frozen as 16/16/16/16/14 tasks from pending-manifest
+indices 32--109. Ambiguous, interrupted or malformed evidence fails closed;
+these runs remain exploratory and cannot enter the formal ledger directly.
 
 ## Cap-16 pending-only host migration preregistration
 
