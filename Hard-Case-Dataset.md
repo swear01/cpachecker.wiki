@@ -6,6 +6,24 @@ Hard cases are derived only from the clean stock baseline, never selected using 
 - **Stock-Unsolved:** for dataset v2, both stock repetitions are UNKNOWN, timeout, or out-of-memory; verifier and infrastructure failures are separate strata.
 - **Wrong:** quarantined and investigated; never included as ordinary unsolved data.
 
+## Exploration clearance versus final confirmation
+
+Dataset exploration does not require the entire host to be idle. It requires
+no competing CPAchecker/BenchExec experiment and enough physical P-core
+capacity for the assigned `N1/c4` or `N2/c4` run. Foreign load is recorded but
+is not itself a pre-launch veto. A reboot preserves structurally complete
+rows; only incomplete work is retried.
+
+Relaxed-clearance rows remain exploratory until the existing row validator and
+a final strict audit accept them for paper/runtime claims. Errors,
+infrastructure failures and wrong verdicts remain quarantined. This operational
+distinction does not allow augmented outcomes to select the dataset or weaken
+the primary hard-case classifier.
+
+Generic recovery evidence contains authenticated absolute process/result
+identities and cannot be made valid by copying its output root. Continue from
+the original authenticated root or create an explicitly separate screen.
+
 The machine-readable outputs are `results.csv`, `hard-over-200s.csv`, `unsolved.csv`, `summary.json`, and the full task manifest with source hashes. Dataset construction must pin the baseline result hash, code revision, task revision and this Wiki revision.
 
 Official competition witness validation is supplemental evidence. It is not a dataset-acceptance gate because its validator templates and resource limits answer the competition question, not this study's fixed-stock difficulty question. Ground-truth disagreement in a stock run still enters the wrong-result quarantine.
