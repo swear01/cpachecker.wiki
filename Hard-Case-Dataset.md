@@ -608,6 +608,17 @@ Shards 003--007 are frozen as 16/16/16/16/14 tasks from pending-manifest
 indices 32--109. Ambiguous, interrupted or malformed evidence fails closed;
 these runs remain exploratory and cannot enter the formal ledger directly.
 
+The first generated definitions for shards 003 and 004 incorrectly stored
+the `--heap` and `--timelimit` arguments in XML `value` attributes. BenchExec
+accepts argument values as element text, so both attempts ended structurally
+but every row was `ERROR (1)` before CPAchecker started. All 32 rows are
+quarantined as configuration failures and are never accepted or used for
+selection. Their bytes remain append-only. The timer was stopped before a
+third affected launch; unlaunched definitions 005--007 were corrected with
+zero tasks run, and the generic scheduler now rejects ERROR/INVALID/EXCEPTION
+summaries and prepares same-task append-only retries. Shard 003 retry 1 is
+prepared and waits only for a four-P-core slot.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
