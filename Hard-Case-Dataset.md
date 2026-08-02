@@ -657,6 +657,10 @@ recovery additionally requires the exact systemd invocation, a lifecycle
 heartbeat within 60 seconds of the previous boot boundary and no normal or
 failed teardown record; only structurally complete, monitor-covered rows are
 retained before retrying the remaining task identities.
+Attempt inputs are staged durably and atomically published after external
+authorization. Terminal evidence is also atomically published with a
+create-only per-attempt anchor. A clean authenticated finish remains normal
+completion even if the scheduler first summarizes it after a later reboot.
 
 ## Cap-16 pending-only host migration preregistration
 
