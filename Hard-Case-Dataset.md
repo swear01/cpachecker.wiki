@@ -677,6 +677,18 @@ verifier configuration, acceptance rule or measured output changed, so the
 frozen operational-correction policy requires neither an experimental
 revision nor a release.
 
+The second authorization at 2026-08-03 06:30 +08:00 also ran zero tasks. The
+benchmark definition referenced a byte-identical stage-local copy of
+`unreach-call.prp`; BenchExec matches each YAML task property by file identity,
+so all eight tasks were unselected and its result statistics reported `0
+Files`. Attempt `r1-r1-s000-1ceca25345a4-a002` remains byte-preserved and its
+eight identities remain pending. Evidence `92c48dba...593b` authenticates the
+predecessor runtime, journals, output inventory, and zero-row result. Future
+definitions use the same frozen property directly from the pinned
+SV-Benchmarks checkout. This pre-measurement path correction changes no task,
+property content, verifier, limit, classifier, or measured row, and creates no
+experimental revision or release.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
