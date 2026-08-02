@@ -662,6 +662,21 @@ authorization. Terminal evidence is also atomically published with a
 create-only per-attempt anchor. A clean authenticated finish remains normal
 completion even if the scheduler first summarizes it after a later reboot.
 
+### Pre-task cap-16 launcher correction
+
+The first Valkyrie cap-16 authorization at 2026-08-02 22:15 +08:00 ran zero
+benchmark tasks. Its systemd unit exited before lifecycle start, monitoring,
+BenchExec or result initialization because the relative `SHA256SUMS` entries
+were checked from the scheduler working directory instead of the attempt
+directory. Attempt `r1-r1-s000-1ceca25345a4-a001` remains byte-preserved and
+is classified as pre-task abandonment; its eight task identities remain
+pending. Evidence `77c509c6...f9f3` and a frozen operational-correction
+registry authenticate the predecessor runtime. Future attempts run the same
+inventory check with the attempt directory as `cwd`. No task, runtime limit,
+verifier configuration, acceptance rule or measured output changed, so the
+frozen operational-correction policy requires neither an experimental
+revision nor a release.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
