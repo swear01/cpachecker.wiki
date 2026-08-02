@@ -654,8 +654,8 @@ externally journal-anchored authorization, which binds the task inventory,
 runtime closure, scheduler, selected cores, boot and systemd unit before
 launch. Same-boot abnormal termination is never retryable. Boot-change row
 recovery additionally requires the exact systemd invocation, a lifecycle
-heartbeat within 60 seconds of the previous boot boundary and no normal or
-failed teardown record; only structurally complete, monitor-covered rows are
+heartbeat within 60 seconds of the previous boot boundary and confines any
+systemd teardown record to that authenticated boundary; only structurally complete, monitor-covered rows are
 retained before retrying the remaining task identities.
 Attempt inputs are staged durably and atomically published after external
 authorization. Terminal evidence is also atomically published with a
