@@ -617,7 +617,12 @@ selection. Their bytes remain append-only. The timer was stopped before a
 third affected launch; unlaunched definitions 005--007 were corrected with
 zero tasks run, and the generic scheduler now rejects ERROR/INVALID/EXCEPTION
 summaries and prepares same-task append-only retries. Shard 003 retry 1 is
-prepared and waits only for a four-P-core slot.
+complete. At 2026-08-02 15:30 +08:00, all seven valid shards covered the
+frozen 110-task pending population exactly once: 66 TIMEOUT, 15 OOM, two Java
+OOM, one timeout with Java OOM, two segmentation faults, 13 correct false and
+11 correct true. Aggregate `788847e6...3be` verifies every result and monitor
+hash plus exact frozen task order. The two original 16-row configuration-failure
+attempts remain quarantined, and the formal ledger remains unchanged.
 
 ## Cap-16 pending-only host migration preregistration
 
