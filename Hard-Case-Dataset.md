@@ -624,6 +624,40 @@ OOM, one timeout with Java OOM, two segmentation faults, 13 correct false and
 hash plus exact frozen task order. The two original 16-row configuration-failure
 attempts remain quarantined, and the formal ledger remains unchanged.
 
+## Post-hoc relaxed-evidence amendment
+
+The owner [approved](https://github.com/swear01/cpachecker/issues/16#issuecomment-5156789439)
+stopping cap-8 formal reruns and composing the final candidate dataset from the
+authenticated formal rows plus the completed relaxed-monitored rows. This is a
+post-hoc evidence-acceptance change, not a mutation or relabeling of the old
+formal ledger. Foreign load, thermal-throttle counters and swap activity are
+advisory; exact task identity, complete result columns, frozen runtime closure,
+result and monitor hashes, and per-row monitor coverage remain mandatory.
+Wrong results, segmentation faults, ERROR, exception, signal, parser,
+configuration and infrastructure failures remain excluded.
+
+Policy `190265a5...e2e` deterministically composes all 270 cap-8 candidates.
+The result contains 26 stable hard-solved and 222 stable-unsolved tasks in the
+248-task primary candidate set, plus 19 solved-fast tasks and three verifier
+failures outside it. Classification and hard-portfolio hashes are
+`d317e13e...acac` and `63bb7f34...1150`; the formal ledger is byte-unchanged.
+
+Cap-16 uses the same relaxed-monitored acceptance boundary for only the frozen
+63 repetition-1 and 224 repetition-2 pending tasks. The original 155 reusable
+and six verifier-failure Athena rows remain preserved. Valkyrie still runs one
+`N1/c4` case at a time in the existing deterministic eight-task shards. A
+three-host scheduler checks capacity at wall-clock `:00`, `:15`, `:30` and
+`:45`, but launches only on Valkyrie and only on a four-core subset whose four
+physical P-core sibling pairs are below 50% usage. Invalid or conflicting
+evidence blocks the scheduler. Every UTC quarter-hour permits at most one
+externally journal-anchored authorization, which binds the task inventory,
+runtime closure, scheduler, selected cores, boot and systemd unit before
+launch. Same-boot abnormal termination is never retryable. Boot-change row
+recovery additionally requires the exact systemd invocation, a lifecycle
+heartbeat within 60 seconds of the previous boot boundary and no normal or
+failed teardown record; only structurally complete, monitor-covered rows are
+retained before retrying the remaining task identities.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
