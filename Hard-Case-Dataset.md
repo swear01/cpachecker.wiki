@@ -689,6 +689,17 @@ SV-Benchmarks checkout. This pre-measurement path correction changes no task,
 property content, verifier, limit, classifier, or measured row, and creates no
 experimental revision or release.
 
+Attempt `r1-r1-s000-1ceca25345a4-a003` completed all eight stock rows, but its
+load monitor exited when a process disappeared between `/proc` enumeration and
+reading `/proc/<pid>/status`. Six rows end within the authenticated monitor
+interval; the last two do not. Evidence `e6d3e38c...7781` freezes the complete
+result, monitor prefix, traceback, predecessor runtime, and exact six/two
+partition. Generic row-level recovery accepts only the six structurally
+complete, fully monitored rows and leaves the uncovered two pending. Future
+monitors reuse the existing `ProcessLookupError` guard already present in the
+later reviewed dataset code. Task selection, verifier behavior, resource
+limits, and row-classification rules remain unchanged.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
