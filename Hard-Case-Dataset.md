@@ -700,6 +700,20 @@ monitors reuse the existing `ProcessLookupError` guard already present in the
 later reviewed dataset code. Task selection, verifier behavior, resource
 limits, and row-classification rules remain unchanged.
 
+Attempt `r2-r2-s000-1f2c050d6103-a001` completed all eight stock rows with exit
+status 0, but two lifecycle heartbeat `MESSAGE` values were stored as adjacent
+journal fragments that shared PID and realtime timestamp.
+`attempt_lifecycle_entries` decoded each fragment independently and
+fail-closed with `attempt lifecycle journal entry is malformed`, so no
+`summary.json` could be written and the scheduler remained blocked. Evidence
+`f5b7a1a1...f840` freezes the split journal pairs, unit journal, attempt
+inventory, and predecessor runtime. The correction reassembles exactly two
+such fragments when concatenation decodes to a lifecycle dict and otherwise
+keeps fail-closed. The authenticated complete summary is terminal
+`21487260...94b2` with anchor `4d35aee5...37e1`; ledger pending is now
+`0 + 216`. No task, verifier, limit, classifier, or measured row changed; no
+experimental revision or release is created.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
