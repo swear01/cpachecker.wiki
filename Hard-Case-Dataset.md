@@ -714,6 +714,22 @@ keeps fail-closed. The authenticated complete summary is terminal
 `0 + 216`. No task, verifier, limit, classifier, or measured row changed; no
 experimental revision or release is created.
 
+Attempt `r2-r2-s007-3e1a04c146fd-a001` completed all eight stock rows with exit
+status 0, but summarize failed closed on
+`formal load-monitor offender is inconsistent`. The writer set `contended`
+from the unrounded monotonic duration while persisting
+`duration_seconds=round(duration, 3)`; one offender had unrounded duration
+slightly below 10.0 s, rounded `duration_seconds=10.0`, and `contended=false`
+(the same class of threshold-bin mismatch previously seen on formal Cap-8
+attempt 8). Evidence `7c2433fb...afa6` freezes that boundary sample, journals,
+attempt inventory, and predecessor runtime. The correction derives `contended`
+from the same rounded `duration_seconds` that is written and accepts only that
+historical threshold-bin mismatch when validating existing monitors. The
+authenticated complete summary is terminal `75fb4fa7...a91e` with anchor
+`6d320576...187e`; ledger pending is now `0 + 160` with settled campaign rows
+`63 + 64`. No task, verifier, limit, classifier, or measured row changed; no
+experimental revision or release is created.
+
 ## Cap-16 pending-only host migration preregistration
 
 Athena's second reboot under clean cap-16 `N1/c4` micro-shard execution
