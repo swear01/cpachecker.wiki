@@ -42,6 +42,20 @@ The inventory was taken from legacy commit `cf530884293dc7d7d8797a51ed077df01621
 | Usefulness/shadow/NLA/termination hooks | WIKI-ONLY / DROP | Stopped or low-ceiling directions, not active paper scope. |
 | Raw reports, logs and model responses | DROP FROM CODE | Artifacts are external and checksummed; narrative is in the Wiki. |
 
+## Experimental transport parity
+
+Prompt probes, A/B comparisons, and provider diagnostics must invoke the same Java
+LLM adapter/client used by the verifier, either through a thin Java command-line
+entry point or through the complete CPAchecker path. Independent Python or curl
+HTTP clients are not valid experiment harnesses because their headers, request
+construction, retry, cache, and error behavior can differ from production.
+
+Issue #124 exposed this boundary: a temporary Python `urllib` probe was rejected
+by the upstream Cloudflare layer with HTTP 403 because of its default User-Agent,
+while a standalone invocation of the production Java client against the same
+route returned HTTP 200. Both Python attempts are invalid and contain no model
+inference evidence.
+
 ## Review boundaries
 
 `src/.../predicate/vguide` owns orchestration, schemas and telemetry. Stock predicate classes remain authoritative for feasibility, native refinement, abstraction predicates and result reporting.
