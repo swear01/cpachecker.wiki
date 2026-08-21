@@ -33,3 +33,9 @@ On 2026-07-23, the project owner decided to freeze the current revisions as base
 The full 764-task stock run completed, but acceptance stopped on one explained stock false positive and the subsequent official V2 audit validated only 317 of 498 nominally correct witnesses. We publish the raw and audit artifacts rather than hide or relabel these outcomes. The measurement may define quarantined hard/unsolved candidates, but it is not an accepted green baseline and cannot support an unqualified soundness or comparative paper claim.
 
 The original raw summary predates the correction that restricted hard cases to correct outcomes and excluded wrong outcomes from unsolved data. Dataset consumers must use the corrected postprocessed files from the validation-audit archive, whose provenance records formal runner `49e6e2d...`, witness-path correction `65ebfb2...`, and stratum correction `cc898db...`.
+
+## DR-009 — Keep only the narrow congruence prompt cue
+
+Boolean PredicateCPA can combine useful atomic candidates, so the generator should emit proof-relevant atoms rather than package a complete conjunction or disjunction. Quantifiers remain forbidden because no working quantified-array consumer exists.
+
+Issue #136's production-Java/local-proxy paired generation probe produced the parity target in 3/3 guided versus 2/3 baseline draws, but the exact relational target in only 1/3 guided versus 2/3 baseline draws. Keep the repeated constant/unrolling/transition → stride, congruence or stable-difference cue; reject the generic lockstep-update → equality/difference/phase cue. This decision covers candidate generation only and makes no solve-count, refinement-count or PAR-2 claim.
