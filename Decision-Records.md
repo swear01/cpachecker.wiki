@@ -65,3 +65,9 @@ harnesses carry the lighter capability/mechanism workflow. See [Baseline Protoco
 ## DR-013 — Separate semantic novelty from predicate-basis effects
 
 On `array_doub_access_init_const`, either N26 predicate `i<=100000` or `i<100000` alone produced the same 63-refinement trajectory, while exposing both produced a stronger 47-refinement trajectory. Since signed `<` already implies `<=`, the pair adds no semantic invariant information as a conjunction. We classify this as a PredicateCPA predicate-basis interaction, not LLM-specific semantic novelty. Population claims require solve gains that survive deterministic semantic baselines and this basis-effect distinction.
+
+## DR-014 — Stop the selected-index array lattice after the reference capacity failure
+
+After #143/PR #144 removed the validator blocker, correct N33 predicates `a[i]=0` and `a[i]>=0` were injected, persisted, and saw N33 in every CE row. Array-only arms changed the trajectory but did not solve; adding both array predicates to the replicated N26 scalar pair produced a trajectory exactly identical to N26-only. Therefore the current hard-array gap is not repaired by generating more predicates of the same selected-index shape. Stop this lattice rather than expand it across five more array families or build speculative quantified support.
+
+The next comparison is structure-matched to the two already-established UNKNOWN-to-TRUE mechanisms: broadcast loop non-negativity (`nested9`) and affine conservation plus a bound (`bhmr2007`). Population tuning remains blocked until a matched hard subset shows solve gains beyond deterministic rules and predicate-basis effects.

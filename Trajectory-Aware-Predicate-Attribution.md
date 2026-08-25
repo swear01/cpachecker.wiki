@@ -180,16 +180,31 @@ The generated SAFE predicates were `i <= 100000` and `i < 100000` at N26, plus `
 
 Formula splitting showed that either N26 formula alone produces the same 63-refinement trajectory as BUG-only. The pair first diverges from either single at refinement 3 and produces the stronger 47-refinement ladder. Because signed `i < 100000` semantically implies `i <= 100000`, exposing both as separate abstraction predicates adds no new invariant information but does change PredicateCPA's basis and trajectory. This is consumer-mechanism evidence, not LLM-specific semantic evidence.
 
-The task initializes `a[2*i]` and `a[2*i+1]` in one loop and later proves `a[i] >= 0`. Scalar thresholds reorganize the unrolling ladder but do not express this cross-loop array-content fact. A verifier-backed array-content reference group is required to distinguish a generation/expressiveness gap from a PredicateCPA/backend ceiling. Timing remains excluded from all of these mechanism runs.
+The task initializes `a[2*i]` and `a[2*i+1]` in one loop and later proves `a[i] >= 0`. Scalar thresholds reorganize the unrolling ladder but do not express this cross-loop array-content fact. Timing remains excluded from all of these mechanism runs.
+
+The selected-index reference gate first exposed [#143](https://github.com/swear01/cpachecker/issues/143): `ArrayTermTranslator` created `__ADDRESS_OF_main::a`, then the generic scope validator rejected it. [PR #144](https://github.com/swear01/cpachecker/pull/144) now admits only heap/address variables extracted from the trace template for translated array candidates. The exact historical replay preflight then injected both N33 references with zero rejection.
+
+Four frozen 300 s arms tested `a[i]=0`, `a[i]>=0`, their pair, and that pair combined with the replicated N26 scalar driver:
+
+| Treatment | Injected | Outcome |
+|---|---:|---|
+| N33 `a[i]=0` | 1 | UNKNOWN, 105 refinement rows |
+| N33 `a[i]>=0` | 1 | UNKNOWN, 104 refinement rows |
+| N33 array pair | 2 | UNKNOWN, 104 refinement rows |
+| N26 scalar + N33 array pairs | 4 | UNKNOWN, 47 refinement rows |
+
+Every predicate remained in final local precision, and N33 occurred in every recorded CE row. The array-only arms first diverged from Empty at refinement 2, so the consumer is not inert, but none improved the verdict. `array_ge` and the array pair have identical full metric and CE trajectories. More decisively, N26+array is exactly metric- and alpha-normalized-CE-identical to N26-only across all 47 rows. The selected-index array pair is therefore conditionally a causal no-op once the scalar driver is present.
+
+This rejects the simple explanation that the hard task fails only because generation omitted a correct selected-index predicate. The remaining limitation is consumer/expressiveness: a local `a[i]` abstraction dimension at the second loop head does not summarize the unbounded writes of the first loop. Quantified or cross-loop array reasoning is outside the current contract and is not added speculatively.
 
 Local evidence: `/home/swear01/cpachecker-experiments/runs/issue139_hard218_schema10_causality_20260825/RESULTS.md`.
 
 ## Current execution order
 
-1. Validate a verifier-backed array-content reference group on the same pilot and unchanged consumer.
-2. Classify a helpful reference plus unhelpful generated candidates as a generation/expressiveness gap; classify an unhelpful reference as a consumer/backend ceiling.
-3. Apply the same preregistered classification to the other five frozen panel tasks without replacing negative cases only after the reference gate passes.
-4. Test population performance only if the matched panel contains replicated solve gains not explained equally by deterministic baselines or predicate-basis effects.
+1. Stop the current selected-index array lattice; do not run the other five array-panel tasks under the same failed capacity assumption.
+2. Use the two actual UNKNOWN-to-TRUE base mechanisms already established (`nested9` broadcast non-negativity and `bhmr2007` affine conservation plus bound) to define an outcome-independent, structure-matched hard subset.
+3. Replay the deterministic rule baselines and generated candidates on that subset, preserving delayed refinements and interaction groups.
+4. Test population performance only if matched hard tasks contain replicated solve gains not explained equally by deterministic baselines or predicate-basis effects.
 
 ## Stop conditions
 
