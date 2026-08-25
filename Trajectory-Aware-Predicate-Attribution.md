@@ -294,6 +294,25 @@ interpret endpoint refinement counts under the shared CPU limit as progress.
 The existing scheduler is sufficient for this intervention, so this case does
 not justify a production deferred-predicate queue.
 
+Issue [#148](https://github.com/swear01/cpachecker/issues/148) then isolated
+the missing cross-loop component. A blind production-Java prompt exposed the
+source and the N20/N24 source-loop mapping but no known predicate,
+counterexample relation, witness, solver result, or preservation hint. Three
+live `deepseek-v4-pro` draws produced zero final candidates equivalent to
+`i<100` or `i<=99` at N24. All three reasoning traces nevertheless recognized
+that `i` remains constrained inside the inner loop, then localized final `i`
+predicates to N20 and `j` predicates to N24.
+
+The matched oracle changed only the refinement-3 SAFE response by adding
+`i<=99@N24` beside `j<=100@N24`; refinement 1 remained `i<=100@N20`. Under
+the same runtime, schedule, request hashes and CPU limit, the #147 pair was
+UNKNOWN after 131 refinements, while two oracle replicates both reached TRUE
+after four refinements with exact injection heads `[[N20], [N24, N24]]` and
+zero rejection. This establishes a conditional causal solve: the consumer can
+exploit the cross-loop outer bound at the inner head, but blind final-candidate
+selection omitted it. Classify the case **consumer-positive,
+generator-output-negative**, not an LLM solve or population-performance result.
+
 Stage-3 result SHA-256:
 `5fc33397b24ea6223795de2c06e0bf945f8805b94bb379212e405a4694d03d1e`.
 Local evidence:
@@ -302,13 +321,17 @@ Issue #147 result SHA-256:
 `66aac582efd7b88be86963c374323f8566f31703cf014d1c146ad8ddd2bf52de`.
 Local evidence:
 `/home/swear01/cpachecker-experiments/runs/issue147_delayed_loop_head_20260825/`.
+Issue #148 result SHA-256:
+`57481a7bb2354be7ebd91df7e997cbf4943bbc5ce9b106ae13f16cc05e83c382`.
+Local evidence:
+`/home/swear01/cpachecker-experiments/runs/issue148_blind_hh2012_llm_20260826/`.
 
 ## Current execution order
 
 1. Keep the selected-index array lattice and hard-218 complete-match census closed; do not substitute array-only partial matches.
 2. Treat `cggmp2005_variant` as a third calibrated consumer/mechanism base case, with `lo+2*mid=hi` as the causal component and the frozen generated output as a candidate-quality negative.
-3. Close the `hh2012-ex1b` two-bound pair as a valid trajectory-changing but verdict-neutral intervention; do not build a deferred-predicate queue for it.
-4. Return to generation quality on calibrated consumer-positive cases: require a generated candidate to contain the causal predicate and reproduce the solve before expanding the corpus.
+3. Keep the #147 two-bound result as verdict-neutral, but calibrate `hh2012-ex1b` with the #148 causal cross-loop addition `i<=99@N24`.
+4. Test an answer-free generation cue that asks for enclosing-loop facts preserved through inner loops; a final N24 candidate and replicated consumer solve are required, while naming `i<=99`, N24, or the known witness is forbidden.
 5. Replicate only mechanisms that survive deterministic-rule comparison, and test population performance only after a generated candidate—not only a manual rule/reference—produces a replicated solve gain.
 
 ## Stop conditions

@@ -124,3 +124,19 @@ evidence in a CPU-limited run. Because the production scheduler already
 expresses the required delayed intervention, do not implement a new
 deferred-predicate queue from this case. Resume work at the generation-quality
 gate on consumer-positive calibrated tasks.
+
+## DR-018 — Target cross-loop candidate selection, not the consumer
+
+Issue #148 added only `i<=99@N24` to the #147 delayed pair. The #147 matched
+control remained UNKNOWN after 131 refinements; both oracle replicates reached
+TRUE after four refinements with exact schema-10 replay, expected N20/N24
+injection and zero rejection. This is a conditional causal solve and establishes
+that the current PredicateCPA consumer can use the missing predicate.
+
+Three blind live model draws emitted no `i<100`/`i<=99` candidate at N24 even
+though every reasoning trace considered the outer-variable fact at the inner
+loop. Classify this base case `consumer-positive, generator-output-negative`.
+The next treatment may generically request enclosing-loop facts preserved
+through inner loops, but must not name the known formula, node or witness.
+Require the generated final JSON—not hidden reasoning—to contain the causal
+predicate and reproduce the solve before any corpus or performance expansion.
