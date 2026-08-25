@@ -203,8 +203,11 @@ Local evidence: `/home/swear01/cpachecker-experiments/runs/issue139_hard218_sche
 
 Issue #145 screened the frozen 218-task manifest and source files without
 reading Augmented outcomes, generated candidates, prompts or replay responses.
-All source hashes matched the manifest. The source-only census is
-`3e079693e4885a16de3e722a103dce9eabdbb6c7577a351dc3226c3d6564d0db`.
+All source hashes matched the manifest. A post-close wider-corpus audit fixed
+the shared AST sibling-loop stack and required an actual comparison for the
+explicit-bounded-loop gate. The latter changed per-task feature fields but not
+eligibility or the stop decision. The final source-only census is
+`408303710382186e88840b749539a9c77031fb99c37ff00993a22a597f5273d2`.
 
 The nested-loop screen deliberately separates superficial loop shape from the
 actual `nested9` proof mechanism. Ten tasks have entry-function nested integer
