@@ -231,13 +231,66 @@ this population: hard-218 does not contain the theorem shapes solved by the two
 calibrated predicates. Local evidence:
 `/home/swear01/cpachecker-experiments/runs/issue145_structure_matched_census_20260825/RESULTS.md`.
 
+## Wider-corpus matched-mechanism result
+
+Issue #146 applied the same source-only gates to 245 safe integer-loop tasks
+across twelve benchmark families. Before any runtime outcome was read, it froze
+12 affine and 10 nested complete matches. The source census SHA-256 is
+`7b4ec6ad2da35977e873c7db9279ef34b02081fc4949ef409bdf24d04dbfdfd8`.
+The complete 22-task Stock screen produced 10 TRUE, six explicit UNKNOWN and
+six forced-timeout-incomplete records, with zero wrong verdicts. Its SHA-256 is
+`205b1dd2f21d54aaf3945503e74a03ea2215ee5619297d4f3fd7e2107cd3f034`.
+
+The lexicographically first affine Stock-UNKNOWN task,
+`cggmp2005_variant`, provides a new direct capability base case under runtime
+`05d4ce68ccc9305b5d646511b034686251a944bb`:
+
+| Arm | Injected at N36 | Outcome |
+|---|---:|---|
+| Stock | 0 | UNKNOWN, 33 refinements |
+| structured empty | 0 | UNKNOWN, 33 refinements |
+| source-derived pair | 2 | TRUE, 2 refinements |
+| `lo + 2*mid = hi` only | 1 | TRUE, 3 refinements |
+| `mid >= 0` only | 1 | UNKNOWN, 34 refinements |
+
+The equality is initialized by `lo=0, hi=2*mid` and preserved by
+`lo'=lo+1, mid'=mid-1, hi'=hi-1`; at loop exit it connects `mid=0` to
+`lo=hi`. It is injected at refinement 1 and reaches TRUE only after two later
+native refinements, so this is delayed trajectory utility rather than an
+instant invariant check. The bound is not the causal component.
+
+Only after this reference solve, ten frozen historical responses were opened.
+They contain 18 unique predicates and propose `mid >= 0` nine times, but never
+the preserved equality. The historical gate-off run injected 41 predicates
+over five rounds and remained UNKNOWN; gate-on injected 26 over three rounds
+and also remained UNKNOWN. For this task, the observed failure is candidate
+quality: the consumer can solve from the right affine predicate, while the
+frozen model output does not contain it. The useful fact is also obtainable by
+a deterministic affine rule, so this establishes evidence levels 1–3 but not
+LLM-specific value or population benefit.
+
+The first nested Stock-UNKNOWN task, `hh2012-ex1b`, is not a negative predicate
+result. At refinement 1, `i<=100@N20` was injected, but `j<=100@N24` was
+rejected as `head_not_on_trace` because the current counterexample had not yet
+entered the inner loop. Stock and structured empty both remained UNKNOWN at
+135 refinements; the incomplete one-of-two attempt remained UNKNOWN at 131.
+This arm is classified `delayed_location_rejected` and excluded from reference
+effect claims. A later experiment must preserve or replay the N24 candidate
+when that head first appears instead of treating early absence as predicate
+invalidity; this is tracked by [#147](https://github.com/swear01/cpachecker/issues/147).
+
+Stage-3 result SHA-256:
+`5fc33397b24ea6223795de2c06e0bf945f8805b94bb379212e405a4694d03d1e`.
+Local evidence:
+`/home/swear01/cpachecker-experiments/runs/issue146_wider_corpus_mechanism_census_20260825/`.
+
 ## Current execution order
 
-1. Stop the current selected-index array lattice; do not run the other five array-panel tasks under the same failed capacity assumption.
-2. Treat the hard-218 mechanism-complete census as closed and negative; do not substitute its ten array-only partial matches for the missing scalar proof shapes.
-3. Search the wider benchmark source corpus outcome-independently for complete `nested9`- or `bhmr2007`-mechanism matches, then stock-screen the frozen matches before reading generated outcomes.
-4. Replay deterministic references and generated candidates only on stock-hard complete matches, preserving delayed refinements and interaction groups.
-5. Test population performance only if matched tasks contain replicated solve gains not explained equally by deterministic rules or predicate-basis effects.
+1. Keep the selected-index array lattice and hard-218 complete-match census closed; do not substitute array-only partial matches.
+2. Treat `cggmp2005_variant` as a third calibrated consumer/mechanism base case, with `lo+2*mid=hi` as the causal component and the frozen generated output as a candidate-quality negative.
+3. Resolve the `hh2012-ex1b` delayed-location intervention in [#147](https://github.com/swear01/cpachecker/issues/147): inject the N24 candidate only after that loop head appears, with no live model and exact trajectory evidence.
+4. Replicate only mechanisms that survive deterministic-rule comparison; do not infer LLM-specific value from the current three rule-recoverable solves.
+5. Test population performance only after a generated candidate, rather than only a manual rule/reference, produces a replicated solve gain.
 
 ## Stop conditions
 

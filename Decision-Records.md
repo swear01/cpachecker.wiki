@@ -89,3 +89,24 @@ not a demonstrated generator regression. The next selection must search the
 wider source corpus without outcomes, then stock-screen only frozen complete
 matches. No population tuning resumes until a deterministic reference solves a
 stock-hard matched task.
+
+## DR-016 — Separate affine consumer capacity from historical generation quality
+
+The outcome-independent wider-corpus census in #146 found a Stock-hard affine
+match, `cggmp2005_variant`. Stock and valid structured-empty controls both
+remain UNKNOWN at 33 refinements. Injecting only the preserved equality
+`lo+2*mid=hi` at N36 reaches TRUE after three refinements, while injecting only
+`mid>=0` remains UNKNOWN at 34. The predicate takes two later native
+refinements to produce the verdict change.
+
+Frozen historical model output repeatedly contains `mid>=0` but never the
+causal equality and remains UNKNOWN despite multiple injection rounds. Classify
+this case as verified consumer capacity plus a historical candidate-quality
+failure, not a VGuide lifecycle failure. Because a deterministic affine rule
+recovers the equality, it is not LLM-specific evidence.
+
+On `hh2012-ex1b`, rejection of `j<=100@N24` before N24 occurs on the current
+trace is a delayed-location scheduling limitation, not evidence that the
+candidate is useless. Future nested-loop attribution must inject or replay the
+candidate after the head appears; the incomplete one-of-two arm is excluded
+from negative predicate claims. This follow-up is tracked by #147.
