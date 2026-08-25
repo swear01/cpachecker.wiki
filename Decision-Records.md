@@ -49,3 +49,13 @@ The first calibrated case, `nested9`, establishes that `i >= 0` alone changes th
 ## DR-011 — Correct the observation layer before native-overlap attribution
 
 Schema 9 and earlier serialized `precision_local_before` and `precision_global_before` from a mutable reached-set reference after native refinement and VGuide injection. They cannot establish whether an injected predicate was already native because the candidate can be compared with itself. The #138 count of 1,416/1,429 native-equivalent occurrences is invalidated. Corrected causal work requires schema 10 or later, an immutable pre-refinement precision snapshot, and an empty-response VGuide lifecycle control before full-versus-stock trajectory differences are attributed to predicate content. Tracked by [#140](https://github.com/swear01/cpachecker/issues/140).
+
+## DR-012 — Scale resource controls to the claim
+
+CPU isolation and idle-host refusal are mandatory for formal population, timing and PAR-2 claims,
+not for every predicate experiment. Capability and mechanism runs may proceed on an available host
+when they record host, limits, load and provenance, replicate the correct verdict transition, and
+exclude precise timing from the claim. A non-isolated run is not globally invalid: wrong verdicts,
+crashes/incomplete records and provenance mismatches invalidate semantic evidence; ordinary load
+variation limits timing interpretation. The strict runner remains strict, while task-specific
+harnesses carry the lighter capability/mechanism workflow. See [Baseline Protocol](Baseline-Protocol).

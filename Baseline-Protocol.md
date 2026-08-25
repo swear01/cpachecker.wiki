@@ -1,5 +1,21 @@
 # Baseline Protocol
 
+## Evidence tiers and resource-control scope
+
+The strict resource controls on this page apply to formal population, timing and PAR-2 claims.
+They are not a universal launch gate for every predicate experiment.
+
+| Tier | Question | Resource rule | Accepted claim |
+|---|---|---|---|
+| Capability | Can an injected predicate make a previously unsolved task reach the correct verdict? | Record host, limits, load and provenance; idle-ready placement is optional. Replicate the verdict transition. | Correct verdict and bounded capability only; timing is descriptive. |
+| Mechanism | Which predicate, location or later refinement changes the trajectory? | Keep commit, configuration, limit and replay artifacts matched. Record load; rerun near-timeout or visibly asymmetric cases. | Predicate/refinement attribution; no precise speedup or population claim. |
+| Performance | Does the method improve a population-level solve count, time or PAR-2? | All affinity, idle-host, calibration, isolation and validation gates below are mandatory. | Formal comparative performance. |
+
+A non-isolated run is therefore not globally invalid or generically "contaminated." It is invalid
+for precise timing claims. A wrong verdict, crash/incomplete result or provenance mismatch still
+invalidates the affected semantic evidence. A correct replicated `UNKNOWN -> solved` transition
+may be retained as capability evidence even when its timing cannot be compared precisely.
+
 ## Baseline v1 pins (frozen 2026-07-22)
 
 | Component | Revision |
