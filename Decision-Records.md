@@ -107,6 +107,20 @@ recovers the equality, it is not LLM-specific evidence.
 
 On `hh2012-ex1b`, rejection of `j<=100@N24` before N24 occurs on the current
 trace is a delayed-location scheduling limitation, not evidence that the
-candidate is useless. Future nested-loop attribution must inject or replay the
-candidate after the head appears; the incomplete one-of-two arm is excluded
-from negative predicate claims. This follow-up is tracked by #147.
+candidate is useless. The incomplete one-of-two arm is excluded from negative
+predicate claims; #147 supplies the valid delayed intervention.
+
+## DR-017 — Do not add a deferred queue for the hh2012 bound pair
+
+Issue #147 used the existing `every_n` schedule to inject
+`i<=100@N20` at refinement 1 and `j<=100@N24` at refinement 3. Exact replay
+and injection gates passed with zero rejection. The N24 predicate changes the
+next counterexample trajectory, but empty, both singleton arms and the complete
+pair all remain UNKNOWN under the common CPU limit.
+
+Classify this exact pair as `no_verdict_delta`: it is neither inert nor a
+verified helpful solve. Endpoint refinement-count differences are not progress
+evidence in a CPU-limited run. Because the production scheduler already
+expresses the required delayed intervention, do not implement a new
+deferred-predicate queue from this case. Resume work at the generation-quality
+gate on consumer-positive calibrated tasks.

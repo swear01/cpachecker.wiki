@@ -269,28 +269,47 @@ frozen model output does not contain it. The useful fact is also obtainable by
 a deterministic affine rule, so this establishes evidence levels 1–3 but not
 LLM-specific value or population benefit.
 
-The first nested Stock-UNKNOWN task, `hh2012-ex1b`, is not a negative predicate
-result. At refinement 1, `i<=100@N20` was injected, but `j<=100@N24` was
-rejected as `head_not_on_trace` because the current counterexample had not yet
-entered the inner loop. Stock and structured empty both remained UNKNOWN at
-135 refinements; the incomplete one-of-two attempt remained UNKNOWN at 131.
-This arm is classified `delayed_location_rejected` and excluded from reference
-effect claims. A later experiment must preserve or replay the N24 candidate
-when that head first appears instead of treating early absence as predicate
-invalidity; this is tracked by [#147](https://github.com/swear01/cpachecker/issues/147).
+The first nested Stock-UNKNOWN task, `hh2012-ex1b`, initially exposed a
+measurement defect rather than a predicate result: at refinement 1,
+`i<=100@N20` was injected, while `j<=100@N24` was rejected as
+`head_not_on_trace`. Issue [#147](https://github.com/swear01/cpachecker/issues/147)
+resolved that defect without a production change by using the existing
+`every_n` schedule at refinements 1 and 3:
+
+| Arm | Injected at refinements 1, 3 | Outcome |
+|---|---:|---|
+| structured empty | `[0, 0]` | UNKNOWN, 135 refinements |
+| `i<=100@N20` only | `[1, 0]` | UNKNOWN, 128 refinements |
+| delayed `j<=100@N24` only | `[0, 1]` | UNKNOWN, 99 refinements |
+| complete pair | `[1, 1]` | UNKNOWN, 131 refinements |
+
+All four arms used exact trajectory-specific replay hashes and had zero
+candidate rejections. The complete pair first diverges from the `i`-only arm
+in both refinement metrics and alpha-normalized counterexamples at refinement
+4, immediately after the N24 injection; `j`-only also diverges from empty in
+the refinement-4 counterexample. The delayed predicate is therefore accepted
+and causally trajectory-changing, but this exact pair produces no verdict
+delta. Classify it `no_verdict_delta`, not `injected_no_effect`, and do not
+interpret endpoint refinement counts under the shared CPU limit as progress.
+The existing scheduler is sufficient for this intervention, so this case does
+not justify a production deferred-predicate queue.
 
 Stage-3 result SHA-256:
 `5fc33397b24ea6223795de2c06e0bf945f8805b94bb379212e405a4694d03d1e`.
 Local evidence:
 `/home/swear01/cpachecker-experiments/runs/issue146_wider_corpus_mechanism_census_20260825/`.
+Issue #147 result SHA-256:
+`66aac582efd7b88be86963c374323f8566f31703cf014d1c146ad8ddd2bf52de`.
+Local evidence:
+`/home/swear01/cpachecker-experiments/runs/issue147_delayed_loop_head_20260825/`.
 
 ## Current execution order
 
 1. Keep the selected-index array lattice and hard-218 complete-match census closed; do not substitute array-only partial matches.
 2. Treat `cggmp2005_variant` as a third calibrated consumer/mechanism base case, with `lo+2*mid=hi` as the causal component and the frozen generated output as a candidate-quality negative.
-3. Resolve the `hh2012-ex1b` delayed-location intervention in [#147](https://github.com/swear01/cpachecker/issues/147): inject the N24 candidate only after that loop head appears, with no live model and exact trajectory evidence.
-4. Replicate only mechanisms that survive deterministic-rule comparison; do not infer LLM-specific value from the current three rule-recoverable solves.
-5. Test population performance only after a generated candidate, rather than only a manual rule/reference, produces a replicated solve gain.
+3. Close the `hh2012-ex1b` two-bound pair as a valid trajectory-changing but verdict-neutral intervention; do not build a deferred-predicate queue for it.
+4. Return to generation quality on calibrated consumer-positive cases: require a generated candidate to contain the causal predicate and reproduce the solve before expanding the corpus.
+5. Replicate only mechanisms that survive deterministic-rule comparison, and test population performance only after a generated candidate—not only a manual rule/reference—produces a replicated solve gain.
 
 ## Stop conditions
 
