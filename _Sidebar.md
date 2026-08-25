@@ -7,6 +7,7 @@
 - [Recovery Log Correction](Generic-Formal-Recovery-Log-Correction)
 - [Context Schemas](Context-Schemas)
 - [Predicate Lifecycle](Predicate-Lifecycle)
+- [Predicate Attribution](Trajectory-Aware-Predicate-Attribution)
 - [Multi-Agent Design](Multi-Agent-Design)
 - [Model Comparison](Model-Comparison)
 - [Experiment Registry](Experiment-Registry)

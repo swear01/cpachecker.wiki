@@ -11,6 +11,7 @@ This Wiki is the active research narrative for the clean, upstream-based VGuide 
 - **Dataset v2 discovery:** Issue #16 preregisters a strict 320-task, SV-only cap-8 expansion. All three Valkyrie Phase-A packages are accepted: 106 → 91, 54 → 45 and 160 → 134 survivors, for 270 survivors total. Two reboot-interrupted Athena attempts remain excluded. Thermal-throttle and swap-I/O deltas remain provenance warnings. See [Results](Results#hard-case-dataset-v2-phase-a-discovery-complete).
 - **Dataset v2 cap-8:** Repetition 1 is complete (267 reusable and three verifier failures); repetition 2 remains at 160 reusable and 110 pending. Attempt 8 completed all 16 rows, but its post-run validator rejected a legitimate millisecond-rounded contention boundary before writing a marker or ledger entry. Corrected v2 release `362329899` passed publication and preflight, then failed before any new benchmark task because complete XML with canonical normal teardown was routed through incomplete-recovery evidence. V2 remains immutable failed evidence; it created only an append-only versioned recovery namespace, with no marker, taint or ledger mutation. Outcome-independent code `977b509732` binds complete markerless XML only to the exact canonical normal teardown and incomplete XML only to versioned recovered teardown. Immutable v3 release `362580781` and its mandatory fresh numeric-ID verification now pass; counts remain 270/0 and 160/110. Only the seven reusable attempt-8 rows and nine affected/pending rows may be processed next.
 - **Dataset v2 cap-16:** Relaxed Valkyrie pending-only progress is repetition-1 complete (`settled 63 / pending 0`) and repetition-2 underway (`settled 64 / pending 160`). Attempt `r2-r2-s007-3e1a04c146fd-a001` finished 8 TIMEOUT rows but summarize was blocked by a load-monitor `duration_seconds=10.0` / `contended=false` rounding boundary; operational correction `load-monitor-duration-rounding-v1` (evidence `7c2433fb…afa6`) unblocked authenticated complete summary without rerunning tasks. Shard `r2-s008…` is active. Phase C and Phase D remain disabled until their exact upstream aggregates exist.
+- **Predicate attribution:** Issue #139 freezes a base-case-first, trajectory-aware path from candidate utility to hard-set generalization. `nested9` now has one bounded single-candidate new solve (`i >= 0`) and one interaction-dependent convergence component (`k >= i`); location, rule-baseline and replication gates remain open. See [Trajectory-Aware Predicate Attribution](Trajectory-Aware-Predicate-Attribution).
 
 ## Pages
 
@@ -20,6 +21,7 @@ This Wiki is the active research narrative for the clean, upstream-based VGuide 
 - [Hard-Case Dataset](Hard-Case-Dataset)
 - [Context Schemas](Context-Schemas)
 - [Predicate Lifecycle](Predicate-Lifecycle)
+- [Trajectory-Aware Predicate Attribution](Trajectory-Aware-Predicate-Attribution)
 - [Multi-Agent Design](Multi-Agent-Design)
 - [Model Comparison](Model-Comparison)
 - [Experiment Registry](Experiment-Registry)

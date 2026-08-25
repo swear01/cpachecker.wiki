@@ -39,3 +39,9 @@ The original raw summary predates the correction that restricted hard cases to c
 Boolean PredicateCPA can combine useful atomic candidates, so the generator should emit proof-relevant atoms rather than package a complete conjunction or disjunction. Quantifiers remain forbidden because no working quantified-array consumer exists.
 
 Issue #136's production-Java/local-proxy paired generation probe produced the parity target in 3/3 guided versus 2/3 baseline draws, but the exact relational target in only 1/3 guided versus 2/3 baseline draws. Keep the repeated constant/unrolling/transition → stride, congruence or stable-difference cue; reject the generic lockstep-update → equality/difference/phase cue. This decision covers candidate generation only and makes no solve-count, refinement-count or PAR-2 claim.
+
+## DR-010 — Prove trajectory-level marginal utility before population tuning
+
+The active predicate research line begins with one frozen historical dynamic base case and treats the complete injection policy over the later CEGAR trajectory as the causal unit. Hierarchical round/head/family/formula removals precede hard-set or population-level tuning. Candidate-only failure does not reject an interaction effect; later counterexamples may diverge and must not be filled by an unregistered live model.
+
+The first calibrated case, `nested9`, establishes that `i >= 0` alone changes the bounded endpoint from stock UNKNOWN to TRUE after seven later native refinements, while `k >= i` contributes only through interaction to the full set's immediate convergence. This is candidate/consumer evidence, not yet LLM-specific or population-level evidence. The next gates are consumer-location attribution, native/rule comparison, historical replication, then a failure-signature-matched hard-218 panel. Full protocol: [Trajectory-Aware Predicate Attribution](Trajectory-Aware-Predicate-Attribution).
