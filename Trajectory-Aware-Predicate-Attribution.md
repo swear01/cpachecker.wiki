@@ -199,12 +199,42 @@ This rejects the simple explanation that the hard task fails only because genera
 
 Local evidence: `/home/swear01/cpachecker-experiments/runs/issue139_hard218_schema10_causality_20260825/RESULTS.md`.
 
+## Hard-218 mechanism-complete source census
+
+Issue #145 screened the frozen 218-task manifest and source files without
+reading Augmented outcomes, generated candidates, prompts or replay responses.
+All source hashes matched the manifest. The source-only census is
+`3e079693e4885a16de3e722a103dce9eabdbb6c7577a351dc3226c3d6564d0db`.
+
+The nested-loop screen deliberately separates superficial loop shape from the
+actual `nested9` proof mechanism. Ten tasks have entry-function nested integer
+loops with zero-initialized, unit-increment induction chains: all eight
+`array-multidimensional` tasks and `array20_pattern`/`array22_pattern`. None has
+a scalar property relating the induction variables or loop bound. Eight need
+array-content reasoning; two assert an array-derived aggregate unrelated to a
+counter/bound relation. They are partial structural matches, not valid tests of
+the causal `i >= 0` mechanism.
+
+The affine screen found no task with one explicit bounded loop, at least two
+constant-delta non-counter updates, and a common conserved linear form tied to
+the property. The 13 coarse syntax hits reduce to conditional counters in
+separate array loops, conditional tensor indices, or increments in separate
+controller paths.
+
+Both mechanism-complete strata are therefore empty. The preregistered stop rule
+applies: no reference pilot, generated replay or additional array-panel run was
+launched. The old-versus-hard discrepancy is upstream of candidate quality in
+this population: hard-218 does not contain the theorem shapes solved by the two
+calibrated predicates. Local evidence:
+`/home/swear01/cpachecker-experiments/runs/issue145_structure_matched_census_20260825/RESULTS.md`.
+
 ## Current execution order
 
 1. Stop the current selected-index array lattice; do not run the other five array-panel tasks under the same failed capacity assumption.
-2. Use the two actual UNKNOWN-to-TRUE base mechanisms already established (`nested9` broadcast non-negativity and `bhmr2007` affine conservation plus bound) to define an outcome-independent, structure-matched hard subset.
-3. Replay the deterministic rule baselines and generated candidates on that subset, preserving delayed refinements and interaction groups.
-4. Test population performance only if matched hard tasks contain replicated solve gains not explained equally by deterministic baselines or predicate-basis effects.
+2. Treat the hard-218 mechanism-complete census as closed and negative; do not substitute its ten array-only partial matches for the missing scalar proof shapes.
+3. Search the wider benchmark source corpus outcome-independently for complete `nested9`- or `bhmr2007`-mechanism matches, then stock-screen the frozen matches before reading generated outcomes.
+4. Replay deterministic references and generated candidates only on stock-hard complete matches, preserving delayed refinements and interaction groups.
+5. Test population performance only if matched tasks contain replicated solve gains not explained equally by deterministic rules or predicate-basis effects.
 
 ## Stop conditions
 

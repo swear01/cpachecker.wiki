@@ -71,3 +71,21 @@ On `array_doub_access_init_const`, either N26 predicate `i<=100000` or `i<100000
 After #143/PR #144 removed the validator blocker, correct N33 predicates `a[i]=0` and `a[i]>=0` were injected, persisted, and saw N33 in every CE row. Array-only arms changed the trajectory but did not solve; adding both array predicates to the replicated N26 scalar pair produced a trajectory exactly identical to N26-only. Therefore the current hard-array gap is not repaired by generating more predicates of the same selected-index shape. Stop this lattice rather than expand it across five more array families or build speculative quantified support.
 
 The next comparison is structure-matched to the two already-established UNKNOWN-to-TRUE mechanisms: broadcast loop non-negativity (`nested9`) and affine conservation plus a bound (`bhmr2007`). Population tuning remains blocked until a matched hard subset shows solve gains beyond deterministic rules and predicate-basis effects.
+
+## DR-015 — Hard-218 lacks complete matches for the proven solve mechanisms
+
+The outcome-independent #145 source census verified all 218 source hashes and
+found ten zero-init/unit-update nested-loop shape matches, but all ten have
+array-content or array-derived aggregate properties rather than the scalar
+counter/bound relation that made `i >= 0` useful on `nested9`. The affine gate
+found no bounded loop with at least two constant-delta non-counter updates and
+a common conserved linear form tied to the property. Both mechanism-complete
+strata are empty.
+
+Do not run a reference pilot on a superficial loop-only match or treat another
+negative array task as evidence against the calibrated scalar predicates. The
+hard-218 discrepancy is currently a theorem-structure population mismatch,
+not a demonstrated generator regression. The next selection must search the
+wider source corpus without outcomes, then stock-screen only frozen complete
+matches. No population tuning resumes until a deterministic reference solves a
+stock-hard matched task.
