@@ -97,7 +97,7 @@ Only after replication and hard-panel classification, preregister a clean paired
 
 ## Current calibrated base case: `nested9`
 
-Frozen runtime `db031525020fb8d847c9e7450cc7305e82b27485` replayed the two original refinement-10 request hashes. All arms matched the same pre-injection refinements 1–10; no live fallback was allowed.
+Frozen runtime `db031525020fb8d847c9e7450cc7305e82b27485` replayed the two original refinement-10 request hashes. Location arms used experimental filter commit `7b31e4c0b174158f9a75fb262fc89f7606b69e9f`. All arms matched the same pre-injection refinements 1–10; no live fallback was allowed.
 
 | Arm | Injected local predicates | Outcome |
 |---|---:|---|
@@ -110,22 +110,69 @@ Frozen runtime `db031525020fb8d847c9e7450cc7305e82b27485` replayed the two origi
 | only `i >= 0` | 3 | TRUE, 17 refinements |
 | `i >= 0` + `k >= i` | 6 | TRUE, 17 refinements |
 
+The `i >= 0` consumer-location lattice is complete. N52, N57, and N62 are respectively the outer `i`, middle `j`, and inner `k` loop heads.
+
+| Allowed heads | Outcome | First post-injection distinction |
+|---|---|---|
+| N52+N57+N62 | TRUE, 17 refinements | no refinement 18 |
+| each single head | trajectory divergence at refinement 20 | stock-shaped through refinement 20 |
+| N52+N57 | trajectory divergence at refinement 20 | CE length changes at refinement 18 |
+| N52+N62 | trajectory divergence at refinement 20 | stock-shaped through refinement 20 |
+| N57+N62 | trajectory divergence at refinement 20 | CE length changes at refinement 20 |
+
+All seven location arms have byte-identical native interpolants and abstraction-state sequences through refinements 10–17 after projecting out selected precision keys. Only the three-head broadcast eliminates the next abstract counterexample after native refinement 17. Therefore `{N52,N57,N62}` is the unique sufficient location set among the seven nonempty subsets under this frozen policy. N57 participates in both partial subsets that alter the later counterexample shape, but no one head is sufficient.
+
 Current causal classifications:
 
-- `i >= 0`: a bounded `direct_new_solve` candidate under the frozen broadcast injection policy. It is injected at refinement 10 and requires seven later native refinements before TRUE. Location-level complementarity and LLM-specific value remain unproven.
+- `i >= 0`: a bounded `direct_new_solve` candidate under the frozen broadcast injection policy. It is injected at refinement 10 and requires seven unchanged native refinements plus complementary local copies at all three nested-loop heads before TRUE. Location-level complementarity is established; LLM-specific value remains unproven.
 - `k >= i`: an interaction-dependent `convergence_effect`. Removing it destroys the full set's immediate refinement-10 convergence, but it is not sufficient alone and does not improve the `i >= 0`-only refinement count.
 
-This establishes levels 1–2 for one historical task and validates delayed, interaction-aware evaluation. It does not establish levels 4–5.
+This establishes levels 1–3 for one historical task and validates delayed, interaction-aware evaluation. The exact fact is also recoverable by a deterministic counted-loop rule, so it does not establish levels 4–5.
 
 Local evidence: `/home/swear01/cpachecker-experiments/runs/issue139_trajectory_causality_20260824/RESULTS.md`.
 
+## Replicated interaction base case: `bhmr2007`
+
+The same frozen runtime and original refinement-10 SAFE/BUG request hashes reproduce a second dynamic case. Stock reaches UNKNOWN at the 300 s CPU limit after 16 refinements; full replay injects 10 deduplicated predicates at N38 and reaches TRUE at refinement 10. SAFE-only is sufficient; BUG-only diverges.
+
+The complete five-formula SAFE single/leave-one-out lattice identifies a unique minimum-cardinality sufficient subset:
+
+| SAFE treatment | Outcome |
+|---|---|
+| each formula alone | trajectory divergence at refinement 20 |
+| remove `a+b=3*i` | trajectory divergence at refinement 20 |
+| remove `i<=n` | trajectory divergence at refinement 20 |
+| remove `i>=0`, `a>=0`, or `b>=0` | TRUE, refinement 10 |
+| only `{a+b=3*i, i<=n}` | TRUE, refinement 10 |
+
+This is a formula-interaction `direct_new_solve`: the conservation relation supplies `a+b=3*i`, while the loop bound connects it to the exit assertion `a+b=3*n`. Neither predicate is sufficient alone. The exact pair is also recoverable by deterministic affine-conservation and guard-closure rules, so this establishes another consumer/candidate mechanism but not LLM-specific value.
+
+Local evidence: `/home/swear01/cpachecker-experiments/runs/issue139_bhmr2007_trajectory_causality_20260825/RESULTS.md`.
+
+## Hard-218 signature panel and observation blocker
+
+The frozen hard-218 manifest was screened without reading augmented outcomes beyond the preregistered eligibility fields. Eligible tasks are expected TRUE, Stock UNKNOWN with at least 15 parsed refinement rows, a repeated/increasing final-ten-state signature, and an Augmented timeout that reached the model hook and injected at least one predicate. Twenty-eight tasks across six array families passed. The frozen panel takes the lexicographically first task in each family:
+
+1. `array-cav19/array_doub_access_init_const.yml`
+2. `array-crafted/bAnd3.yml`
+3. `array-examples/sorting_bubblesort_ground-1.yml`
+4. `array-industry-pattern/array_of_struct_ptr_flag_init.yml`
+5. `array-multidimensional/copy-2-u.yml`
+6. `array-programs/copysome2-1.yml`
+
+Panel SHA-256: `a9d8ac32c48292c2dc27d9496858c4935bf6e9b772de73ca901492186bac2c7c`. Local freeze: `/home/swear01/cpachecker-experiments/runs/issue139_hard218_signature_panel_20260825/panel.json`.
+
+The first pilot, `array_doub_access_init_const`, exactly replayed the two historical refinement-1 request hashes with zero live-provider calls and injected eight predicates. Its full-policy trajectory reproduced all 43 historical logged refinements, then reached UNKNOWN with 48 total refinements; Stock reached UNKNOWN with 106 refinements under the same 300 s CPU limit. This is a real trajectory difference but is **not yet attributable to the injected predicates**: an empty-response VGuide lifecycle control has not run, and timing is not accepted from this mechanism diagnostic.
+
+The pilot also exposed [#140](https://github.com/swear01/cpachecker/issues/140): schema 9 and earlier stored a mutable `ARGReachedSet` as the alleged before state, then serialized it after native refinement and VGuide injection. The pilot's `precision_local_before` already contained the eight newly injected candidates and equaled `precision_local_after`. Therefore the #138 result that 1,416/1,429 candidates were native-equivalent is invalidated by self-comparison. Historical `precision_*_before` fields may not support native-overlap or before/after attribution. Corrected evidence begins at schema 10 after an immutable pre-refinement snapshot is captured.
+
 ## Current execution order
 
-1. `nested9` location ablation for `i >= 0` over N52/N57/N62.
-2. Inspect the first changed CE/precision transition and later native refinements.
-3. Compare `i >= 0` against native precision and a deterministic loop-counter/range rule.
-4. Replicate the frozen dynamic protocol on `bhmr2007`.
-5. Freeze a small hard-218 follow-up panel by the resulting failure signature.
+1. Merge #140 and reject schema 9-and-earlier before/after precision fields for native-overlap claims.
+2. Re-run the exact first hard-panel pilot with corrected schema 10 across Stock, empty-response VGuide, full replay, SAFE-only, and BUG-only arms.
+3. Attribute the full-versus-empty trajectory delta hierarchically by profile, head, family/cluster, and only then formula; compare against the counted-loop and affine-conservation rule baselines.
+4. Apply the same preregistered classification to the other five frozen panel tasks without replacing negative cases.
+5. Test population performance only if the matched panel contains replicated causal gains not explained equally by the deterministic baselines.
 
 ## Stop conditions
 
