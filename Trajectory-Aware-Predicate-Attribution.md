@@ -149,7 +149,7 @@ This is a formula-interaction `direct_new_solve`: the conservation relation supp
 
 Local evidence: `/home/swear01/cpachecker-experiments/runs/issue139_bhmr2007_trajectory_causality_20260825/RESULTS.md`.
 
-## Hard-218 signature panel and observation blocker
+## Hard-218 schema-10 pilot and attribution
 
 The frozen hard-218 manifest was screened without reading augmented outcomes beyond the preregistered eligibility fields. Eligible tasks are expected TRUE, Stock UNKNOWN with at least 15 parsed refinement rows, a repeated/increasing final-ten-state signature, and an Augmented timeout that reached the model hook and injected at least one predicate. Twenty-eight tasks across six array families passed. The frozen panel takes the lexicographically first task in each family:
 
@@ -162,17 +162,34 @@ The frozen hard-218 manifest was screened without reading augmented outcomes bey
 
 Panel SHA-256: `a9d8ac32c48292c2dc27d9496858c4935bf6e9b772de73ca901492186bac2c7c`. Local freeze: `/home/swear01/cpachecker-experiments/runs/issue139_hard218_signature_panel_20260825/panel.json`.
 
-The first pilot, `array_doub_access_init_const`, exactly replayed the two historical refinement-1 request hashes with zero live-provider calls and injected eight predicates. Its full-policy trajectory reproduced all 43 historical logged refinements, then reached UNKNOWN with 48 total refinements; Stock reached UNKNOWN with 106 refinements under the same 300 s CPU limit. This is a real trajectory difference but is **not yet attributable to the injected predicates**: an empty-response VGuide lifecycle control has not run, and timing is not accepted from this mechanism diagnostic.
+The initial pilot exposed [#140](https://github.com/swear01/cpachecker/issues/140): schema 9 and earlier stored a mutable `ARGReachedSet` as the alleged before state, then serialized it after native refinement and VGuide injection. Its `precision_local_before` already contained the eight injected candidates and equaled `precision_local_after`. The #138 count of 1,416/1,429 native-equivalent occurrences is therefore invalidated by self-comparison. Historical `precision_*_before` fields do not support native-overlap or before/after attribution.
 
-The pilot also exposed [#140](https://github.com/swear01/cpachecker/issues/140): schema 9 and earlier stored a mutable `ARGReachedSet` as the alleged before state, then serialized it after native refinement and VGuide injection. The pilot's `precision_local_before` already contained the eight newly injected candidates and equaled `precision_local_after`. Therefore the #138 result that 1,416/1,429 candidates were native-equivalent is invalidated by self-comparison. Historical `precision_*_before` fields may not support native-overlap or before/after attribution. Corrected evidence begins at schema 10 after an immutable pre-refinement snapshot is captured.
+Runtime `2ceb36fd3e41106253cc038ce9e6dc09ad298f6c` adds only the schema-10 immutable pre-refinement snapshot to the historical hard-task base. Exact fail-closed replay on `array_doub_access_init_const` produced:
+
+| Arm | Injected | Outcome |
+|---|---:|---|
+| Stock | 0 | UNKNOWN, 103 refinements |
+| empty VGuide lifecycle | 0 | UNKNOWN, 103 refinements |
+| full SAFE+BUG | 8 | UNKNOWN, 47 refinements |
+| SAFE only | 4 | UNKNOWN, 47 refinements |
+| BUG only | 6 | UNKNOWN, 63 refinements |
+
+Stock and Empty have identical metric and alpha-normalized counterexample trajectories. Full and SAFE also match exactly. Thus predicate content, not merely enabling the VGuide lifecycle, causes immediate and reproducible `local_progress`; it still does not solve the task.
+
+The generated SAFE predicates were `i <= 100000` and `i < 100000` at N26, plus `i <= 200000` and `i < 200000` at N33. Head ablation and clean replication showed that the N26 pair alone reproduces the complete 47-refinement SAFE effect. N33 alone inserts one repeated CE and then exactly resumes the 103-row Empty trajectory.
+
+Formula splitting showed that either N26 formula alone produces the same 63-refinement trajectory as BUG-only. The pair first diverges from either single at refinement 3 and produces the stronger 47-refinement ladder. Because signed `i < 100000` semantically implies `i <= 100000`, exposing both as separate abstraction predicates adds no new invariant information but does change PredicateCPA's basis and trajectory. This is consumer-mechanism evidence, not LLM-specific semantic evidence.
+
+The task initializes `a[2*i]` and `a[2*i+1]` in one loop and later proves `a[i] >= 0`. Scalar thresholds reorganize the unrolling ladder but do not express this cross-loop array-content fact. A verifier-backed array-content reference group is required to distinguish a generation/expressiveness gap from a PredicateCPA/backend ceiling. Timing remains excluded from all of these mechanism runs.
+
+Local evidence: `/home/swear01/cpachecker-experiments/runs/issue139_hard218_schema10_causality_20260825/RESULTS.md`.
 
 ## Current execution order
 
-1. Merge #140 and reject schema 9-and-earlier before/after precision fields for native-overlap claims.
-2. Re-run the exact first hard-panel pilot with corrected schema 10 across Stock, empty-response VGuide, full replay, SAFE-only, and BUG-only arms.
-3. Attribute the full-versus-empty trajectory delta hierarchically by profile, head, family/cluster, and only then formula; compare against the counted-loop and affine-conservation rule baselines.
-4. Apply the same preregistered classification to the other five frozen panel tasks without replacing negative cases.
-5. Test population performance only if the matched panel contains replicated causal gains not explained equally by the deterministic baselines.
+1. Validate a verifier-backed array-content reference group on the same pilot and unchanged consumer.
+2. Classify a helpful reference plus unhelpful generated candidates as a generation/expressiveness gap; classify an unhelpful reference as a consumer/backend ceiling.
+3. Apply the same preregistered classification to the other five frozen panel tasks without replacing negative cases only after the reference gate passes.
+4. Test population performance only if the matched panel contains replicated solve gains not explained equally by deterministic baselines or predicate-basis effects.
 
 ## Stop conditions
 

@@ -50,6 +50,8 @@ The first calibrated case, `nested9`, establishes that `i >= 0` alone changes th
 
 Schema 9 and earlier serialized `precision_local_before` and `precision_global_before` from a mutable reached-set reference after native refinement and VGuide injection. They cannot establish whether an injected predicate was already native because the candidate can be compared with itself. The #138 count of 1,416/1,429 native-equivalent occurrences is invalidated. Corrected causal work requires schema 10 or later, an immutable pre-refinement precision snapshot, and an empty-response VGuide lifecycle control before full-versus-stock trajectory differences are attributed to predicate content. Tracked by [#140](https://github.com/swear01/cpachecker/issues/140).
 
+The corrected hard-pilot rerun passed these gates: Stock and Empty were trajectory-identical, while nonempty generated arms diverged immediately and reproducibly. Schema 10 is therefore the minimum accepted observation layer for subsequent attribution; schema 9 and earlier remain historical-only for before/after precision claims.
+
 ## DR-012 — Scale resource controls to the claim
 
 CPU isolation and idle-host refusal are mandatory for formal population, timing and PAR-2 claims,
@@ -59,3 +61,7 @@ exclude precise timing from the claim. A non-isolated run is not globally invali
 crashes/incomplete records and provenance mismatches invalidate semantic evidence; ordinary load
 variation limits timing interpretation. The strict runner remains strict, while task-specific
 harnesses carry the lighter capability/mechanism workflow. See [Baseline Protocol](Baseline-Protocol).
+
+## DR-013 — Separate semantic novelty from predicate-basis effects
+
+On `array_doub_access_init_const`, either N26 predicate `i<=100000` or `i<100000` alone produced the same 63-refinement trajectory, while exposing both produced a stronger 47-refinement trajectory. Since signed `<` already implies `<=`, the pair adds no semantic invariant information as a conjunction. We classify this as a PredicateCPA predicate-basis interaction, not LLM-specific semantic novelty. Population claims require solve gains that survive deterministic semantic baselines and this basis-effect distinction.
