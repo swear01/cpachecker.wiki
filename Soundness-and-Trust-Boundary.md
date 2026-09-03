@@ -15,4 +15,12 @@ Candidates pass all of these gates:
 
 Removing a precision predicate can change performance but not the verifier's soundness. Native CPAchecker remains responsible for every verdict. Any wrong verdict blocks a paper claim.
 
+CFA-native compiler candidates follow the same verdict boundary. An arbitrary
+Boolean predicate may soundly extend the abstraction vocabulary, but a fact
+preserved on one observed ARGPath is not thereby true on every path reaching
+the target. Its certificate proves only the stated provenance and transport
+condition. Unless a separate entailment proof is checked, compiler output is
+restricted to `PRECISION_ONLY` and must not be used as `ENTAILED` evidence or
+to strengthen an interpolant.
+
 Provider, transport or response-schema failure terminates the augmented analysis explicitly. There is no silent model substitution, role omission, replay, cached response, or stock fallback under an augmented label. Running with `vguide.enable=false` is an explicitly separate stock configuration.

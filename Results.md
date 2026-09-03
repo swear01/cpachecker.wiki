@@ -22,6 +22,27 @@ Five alternating repetitions comparing the exact pinned stock checkout with the 
 
 Five alternating repetitions of the same tiny smoke program measured median total time 2.121 s with augmentation disabled and 2.935 s enabled (delta 0.814 s, 1.384x). Median analysis time was 0.291 s versus 0.510 s. This is a boundary/integration overhead check with a local deterministic provider, not a performance claim for hard tasks; formal overhead is measured on the frozen dataset.
 
+## Issue #173 CFA-native guard-transport consumer gate
+
+Generation and the prerequisite gates completed, but the formal four-arm C4
+matrix stopped fail-closed after three native aborts. The final preserved JVM
+report identifies a SIGSEGV in MathSAT `msat_make_term`, called through
+`FormulaManagerView.instantiate`; the recovery budget is exhausted pending
+#174. Therefore no aggregate C4 solve-rate, timing, population or no-harm claim
+is accepted.
+
+The completed evidence does establish one fixture-level consumer positive.
+On `hh2012-ex1b`, stock was UNKNOWN twice while compiler-only was TRUE twice
+with zero external model calls; exact LLM-only and combined replays were TRUE
+three times each. Completed compiler-only runs on `nest-if3`, `nested-1` and
+`nested3-1` remained UNKNOWN, although native candidates were injected and
+changed some trajectories. The 24 live generation slots produced 7 TRUE, 17
+UNKNOWN and zero FALSE with all candidate sets retained. Generation composite
+SHA-256 is `96c2fe5d02de7a31bde40a2aa290ac95fa0c95fca74938a49ebaa8e6fec88e5a`;
+the final stop-ledger SHA-256 is
+`f86968bb84eaf9db20dfc9cd07ce13813efbcf825bd676a6eac22d71fd628682`.
+C5 is not promoted from this incomplete matrix, and #170 remains open.
+
 ## Formal 764-task stock measurement (`r4`)
 
 The cgroup prerequisite was repaired without reboot. BenchExec then completed all three balanced calibration repetitions and the full corpus on two four-P-core slots. All 30 calibration results were correct. The maximum per-task relative MAD was 0.0678 for CPU time and 0.0545 for wall time.

@@ -140,3 +140,24 @@ The next treatment may generically request enclosing-loop facts preserved
 through inner loops, but must not name the known formula, node or witness.
 Require the generated final JSON—not hidden reasoning—to contain the causal
 predicate and reproduce the solve before any corpus or performance expansion.
+
+## DR-019 — Compile proof failures into precision, and stop incomplete consumer gates
+
+Issue #170 treats predicate discovery as compilation from the authoritative
+ARGPath, CFA and proof artifacts into native, exact-location precision deltas.
+The first pass transports taken-branch facts across a same-function scalar
+frame and lowers them only as `PRECISION_ONLY`. A path-preservation certificate
+records provenance and relevance; it is neither an all-path invariant nor an
+entailment proof, so compiler output must not enter `ENTAILED` or interpolant
+strengthening without a separate proof.
+
+The C3 mechanism replay recovered the exact formula and head placement on four
+of five frozen fixtures. The missing `nested9` fact is assignment-derived and
+remains the separately scoped #172 gap. In #173, `hh2012-ex1b` established a
+fixture-level consumer positive: stock was UNKNOWN twice and compiler-only was
+TRUE twice with zero model calls. The complete four-arm C4 matrix is not an
+accepted result: three frozen roots encountered native aborts, and the final
+JVM report locates a SIGSEGV in MathSAT `msat_make_term` through
+`FormulaManagerView.instantiate`. The preregistered recovery budget is
+exhausted, so C4 remains stopped pending #174 and no C5 pass is promoted from
+the partial matrix.
