@@ -2,6 +2,23 @@
 
 This Wiki is the active research narrative for the clean, upstream-based VGuide implementation. The code branch starts directly from CPAchecker `1848f9eb597ca99a170fd98af8aad716743a2bfe`; it does not merge the legacy fork.
 
+## Current hard-218 checkpoint (2026-09-06)
+
+The current comparable input is **218 = frozen 224 parent minus six #92 array
+symbol-conflict tasks**. The exact row-by-row identity comparison, hashes,
+exclusion list, and historical cohort boundaries are recorded in
+[Current hard-218 manifest lineage](Current-Hard-218-Lineage). This replaces
+older 217 `full_scalar` and broad 764 entries as the current evaluation entry
+point; those remain historical evidence.
+
+The next checkpoint is exploratory trend work under the owner-authorized
+[override](https://github.com/swear01/cpachecker/issues/182#issuecomment-5553637419),
+not formal timing or publication evidence. Current production facts are
+`first_spurious`, SAFE-only, Meta `muse-spark-1.2-contributor`, minimal
+reasoning, and dump schema 12. #178/#179 are runtime/evidence dependencies;
+#173 remains STOPPED/incomplete; #174 is closed through PR #176; the six #92
+tasks remain diagnostic until independently fixed and re-admitted.
+
 ## Current foundation
 
 - **Baseline:** frozen SV-COMP 2027 snapshot baseline v1, C ReachSafety Loops, 764 tasks, resolved on 2026-07-22.

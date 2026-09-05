@@ -1,0 +1,51 @@
+# Current hard-218 manifest lineage
+
+Snapshot: 2026-09-06. This page is the Wiki-side identity record for the next
+exploratory checkpoint. The manifests and experiment outputs live in the
+sibling `cpachecker-experiments` checkout; this page does not replace them.
+
+| Role | Count | SHA-256 | Rule | Status | Caveat / next action |
+|---|---:|---|---|---|---|
+| Frozen hard-case parent | 224 | `7ad21cb5ca4360689f00dca6f3a5eb7ec2385b9793315cfe5828892ded0ab49f` | Stock-only hard-case selection | Accepted historical parent | Six #92 array symbol-conflict tasks remain diagnostic; no timing claim |
+| Accepted comparable child | 218 | `3350720a0c643cf9557c76dafd67ab2aed10d692f5ea50cbd2515fe5ab5f3bb6` | Parent minus six explicit #92 tasks | Frozen input identity for #180 | No accepted current exploratory result yet; freeze bytes and record run provenance |
+| Historical `full_scalar` | 217 | N/A | `RUN_SCALAR` minus `id_build`, `half_2`, `seq-3` | Legacy only | Not the current hard-case evaluation |
+| Historical source-only census | 245 | N/A | Mechanism-census population | 2026-08-25 | Capability evidence, not solve-rate evidence |
+| Historical broad Loops/portfolio cohort | 764 | N/A; dated manifests/configs | Broad cohort, not hard-218 | Dated replays only | Prospective full764/usefulness-gate line is stopped |
+| Compiler consumer fixtures | 5 | N/A; dated fixture manifests | Bounded #170/#172/#173 sets | #172 C3b: 2 TRUE, 3 UNKNOWN | Mechanism evidence; #173 matrix remains STOP |
+
+## Exact 224 → 218 derivation
+
+The child records parent hash
+`7ad21cb5ca4360689f00dca6f3a5eb7ec2385b9793315cfe5828892ded0ab49f`, property
+hash `0c6a90cfc3ad4545225a0537ddc37b8a11ea5a37b906c053bb298b748f810150`,
+sv-benchmarks revision `9cf9198156e4c8a6c517e474770158e1bb0b566d`, and
+exclusion-file hash `a1e9812ac92e601bda8163cf6348f0a3bc13855c2b295c0d38666ab83871ac8f`.
+The 218 child rows are the parent rows in the same order. All compared row
+fields match: task identity/path, source/property hashes, expected label, data
+model, family, benchmark set, seed/provenance and license fields.
+
+The six excluded diagnostic identities are:
+
+- `c/array-crafted/zero_sum2.yml`
+- `c/array-patterns/array5_pattern.yml`
+- `c/array-patterns/array13_pattern.yml`
+- `c/array-patterns/array19_pattern.yml`
+- `c/array-patterns/array27_pattern.yml`
+- `c/array-patterns/array29_pattern.yml`
+
+They are not UNKNOWN or solved evidence. Re-admission requires a verified #92
+fix and a new preregistered 224 comparison. PR [#99](https://github.com/swear01/cpachecker/pull/99)
+advertised historical hash
+`a969cad2e01bdeaa21a6bb54f90199b864264c63449002f5e143f5578cf9ed6a`; retain
+that discrepancy as an erratum and do not substitute it for the current bytes.
+
+## Current evidence boundary
+
+The production default is `first_spurious`, SAFE-only, Meta
+`muse-spark-1.2-contributor`, minimal reasoning, and dump schema 12. #178 and
+#179 are current runtime/evidence dependencies. #174 is closed by merged PR
+#176, but that does not fix or qualify the six #92 cases. The owner-authorized
+[exploratory override](https://github.com/swear01/cpachecker/issues/182#issuecomment-5553637419)
+allows bounded trend runs with recorded load/resource provenance; it does not
+reopen old artifacts, relabel provider/crash failures, or make exploratory
+results formal timing evidence.
