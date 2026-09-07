@@ -46,9 +46,14 @@ The Stock copysome2-1 MathSAT crash blocks the stage gate. A single same-runtime
 repeat in [#215](https://github.com/swear01/cpachecker/issues/215#issuecomment-5573846272)
 ended UNKNOWN/CPU-timeout without a crash; this is non-reproduction, not a fix.
 The independent [#216 preparation](https://github.com/swear01/cpachecker/issues/216#issuecomment-5573924016)
-is accepted and closed. Its 16-slot context A/B is waiting for symmetric HTTP-attempt
-qualification in [#217](https://github.com/swear01/cpachecker/issues/217);
-no live draw has started.
+is accepted and closed. [#217 qualification](https://github.com/swear01/cpachecker/issues/217#issuecomment-5574152353)
+is also accepted and closed: both builds and 14 focused tests per arm pass, as do
+8 fresh request/prompt identities. Of 9 captures, 1 was a preserved setup failure;
+6 qualified replays exited normally and 2 large replays timed out after the first request.
+Dump commit metadata was navigation-CWD-derived; startup and actual runtime manifests
+identify the qualified arms. The new [#218 live context16](https://github.com/swear01/cpachecker/issues/218)
+worker is preparing an explicit per-arm CWD/runtime freeze for root admission.
+No live draw has started.
 Augmented24 and remaining194 are not admitted. The frozen218 cohort and stage24
 selection remain unchanged; there is no new prompt-gain or full218 result.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
