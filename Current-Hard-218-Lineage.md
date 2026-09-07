@@ -84,11 +84,16 @@ ablation remains open, with no isolated-causality or timing/population claim.
 
 [#211](https://github.com/swear01/cpachecker/pull/211) is merged and closes
 #210: truthful HTTP-attempt evidence is available, without changing request-budget
-enforcement. See [#212/PR213](https://github.com/swear01/cpachecker/pull/213) for
-nested stop qualification and [#208](https://github.com/swear01/cpachecker/issues/208)
-for final runtime/launch acceptance. Its new-main checkpoint stages 24 then
-194 tasks under one new freeze; there is no new full-218 result. Supported
-foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
+enforcement. [PR213](https://github.com/swear01/cpachecker/pull/213) is also merged:
+nested capture cancellation was qualified before launch. On 2026-09-08 Taipei,
+[#208 Stock24](https://github.com/swear01/cpachecker/issues/208#issuecomment-5573650210)
+completed with verified integrity: **5 correct, 2 known official wrong, 11 timeout,
+5 analysis failure, 1 native crash**. All 24 records are retained; zero LLM calls.
+The Stock copysome2-1 MathSAT crash blocks the stage gate; existing-evidence
+investigation is [#215](https://github.com/swear01/cpachecker/issues/215).
+Augmented24 and remaining194 are not admitted. The frozen218 cohort and stage24
+selection remain unchanged; there is no new prompt-gain or full218 result.
+Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
 Root-qualified v2 stage manifests retain every canonical row field without
 changing selection. The completed #183 wording A/B was null (2 TRUE / 6 timeouts
 per arm), so #194 is closed unmerged and baseline wording is retained.
