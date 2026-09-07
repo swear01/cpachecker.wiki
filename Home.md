@@ -42,8 +42,11 @@ nested capture cancellation was qualified before launch. On 2026-09-08 Taipei,
 [#208 Stock24](https://github.com/swear01/cpachecker/issues/208#issuecomment-5573650210)
 completed with verified integrity: **5 correct, 2 known official wrong, 11 timeout,
 5 analysis failure, 1 native crash**. All 24 records are retained; zero LLM calls.
-The Stock copysome2-1 MathSAT crash blocks the stage gate; existing-evidence
-investigation is [#215](https://github.com/swear01/cpachecker/issues/215).
+The Stock copysome2-1 MathSAT crash blocks the stage gate. A single same-runtime
+repeat in [#215](https://github.com/swear01/cpachecker/issues/215#issuecomment-5573846272)
+ended UNKNOWN/CPU-timeout without a crash; this is non-reproduction, not a fix.
+The independent [#216](https://github.com/swear01/cpachecker/issues/216) prepares
+the 16-slot context A/B from the accepted #206 fixtures; no live draw has started.
 Augmented24 and remaining194 are not admitted. The frozen218 cohort and stage24
 selection remain unchanged; there is no new prompt-gain or full218 result.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
