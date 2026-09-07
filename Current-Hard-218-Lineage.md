@@ -1,6 +1,6 @@
 # Current hard-218 manifest lineage
 
-Snapshot: 2026-09-07. This page is the Wiki-side identity record for the
+Snapshot: 2026-09-08. This page is the Wiki-side identity record for the
 current exploratory cohort and its stopped partial checkpoint. The manifests and experiment outputs live in the
 sibling `cpachecker-experiments` checkout; this page does not replace them.
 
@@ -68,15 +68,28 @@ bytes as though they were the same run. The sibling
 source hashes and the stop-policy, attached-job, runtime, budget and resource
 admission checks. #197 has no accepted repair.
 
-[#203](https://github.com/swear01/cpachecker/issues/203) sequential integration
-is complete through #205; navigation is updated through #209. #109 context
-implementation is complete, while #206 production qualification remains pending.
-The completed #183 wording A/B was null (2 TRUE / 6 timeouts per arm), so #194
-is closed unmerged and baseline wording is retained.
+#203/#205 integration and #214 navigation are merged; #109 implementation is
+complete. [#206](https://github.com/swear01/cpachecker/issues/206#issuecomment-5568691733)
+is closed with accepted model-free qualification: four original fixtures and
+8/8 offline empty-response control/treatment requests, including exact
+trigger/context/replay/accounting evidence. This proves the mechanism, not live
+model, predicate or solve quality. The separate #200 context A/B remains separate.
 
-The separate [#208](https://github.com/swear01/cpachecker/issues/208) new-main
-checkpoint stages 24 then 194 tasks under one new freeze. Root-qualified v2
-stage manifests retain every canonical row field without changing selection.
-The #210 HTTP-attempt ledger, final runtime qualification, cost and long-batch
-ownership gates remain pending. There is no new full-218 result. Historical
-764/217 cohorts and the #180 frozen results/hashes remain unchanged.
+[#105](https://github.com/swear01/cpachecker/issues/105#issuecomment-5569033987)
+completed six fixed-cache foreground runs with zero provider calls:
+full-response TRUE 3/3 and Stock TRUE 3/3. The original sole additional correct
+task therefore did not reproduce a solve-rate gain in this comparison.
+This is whole-augmentation versus legal Stock evidence; the broader candidate
+ablation remains open, with no isolated-causality or timing/population claim.
+
+[#211](https://github.com/swear01/cpachecker/pull/211) is merged and closes
+#210: truthful HTTP-attempt evidence is available, without changing request-budget
+enforcement. See [#212/PR213](https://github.com/swear01/cpachecker/pull/213) for
+nested stop qualification and [#208](https://github.com/swear01/cpachecker/issues/208)
+for final runtime/launch acceptance. Its new-main checkpoint stages 24 then
+194 tasks under one new freeze; there is no new full-218 result. Supported
+foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
+Root-qualified v2 stage manifests retain every canonical row field without
+changing selection. The completed #183 wording A/B was null (2 TRUE / 6 timeouts
+per arm), so #194 is closed unmerged and baseline wording is retained.
+Historical 764/217 cohorts and all frozen #180 results/hashes remain unchanged.

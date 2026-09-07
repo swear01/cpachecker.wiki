@@ -2,7 +2,7 @@
 
 This Wiki records VGuide research decisions and dated evidence. The current fork checkpoint and its main-branch integration are summarized first; the older upstream-based rewrite and dataset campaigns remain separate historical records.
 
-## Current hard-218 checkpoint (2026-09-07)
+## Current hard-218 checkpoint (2026-09-08)
 
 The current comparable input is **218 = frozen 224 parent minus six #92 array
 symbol-conflict tasks**. The exact row-by-row identity comparison, hashes,
@@ -21,18 +21,32 @@ not a completed 218-pair result or formal timing evidence.
 The frozen runtime is `37064e4194a21b130b60f608e8b453a31a86a2db`, default
 prompt, compiler OFF and L3 OFF. [#198](https://github.com/swear01/cpachecker/issues/198)
 owns the census and pending-only plan; admission checks remain unresolved.
-[#203](https://github.com/swear01/cpachecker/issues/203) integration is complete:
-#178/#179 fixes are merged through #184, context/original-symbol fixes through
-#205, and navigation through #209. #109 implementation is complete; production
-qualification remains pending in [#206](https://github.com/swear01/cpachecker/issues/206).
-The new-main [#208 checkpoint](https://github.com/swear01/cpachecker/issues/208)
-uses 24 tasks then the remaining 194 under one new freeze; it is separate from
-the old #180/#198 66-cell supplement. Its per-HTTP-attempt evidence gap is owned
-by [#210](https://github.com/swear01/cpachecker/issues/210); no new full-cohort
-result is available yet. #92's original-symbol fix is merged, but three
-interpolation limitations remain and the six tasks stay excluded. #197 remains
-on safety hold with no accepted solver repair. The completed #183 wording A/B
-tied at 2 TRUE / 6 timeouts per arm; #194 was closed without adopting the cue.
+#203/#205 integration and #214 navigation are merged; #109 implementation is
+complete. [#206](https://github.com/swear01/cpachecker/issues/206#issuecomment-5568691733)
+is closed with accepted model-free qualification: four original fixtures and
+8/8 offline empty-response control/treatment requests, including exact
+trigger/context/replay/accounting evidence. This proves the mechanism, not live
+model, predicate or solve quality. The separate #200 context A/B remains separate.
+
+[#105](https://github.com/swear01/cpachecker/issues/105#issuecomment-5569033987)
+completed six fixed-cache foreground runs with zero provider calls:
+full-response TRUE 3/3 and Stock TRUE 3/3. The original sole additional correct
+task therefore did not reproduce a solve-rate gain in this comparison.
+This is whole-augmentation versus legal Stock evidence; the broader candidate
+ablation remains open, with no isolated-causality or timing/population claim.
+
+[#211](https://github.com/swear01/cpachecker/pull/211) is merged and closes
+#210: truthful HTTP-attempt evidence is available, without changing request-budget
+enforcement. See [#212/PR213](https://github.com/swear01/cpachecker/pull/213) for
+nested stop qualification and [#208](https://github.com/swear01/cpachecker/issues/208)
+for final runtime/launch acceptance. Its new-main checkpoint stages 24 then
+194 tasks under one new freeze; there is no new full-218 result. Supported
+foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
+It remains separate from the old #180/#198 66-cell supplement. The #92
+original-symbol fix is merged, but three interpolation limitations remain and
+all six tasks stay excluded; #197 stays on safety hold with no accepted repair.
+The completed #183 wording A/B tied at 2 TRUE / 6 timeouts per arm; #194 was
+closed without adopting the cue.
 
 Current production facts are `first_spurious`, SAFE-only, Meta
 `muse-spark-1.2-contributor`, minimal reasoning and dump schema 12. Scheduling
