@@ -51,13 +51,17 @@ is also accepted and closed: both builds and 14 focused tests per arm pass, as d
 8 fresh request/prompt identities. Of 9 captures, 1 was a preserved setup failure;
 6 qualified replays exited normally and 2 large replays timed out after the first request.
 Dump commit metadata was navigation-CWD-derived; startup and actual runtime manifests
-identify the qualified arms. [#218 live context16](https://github.com/swear01/cpachecker/issues/218#issuecomment-5574348548)
-has completed the first array control/treatment pair: TRUE/TRUE, one successful HTTP
-attempt each, no retry/repair, and 3022 provider-reported total tokens. Control
-injected 7 of 8 candidates; treatment injected 5 of 6; each rejected one out-of-scope
-array candidate. All request/prompt/runtime/attempt evidence checks pass. The original
-remaining 14 slots are admitted on the same frozen pair with per-slot stop checks.
-This single development-case draw does not establish a treatment or hard218 gain.
+identify the qualified arms. [#218 live context16](https://github.com/swear01/cpachecker/issues/218#issuecomment-5574450402)
+is accepted and closed: all 16 slots returned TRUE across four development fixtures,
+two arms and two draws. Each of the 16 primary requests succeeded on its first HTTP
+attempt; there were no retries or repairs. Each arm generated 61 candidate entries,
+validated/injected 58 and rejected 3. Control used 11,950 provider-reported total
+tokens; treatment used 12,921 (+8.1%). All request/prompt/runtime/attempt checks pass.
+This small saturated sample does not establish a treatment solve advantage, useful
+predicate rate, or hard218 gain. All six rejected candidates used array accesses;
+[#219](https://github.com/swear01/cpachecker/issues/219) investigates the mismatch
+between the prompt's permitted C-syntax array reads and the scope-pipeline rejection
+using existing evidence and a model-free helper diagnosis.
 Augmented24 and remaining194 are not admitted. The frozen218 cohort and stage24
 selection remain unchanged; there is no new prompt-gain or full218 result.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
