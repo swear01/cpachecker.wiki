@@ -1,8 +1,8 @@
 # VGuide Research Wiki
 
-This Wiki is the active research narrative for the clean, upstream-based VGuide implementation. The code branch starts directly from CPAchecker `1848f9eb597ca99a170fd98af8aad716743a2bfe`; it does not merge the legacy fork.
+This Wiki records VGuide research decisions and dated evidence. The current fork checkpoint and its main-branch integration are summarized first; the older upstream-based rewrite and dataset campaigns remain separate historical records.
 
-## Current hard-218 checkpoint (2026-09-06)
+## Current hard-218 checkpoint (2026-09-07)
 
 The current comparable input is **218 = frozen 224 parent minus six #92 array
 symbol-conflict tasks**. The exact row-by-row identity comparison, hashes,
@@ -11,15 +11,33 @@ exclusion list, and historical cohort boundaries are recorded in
 older 217 `full_scalar` and broad 764 entries as the current evaluation entry
 point; those remain historical evidence.
 
-The next checkpoint is exploratory trend work under the owner-authorized
-[override](https://github.com/swear01/cpachecker/issues/182#issuecomment-5553637419),
-not formal timing or publication evidence. Current production facts are
-`first_spurious`, SAFE-only, Meta `muse-spark-1.2-contributor`, minimal
-reasoning, and dump schema 12. #178/#179 are runtime/evidence dependencies;
-#173 remains STOPPED/incomplete; #174 is closed through PR #176; the six #92
-tasks remain diagnostic until independently fixed and re-admitted.
+The stopped #180 recovery contains **184 matched pairs**, plus two Stock-only
+executions: **32 Stock + 34 Augmented executions remain absent**. Matched
+Stock/Augmented outcomes are 16/17 officially correct, 11/11 officially wrong,
+and 157/156 unresolved. This is partial exploratory trend evidence under the
+[owner override](https://github.com/swear01/cpachecker/issues/182#issuecomment-5553637419),
+not a completed 218-pair result or formal timing evidence.
 
-## Current foundation
+The frozen runtime is `37064e4194a21b130b60f608e8b453a31a86a2db`, default
+prompt, compiler OFF and L3 OFF. [#198](https://github.com/swear01/cpachecker/issues/198)
+owns the census and pending-only plan; admission checks remain unresolved.
+[#203](https://github.com/swear01/cpachecker/issues/203) integrates main separately:
+#178/#179 implementation fixes are merged through #184; merging new code does
+not change the frozen experiment. #197 has no accepted solver repair. The
+completed #183 wording A/B tied at 2 TRUE / 6 timeouts per arm; #194 was closed
+without adopting the cue. Factual context work remains separate.
+
+Current production facts are `first_spurious`, SAFE-only, Meta
+`muse-spark-1.2-contributor`, minimal reasoning and dump schema 12. Scheduling
+does not imply an unconditional one-request budget; same-round repair and
+transport retries must be accounted for. The six #92 tasks remain excluded
+until independently qualified for a new comparison.
+
+## Historical foundation and campaign snapshots
+
+The following dated campaign records describe separate branches and frozen
+attempts. Their pending/running labels are historical snapshots, not the
+current session or hard-218 status above.
 
 - **Baseline:** frozen SV-COMP 2027 snapshot baseline v1, C ReachSafety Loops, 764 tasks, resolved on 2026-07-22.
 - **Trust boundary:** models and agents propose candidates; CPAchecker and JavaSMT remain the only verification gate.

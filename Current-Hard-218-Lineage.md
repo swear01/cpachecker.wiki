@@ -1,13 +1,13 @@
 # Current hard-218 manifest lineage
 
-Snapshot: 2026-09-06. This page is the Wiki-side identity record for the next
-exploratory checkpoint. The manifests and experiment outputs live in the
+Snapshot: 2026-09-07. This page is the Wiki-side identity record for the
+current exploratory cohort and its stopped partial checkpoint. The manifests and experiment outputs live in the
 sibling `cpachecker-experiments` checkout; this page does not replace them.
 
 | Role | Count | SHA-256 | Rule | Status | Caveat / next action |
 |---|---:|---|---|---|---|
 | Frozen hard-case parent | 224 | `7ad21cb5ca4360689f00dca6f3a5eb7ec2385b9793315cfe5828892ded0ab49f` | Stock-only hard-case selection | Accepted historical parent | Six #92 array symbol-conflict tasks remain diagnostic; no timing claim |
-| Accepted comparable child | 218 | `3350720a0c643cf9557c76dafd67ab2aed10d692f5ea50cbd2515fe5ab5f3bb6` | Parent minus six explicit #92 tasks | Frozen input identity for #180 | No accepted current exploratory result yet; freeze bytes and record run provenance |
+| Accepted comparable child | 218 | `3350720a0c643cf9557c76dafd67ab2aed10d692f5ea50cbd2515fe5ab5f3bb6` | Parent minus six explicit #92 tasks | Stopped #180 recovery: 184 matched pairs | 66 absent arm executions; preserve frozen runtime and review #198 admission checks |
 | Historical `full_scalar` | 217 | N/A | `RUN_SCALAR` minus `id_build`, `half_2`, `seq-3` | Legacy only | Not the current hard-case evaluation |
 | Historical source-only census | 245 | N/A | Mechanism-census population | 2026-08-25 | Capability evidence, not solve-rate evidence |
 | Historical broad Loops/portfolio cohort | 764 | N/A; dated manifests/configs | Broad cohort, not hard-218 | Dated replays only | Prospective full764/usefulness-gate line is stopped |
@@ -43,9 +43,31 @@ that discrepancy as an erratum and do not substitute it for the current bytes.
 
 The production default is `first_spurious`, SAFE-only, Meta
 `muse-spark-1.2-contributor`, minimal reasoning, and dump schema 12. #178 and
-#179 are current runtime/evidence dependencies. #174 is closed by merged PR
+#179 implementation fixes are merged via #184; current main and frozen
+experiment runtimes remain distinct. #174 is closed by merged PR
 #176, but that does not fix or qualify the six #92 cases. The owner-authorized
 [exploratory override](https://github.com/swear01/cpachecker/issues/182#issuecomment-5553637419)
 allows bounded trend runs with recorded load/resource provenance; it does not
 reopen old artifacts, relabel provider/crash failures, or make exploratory
 results formal timing evidence.
+
+## Partial checkpoint and integration
+
+[#198](https://github.com/swear01/cpachecker/issues/198) records 184 matched
+pairs with Stock/Augmented correct 16/17, wrong 11/11 and unresolved 157/156.
+Two Stock-only executions leave 32 Stock and 34 Augmented cells absent.
+The only additional correct task is `c/systemc/token_ring.06.cil-2.yml`;
+this single draw does not establish repeatability.
+
+The recovery pins `37064e4194a21b130b60f608e8b453a31a86a2db`, default prompt,
+compiler OFF and L3 OFF. Its missing cells cannot be filled with new main
+bytes as though they were the same run. The sibling
+`reports/issue198-current-census/REPORT.md` and `SUPPLEMENT_PLAN.md` retain
+source hashes and the stop-policy, attached-job, runtime, budget and resource
+admission checks. #197 has no accepted repair.
+
+[#203](https://github.com/swear01/cpachecker/issues/203) owns sequential code
+integration. Documentation #189/#204 is merged; historical 764/217 records
+remain distinct. The completed #183 prompt wording A/B was null (2 TRUE /
+6 timeouts in each arm), so #194 is closed unmerged and baseline wording is
+retained. #190 factual context and #200's bounded context plan remain separate.
