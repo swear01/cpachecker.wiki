@@ -51,9 +51,13 @@ is also accepted and closed: both builds and 14 focused tests per arm pass, as d
 8 fresh request/prompt identities. Of 9 captures, 1 was a preserved setup failure;
 6 qualified replays exited normally and 2 large replays timed out after the first request.
 Dump commit metadata was navigation-CWD-derived; startup and actual runtime manifests
-identify the qualified arms. The new [#218 live context16](https://github.com/swear01/cpachecker/issues/218)
-worker is preparing an explicit per-arm CWD/runtime freeze for root admission.
-No live draw has started.
+identify the qualified arms. [#218 live context16](https://github.com/swear01/cpachecker/issues/218#issuecomment-5574348548)
+has completed the first array control/treatment pair: TRUE/TRUE, one successful HTTP
+attempt each, no retry/repair, and 3022 provider-reported total tokens. Control
+injected 7 of 8 candidates; treatment injected 5 of 6; each rejected one out-of-scope
+array candidate. All request/prompt/runtime/attempt evidence checks pass. The original
+remaining 14 slots are admitted on the same frozen pair with per-slot stop checks.
+This single development-case draw does not establish a treatment or hard218 gain.
 Augmented24 and remaining194 are not admitted. The frozen218 cohort and stage24
 selection remain unchanged; there is no new prompt-gain or full218 result.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
