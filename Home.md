@@ -21,11 +21,18 @@ not a completed 218-pair result or formal timing evidence.
 The frozen runtime is `37064e4194a21b130b60f608e8b453a31a86a2db`, default
 prompt, compiler OFF and L3 OFF. [#198](https://github.com/swear01/cpachecker/issues/198)
 owns the census and pending-only plan; admission checks remain unresolved.
-[#203](https://github.com/swear01/cpachecker/issues/203) integrates main separately:
-#178/#179 implementation fixes are merged through #184; merging new code does
-not change the frozen experiment. #197 has no accepted solver repair. The
-completed #183 wording A/B tied at 2 TRUE / 6 timeouts per arm; #194 was closed
-without adopting the cue. Factual context work remains separate.
+[#203](https://github.com/swear01/cpachecker/issues/203) integration is complete:
+#178/#179 fixes are merged through #184, context/original-symbol fixes through
+#205, and navigation through #209. #109 implementation is complete; production
+qualification remains pending in [#206](https://github.com/swear01/cpachecker/issues/206).
+The new-main [#208 checkpoint](https://github.com/swear01/cpachecker/issues/208)
+uses 24 tasks then the remaining 194 under one new freeze; it is separate from
+the old #180/#198 66-cell supplement. Its per-HTTP-attempt evidence gap is owned
+by [#210](https://github.com/swear01/cpachecker/issues/210); no new full-cohort
+result is available yet. #92's original-symbol fix is merged, but three
+interpolation limitations remain and the six tasks stay excluded. #197 remains
+on safety hold with no accepted solver repair. The completed #183 wording A/B
+tied at 2 TRUE / 6 timeouts per arm; #194 was closed without adopting the cue.
 
 Current production facts are `first_spurious`, SAFE-only, Meta
 `muse-spark-1.2-contributor`, minimal reasoning and dump schema 12. Scheduling

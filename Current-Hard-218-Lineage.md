@@ -45,7 +45,9 @@ The production default is `first_spurious`, SAFE-only, Meta
 `muse-spark-1.2-contributor`, minimal reasoning, and dump schema 12. #178 and
 #179 implementation fixes are merged via #184; current main and frozen
 experiment runtimes remain distinct. #174 is closed by merged PR
-#176, but that does not fix or qualify the six #92 cases. The owner-authorized
+#176. #92's original-symbol fix is now merged through #205, but three
+interpolation limitations remain; all six tasks stay excluded and #197 remains
+on safety hold. The owner-authorized
 [exploratory override](https://github.com/swear01/cpachecker/issues/182#issuecomment-5553637419)
 allows bounded trend runs with recorded load/resource provenance; it does not
 reopen old artifacts, relabel provider/crash failures, or make exploratory
@@ -66,8 +68,15 @@ bytes as though they were the same run. The sibling
 source hashes and the stop-policy, attached-job, runtime, budget and resource
 admission checks. #197 has no accepted repair.
 
-[#203](https://github.com/swear01/cpachecker/issues/203) owns sequential code
-integration. Documentation #189/#204 is merged; historical 764/217 records
-remain distinct. The completed #183 prompt wording A/B was null (2 TRUE /
-6 timeouts in each arm), so #194 is closed unmerged and baseline wording is
-retained. #190 factual context and #200's bounded context plan remain separate.
+[#203](https://github.com/swear01/cpachecker/issues/203) sequential integration
+is complete through #205; navigation is updated through #209. #109 context
+implementation is complete, while #206 production qualification remains pending.
+The completed #183 wording A/B was null (2 TRUE / 6 timeouts per arm), so #194
+is closed unmerged and baseline wording is retained.
+
+The separate [#208](https://github.com/swear01/cpachecker/issues/208) new-main
+checkpoint stages 24 then 194 tasks under one new freeze. Root-qualified v2
+stage manifests retain every canonical row field without changing selection.
+The #210 HTTP-attempt ledger, final runtime qualification, cost and long-batch
+ownership gates remain pending. There is no new full-218 result. Historical
+764/217 cohorts and the #180 frozen results/hashes remain unchanged.
