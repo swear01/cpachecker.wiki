@@ -186,15 +186,24 @@ Source/trajectory interpretation is in `reports/issue224-causal-packet-20260908/
 232exact hashes and outcomes are in `reports/issue232-problem14-family-20260908/root-final-summary.json`.
 The completed execution session is archived and its clean navigation removed.
 
-[#235](https://github.com/swear01/cpachecker/issues/235#issuecomment-5585036397) is admitted
-and running on Athena: four fixed-response EXCLUDE trials, retaining [7,9,11] versus
-[8,10,12], two repeats each, with 12 validations and 3 injections. The two ordered repeat
-pairs run concurrently (at most two CPA children), 600 CPU/900 wall/10s grace/6000M/8-P-core
-mask. Packet `6194378928dccbb38b0d5aec3c008784916938d0bbe9dd13420c928a964acd1a`
-and report-local runtime receipt `f5b899cd0e3ea627e8176494dc2df4f356f8e7aa76889db9e5c17d409210808b`
-bind unchanged runtime224 and response bytes. No new provider draw, build or native probe.
-Current prompt already requests one representative per negation split; this tests consumer
-behavior, without assuming a solve advantage or provider-token reduction.
+[#235 interruption](https://github.com/swear01/cpachecker/issues/235#issuecomment-5585246748):
+Athena rebooted at 20:28:27 Taipei on 2026-09-08. The two launched three-split trials
+(r01-LEQ, r02-GT) have preserved partial artifacts but no terminal sidecars or records;
+two later slots never launched. There are **0 qualified terminal rows**, 2 interrupted
+attempts and 2 unlaunched slots. No retry or replacement occurred. The original host receipt's
+RUNNING value is stale historical evidence; root-host-reboot-interruption.json records the
+new boot and zero owned processes separately. The execution session is archived; navigation
+and partial artifacts remain preserved. A separate prospective continuation must account for
+both interrupted and unlaunched slots; no result or cause is inferred from the interruption.
+
+[#54 root-cause work](https://github.com/swear01/cpachecker/issues/54#issuecomment-5585236794)
+now has a fresh dedicated Cthulhu worker. It traces the current11 FALSE-on-TRUE tasks
+(3 arithmetic arrays, 1 reverse-copy, 7 heap/list) through actual source, config, encoding and
+counterexample evidence. All11 already fail in Stock; all7 heap Augmented rows have0LLM calls.
+The three arithmetic cases have an unproved overflow/bitvector-semantics hypothesis; no
+shared root cause is established for reverse-copy or heap/list. The deliverable identifies
+concrete false paths, missing evidence and minimal discriminating tests, without repeating
+only the public-table audit. No model/provider/build/native/solver run belongs to this remit.
 
 [#56 current29 audit](https://github.com/swear01/cpachecker/issues/56#issuecomment-5585100465) is accepted: Stock27 definite (16 correct/11 wrong),
 Augmented29 (18 correct/11 wrong). All 29 public matches are **name/property-only**;
@@ -206,7 +215,7 @@ stronger provenance/independent-verification disposition. Exact table and checke
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
 The two finished preparation/audit sessions are archived and clean navigation worktrees
-removed. Root-owned ledger: 47 archived, 1 active (#235 execution, Codex Luna medium,
+removed. Root-owned ledger: 48 archived, 1 active (#54 root-cause analysis, Codex Luna high,
 Fast OFF/YOLO, actual runtime checked). Root corrected the existing verdict-audit memory
 note, validated all 156 tracked files/history, refreshed and query-checked QMD, then
 synchronized Git at `f81125198dd3f41d10f917a9548bf564e474540a`. Vectors were not refreshed.
