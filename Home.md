@@ -71,11 +71,12 @@ unchanged; no outcome-based exclusion or repeated Stock24. The
 [Augmented218 packet is approved](https://github.com/swear01/cpachecker/issues/208#issuecomment-5578780495)
 for per-host continuation after that host's Stock completes, cleanup/integrity are verified
 and cores are released. There is no all-host barrier or intermediate stage gate;
-Valkyrie Stock65 (8 correct/3 wrong/54 unresolved) and Cthulhu Stock64 (2/1/61)
-are terminal with structural integrity PASS and no runtime survivors. Fresh workers
-have launched Augmented73 on Valkyrie and Augmented72 on Cthulhu, using the exact
-frozen packet/runtime. Athena Stock remains in progress and will release its own
-host independently. Completed Stock sessions are archived; raw failures remain outcomes.
+Stock218 is complete:16 correct,11 wrong,191 unresolved (144 timeout,43 analysis
+failure,2 native crash,2 out-of-memory),zero provider calls. Original24 plus new194
+have exact unique manifest coverage; raw log/execution hashes and accepted structural
+validation reconcile. Fresh workers have launched all Augmented host sequences:
+Valkyrie73, Athena73, Cthulhu72, using the exact frozen packet/runtime. Each continues
+stage24 then remaining194. All completed Stock sessions are archived; failures remain outcomes.
 The frozen218 cohort remains unchanged; no complete paired218 or prompt gain is claimed.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
 It remains separate from the old #180/#198 66-cell supplement. The #92
