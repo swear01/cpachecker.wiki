@@ -140,8 +140,9 @@ bounded model-free counterfactuals for the two Augmented-only solves. #225 build
 failures. Problem14 Phase A is accepted: exact source/response/head-binding evidence
 and the bounded full/suppressed/family-removal design are documented. #226 implements
 the shared replay-only post-validation injection control in a fresh worktree; existing
-validated/injected flags are reused. Token-ring analysis and the complete per-row failure
-census continue independently. Workers use Luna/medium, Fast off. No new provider or
+validated/injected flags are reused. Token-ring Phase A is also accepted; both completed
+case-study sessions are archived. #225 completes the per-row failure census while #226
+implements the shared control. Active workers use Luna/medium, Fast off. No new provider or
 causal verifier run has occurred; every future arm requires one newly qualified common
 runtime while #208 remains frozen. The causal method reuses #105/#139; observed +2 is
 not yet attributed to a prompt change.
