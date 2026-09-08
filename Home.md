@@ -84,8 +84,12 @@ All three experiment workers are archived. #220 is closed: PR #222 merged at mai
 It reports unsupported C-array translation before scalar parsing; no array admission or
 stride inference was added. #221 is closed: byte/hash checks confirm 8 incomplete JSON
 responses after stream_success and 1 empty-content stream failure; finish reasons and
-causes remain unknown. #223 tracks the next bounded stream/parser diagnostic change
-with offline tests. No benchmark remains active; the frozen #208 runtime is unchanged.
+causes remain unknown. #223 is closed: PR #228 merged at main
+`85812861ddc0aeef3267ef3fb68f43f926df5438`, with 21 focused client/dumper tests,
+build and Checkstyle passing and an exact-head clean Swear Review. Bounded HTTP/SSE
+terminal evidence and parser reasons now retain observed metadata even after a stream-close
+failure. Historical missing values remain unknown. No benchmark remains active;
+the frozen #208 runtime is unchanged.
 
 The next research priority is #224: dedicated source/prompt/trajectory studies and
 bounded model-free counterfactuals for the two Augmented-only solves. #225 builds a
@@ -101,12 +105,13 @@ affects 26 tasks, variable-not-in-scope 35, parse-error 14, contract-violation 1
 Problem13 has two numeric axes and sliced source context with its error57 guard still visible;
 token_ring.11 has eleven transmit stages and an accepted +11 relation. Both injected usable
 candidates and timed out; scaling/context/proof-search explanations remain hypotheses.
-The completed #225 session is archived. #226/PR #227 has new selection tests (38 focused tests
-reported); final callback/serializer coverage and exact-head review remain in progress after a
-Swear infrastructure failure. #223 continues independently on Cthulhu with bounded stream/parser
-diagnostics. Both active workers use Luna/medium, Fast off. No new provider or causal verifier run
-has occurred; every future causal arm requires one newly qualified common runtime while #208
-remains frozen. The causal method reuses #105/#139; observed +2 is
+The completed #225 and #223 sessions are archived, with clean task worktrees removed.
+#226/PR #227 remains active on Athena: final actual-callback/serializer and cross-round
+selector tests are being completed on the updated main before the final exact-head review.
+The remaining worker uses Luna/medium, Fast off. No new provider or causal verifier run
+has occurred. #224 requires one newly qualified common runtime after #226; full response
+acquisition/validation stays constant between FULL and SUPPRESS_ALL injection. Empty-response
+rewriting is excluded. #208 remains frozen. The causal method reuses #105/#139; observed +2 is
 not yet attributed to a prompt change.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
