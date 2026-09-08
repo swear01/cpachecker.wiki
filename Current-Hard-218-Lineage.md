@@ -141,15 +141,19 @@ four nearby/representative failures). Problem14 Phase A is accepted: exact sourc
 and the bounded full/suppressed/family-removal design are documented. #226 implements
 the shared replay-only post-validation injection control in a fresh worktree; existing
 validated/injected flags are reused. Token-ring Phase A is also accepted; both completed
-case-study sessions are archived. #225 now has a verified 218-row joined census; its
-source/prompt comparisons for two neighboring failures and ranked actions are being completed.
-A root audit parsed all 161 retained refinement files (3,084 JSON rows): 299 rejection entries;
-head-not-on-trace affects 26 tasks, variable-not-in-scope 35, parse-error 14, contract-violation 1
-(overlapping task counts). #226 has open PR #227; new suppression/exclusion route tests are
-required before acceptance, beyond the 33 existing tests. #223 has a fresh Cthulhu implementation
-session for bounded stream/parser diagnostics, independent of #226 on Athena and #225 on Valkyrie.
-All three workers use Luna/medium, Fast off. No new provider or causal verifier run has occurred;
-every future causal arm requires one newly qualified common runtime while #208 remains frozen. The causal method reuses #105/#139; observed +2 is
+case-study sessions are archived. #225 is accepted and closed: 218 joined rows, full eligible
+strata, a six-case panel and source/prompt/candidate comparisons for the two neighboring failures.
+All 161 retained refinement files parse (3,084 JSON rows): 299 rejection entries; head-not-on-trace
+affects 26 tasks, variable-not-in-scope 35, parse-error 14, contract-violation 1 (overlapping counts).
+Problem13 has two numeric axes and sliced source context with its error57 guard still visible;
+token_ring.11 has eleven transmit stages and an accepted +11 relation. Both injected usable
+candidates and timed out; scaling/context/proof-search explanations remain hypotheses.
+The completed #225 session is archived. #226/PR #227 has new selection tests (38 focused tests
+reported); final callback/serializer coverage and exact-head review remain in progress after a
+Swear infrastructure failure. #223 continues independently on Cthulhu with bounded stream/parser
+diagnostics. Both active workers use Luna/medium, Fast off. No new provider or causal verifier run
+has occurred; every future causal arm requires one newly qualified common runtime while #208
+remains frozen. The causal method reuses #105/#139; observed +2 is
 not yet attributed to a prompt change.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
