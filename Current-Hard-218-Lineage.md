@@ -163,9 +163,12 @@ two fresh Luna/medium, Fast-off execution sessions are running on Athena (Proble
 Cthulhu (token_ring.06). Each executes R1 FULL→SUPPRESS_ALL and R2 SUPPRESS_ALL→FULL,
 with at most two CPA children per host under ordinary load. The preparation session is archived;
 the shared runtime is preserved. No per-pair admission pause or extra qualification run is required.
-[Issue #229](https://github.com/swear01/cpachecker/issues/229) independently prepares eight paired
-replays for Problem13_label57 and token_ring.11 on Valkyrie, reusing this common runtime;
-it remains preparation-only pending exact packet acceptance. All replay arms preserve original
+[Issue #229](https://github.com/swear01/cpachecker/issues/229) independently runs eight paired
+replays for Problem13_label57 and token_ring.11 on Valkyrie, reusing this common runtime.
+[Root admitted the corrected packet](https://github.com/swear01/cpachecker/issues/229#issuecomment-5583062771)
+and a fresh Luna/medium, Fast-off session launched its four pair leaders (max four CPA).
+The completed preparation session is archived and its clean navigation worktree removed.
+The two tracks contain sixteen planned executions in total. All replay arms preserve original
 response bytes and full validation, changing only post-validation injection. No new provider draw
 is permitted. Actual first-request/cache/binding evidence is required before causal interpretation;
 no result or timing gain is claimed while these runs are incomplete. #208 remains frozen.
