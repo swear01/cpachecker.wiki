@@ -89,7 +89,7 @@ nested capture cancellation was qualified before launch. On 2026-09-08 Taipei,
 [#208 Stock24](https://github.com/swear01/cpachecker/issues/208#issuecomment-5573650210)
 completed with verified integrity: **5 correct, 2 known official wrong, 11 timeout,
 5 analysis failure, 1 native crash**. All 24 records are retained; zero LLM calls.
-The Stock copysome2-1 MathSAT crash blocks the stage gate. A single same-runtime
+The Stock copysome2-1 MathSAT crash stopped the original stage gate. A single same-runtime
 repeat in [#215](https://github.com/swear01/cpachecker/issues/215#issuecomment-5573846272)
 ended UNKNOWN/CPU-timeout without a crash; this is non-reproduction, not a fix.
 The independent [#216 preparation](https://github.com/swear01/cpachecker/issues/216#issuecomment-5573924016)
@@ -109,8 +109,13 @@ predicate rate, or hard218 gain. All six rejected candidates used array accesses
 [#219](https://github.com/swear01/cpachecker/issues/219) investigates the mismatch
 between the prompt's permitted C-syntax array reads and the scope-pipeline rejection
 using existing evidence and a model-free helper diagnosis.
-Augmented24 and remaining194 are not admitted. The frozen218 cohort and stage24
-selection remain unchanged; there is no new prompt-gain or full218 result.
+The [prospective #208 continuation](https://github.com/swear01/cpachecker/issues/208#issuecomment-5578499529)
+admits the 194 previously unlaunched Stock cells on the same frozen runtime and
+65/65/64 shards; zero provider calls. Isolated fully captured/cleaned failures remain
+outcomes while independent tasks continue. Original Stock24 and STOP receipts stay
+unchanged; no outcome-based exclusion or repeated Stock24. Augmented218 preparation
+proceeds independently of #215 repair; live Augmented is not launched by this admission.
+The frozen218 cohort remains unchanged; no complete paired218 or prompt gain is claimed.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
 Root-qualified v2 stage manifests retain every canonical row field without
 changing selection. The completed #183 wording A/B was null (2 TRUE / 6 timeouts
