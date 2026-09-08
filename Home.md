@@ -149,15 +149,36 @@ existing OR review policy accepted Gemini. Frozen runtime224 is unchanged. All f
 SUPPRESS text defects remain visible through a separate v3 integration checker with explicit
 original-six/supplemental-two mapping; every record-addressed dump hash is rechecked.
 
-Next work is split across fresh Luna/medium, Fast-off sessions: [#232](https://github.com/swear01/cpachecker/issues/232)
-prepares four preregistered Problem14 discrete-vs-numeric family removals on the same frozen
-runtime; [#233](https://github.com/swear01/cpachecker/issues/233) investigates token_ring's preserved
-suppressed trajectories; [#234](https://github.com/swear01/cpachecker/issues/234) diagnoses concrete
-scope/head rejection paths before proposing prompt/harness changes. #233/#234 are existing-evidence
-only. #232 launch follows root review of its concrete packet, with no user reconfirmation needed.
-No new live draw, full218 rerun or native-crash probe is scheduled. Memory/QMD was refreshed and
-then Git-synced at `13327157eb26df9531c7aff4d66941eb398a30fe`; these research outcomes are indexed
-here rather than duplicated as machine troubleshooting memory.
+[#233](https://github.com/swear01/cpachecker/issues/233) is accepted/closed. Four token06 rows and
+four token11 comparison rows are hash-checked; the six token06 refinement trajectories are indexed.
+The token06 before snapshots contain serialized `token=local+6`; its origin and causal consumption
+remain unknown. Suppressed replay still validates the response and is not Stock. Historical
+[#105](https://github.com/swear01/cpachecker/issues/105) already has three truthful Stock TRUE results
+on the same benchmark source, under older runtime `6e81ced1...`; root rehashed their command,
+execution and log evidence. This is historical context, not a substituted matched runtime224
+control. No duplicate Stock run is scheduled merely to rediscover those solves; a future
+same-runtime contrast needs a concrete remaining question. Reports and a separate historical
+receipt are in `reports/issue233-token-suppressed-diagnosis-20260908/`.
+
+[#234](https://github.com/swear01/cpachecker/issues/234) is accepted/closed after correction of the
+lexical representative selection. The checker recomputes299entries and all task populations;
+root independently rehashed218actual benchmark source files. Inputs are67contributing raw
+refinement files plus2scan/census files (69total). Selected head rejection is correct; selected
+scope/parse examples are C-array spelling covered by existing #220/PR222; the sole contract
+example is tautological. No new validator/SSA relaxation or schema change is justified. Other
+scope payloads are not generalized from these examples. Completed233/234sessions are archived;
+234navigation is retained because its checker pins two current-source files.
+
+[#232](https://github.com/swear01/cpachecker/issues/232) remains the active experiment preparation.
+Root rejected the initial printed-only sketch and subsequent incomplete executable draft before
+any launch. The exact rejected draft and review are retained; its worker is archived. A fresh
+Codex Luna/high, Fast-OFF session repairs only the four preregistered Problem14 family-removal
+commands and evidence checks using the accepted224launcher/runtime. No build/provider/native
+probe or extra qualification suite is required. Root reviews the concrete packet and admits it
+without a new user-permission ceremony. Current root-owned ledger:43archived,1active.
+Memory remains synchronized after QMD at `13327157eb26df9531c7aff4d66941eb398a30fe`; no new memory
+edit or QMD refresh was needed for these report-only closeouts. The worker's timed-out QMD search
+is not represented as a successful refresh. Research results are indexed here.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
