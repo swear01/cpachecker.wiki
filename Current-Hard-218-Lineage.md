@@ -216,20 +216,33 @@ example is tautological. No new validator/SSA relaxation or schema change is jus
 scope payloads are not generalized from these examples. Completed233/234sessions are archived;
 234navigation is retained because its checker pins two current-source files.
 
-[#232](https://github.com/swear01/cpachecker/issues/232) now has an
-[exact root admission](https://github.com/swear01/cpachecker/issues/232#issuecomment-5584394905)
-for four Problem14 family-removal attempts. Packet SHA256
-`95c31961f8881cd2b032d554d4a2921bb87da683efb6c17170dfe68bcdfcf051` reuses frozen
-runtime224 `70f38b2c...`; R1 excludes discrete then numeric, R2 numeric then discrete,
-with two repeat pairs in parallel (max two CPA), 600 CPU/900 wall/6000M on Athena.
-Original response bytes and all 12 validated bindings are preserved; exactly six bindings
-are injected per family. The known preselection text-count defect remains explicitly labeled.
-Root passed actual packet/source/cache/runtime checks, launcher dispatch and semantic/hash
-negative fixtures. Earlier rejected/prepared packets are preserved. The repair worker is
-archived; root fixed the actual missing slot mode and made the stub consume that slot definition.
-Fresh HAPI session `d8952b71-b198-4cbd-82e6-dc6183378099` owns execution: verified Codex
-Luna/medium, Fast OFF, YOLO. No provider draw, extra qualification, runtime rebuild or retry
-is authorized. Current root-owned ledger: 44 archived, 1 active. No #232 result is claimed yet.
+[#224](https://github.com/swear01/cpachecker/issues/224) and
+[#232](https://github.com/swear01/cpachecker/issues/232) are accepted and closed.
+Problem14 FULL solved twice, suppression timed out twice; numeric-only IDs7–12 solved twice
+(3refinements), discrete-only IDs1–6 timed out twice. Timeout raw verdicts are blank, with
+missing scored CPU/wall/refinement fields retained. All four232runs validate12/inject6;
+known preselection text12 is labeled separately. The four232slots are qualified under frozen
+packet `95c31961f8881cd2b032d554d4a2921bb87da683efb6c17170dfe68bcdfcf051`, runtime22470f38,
+and zero observed HTTP/provider events. Total224+232 accounting is14attempts:12qualified
+terminal rows and2preserved original reboot interruptions. No raw/runtime/checker mutation.
+
+The response-local numeric family supports the Problem14 solve with native verification;
+individual necessity, formal speed ratios and population/prompt improvement remain unproven.
+Token06 FULL/SUPPRESS both solve twice, so its injection-necessary solve claim is not established.
+Source/trajectory interpretation is in `reports/issue224-causal-packet-20260908/MECHANISM-CLOSEOUT.md`;
+232exact hashes and outcomes are in `reports/issue232-problem14-family-20260908/root-final-summary.json`.
+The completed execution session is archived and its clean navigation removed.
+
+Next parallel work: [#235](https://github.com/swear01/cpachecker/issues/235) prepares a bounded
+three-split compression comparison (retain[7,9,11] versus[8,10,12], two repeats each; original
+response validation12, injected3), with no run admitted yet. Current prompt already requests
+one representative per negation split; avoid redundant generic prompt changes.
+[#56](https://github.com/swear01/cpachecker/issues/56) audits the29current hard218 tasks with
+at least one definite TRUE/FALSE using existing records and official public evidence.
+Public/name/source identity and missing coverage stay distinct; current11official wrongs
+remain unresolved. Two fresh Codex Luna/medium sessions, FastOFF/YOLO: Cthulhu235preparation
+and Valkyrie56audit. Root-owned ledger:45archived,2active. No new verifier/provider/native
+probe or deployment belongs to these preparation/audit remits.
 Memory remains synchronized after QMD at `13327157eb26df9531c7aff4d66941eb398a30fe`; no new memory
 edit or QMD refresh was needed for these report-only closeouts. The worker's timed-out QMD search
 is not represented as a successful refresh. Research results are indexed here.
