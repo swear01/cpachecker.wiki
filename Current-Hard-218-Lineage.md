@@ -233,19 +233,30 @@ Source/trajectory interpretation is in `reports/issue224-causal-packet-20260908/
 232exact hashes and outcomes are in `reports/issue232-problem14-family-20260908/root-final-summary.json`.
 The completed execution session is archived and its clean navigation removed.
 
-Next parallel work: [#235](https://github.com/swear01/cpachecker/issues/235) prepares a bounded
-three-split compression comparison (retain[7,9,11] versus[8,10,12], two repeats each; original
-response validation12, injected3), with no run admitted yet. Current prompt already requests
-one representative per negation split; avoid redundant generic prompt changes.
-[#56](https://github.com/swear01/cpachecker/issues/56) audits the29current hard218 tasks with
-at least one definite TRUE/FALSE using existing records and official public evidence.
-Public/name/source identity and missing coverage stay distinct; current11official wrongs
-remain unresolved. Two fresh Codex Luna/medium sessions, FastOFF/YOLO: Cthulhu235preparation
-and Valkyrie56audit. Root-owned ledger:45archived,2active. No new verifier/provider/native
-probe or deployment belongs to these preparation/audit remits.
-Memory remains synchronized after QMD at `13327157eb26df9531c7aff4d66941eb398a30fe`; no new memory
-edit or QMD refresh was needed for these report-only closeouts. The worker's timed-out QMD search
-is not represented as a successful refresh. Research results are indexed here.
+[#235](https://github.com/swear01/cpachecker/issues/235#issuecomment-5585036397) is admitted
+and running on Athena: four fixed-response EXCLUDE trials, retaining [7,9,11] versus
+[8,10,12], two repeats each, with 12 validations and 3 injections. The two ordered repeat
+pairs run concurrently (at most two CPA children), 600 CPU/900 wall/10s grace/6000M/8-P-core
+mask. Packet `6194378928dccbb38b0d5aec3c008784916938d0bbe9dd13420c928a964acd1a`
+and report-local runtime receipt `f5b899cd0e3ea627e8176494dc2df4f356f8e7aa76889db9e5c17d409210808b`
+bind unchanged runtime224 and response bytes. No new provider draw, build or native probe.
+Current prompt already requests one representative per negation split; this tests consumer
+behavior, without assuming a solve advantage or provider-token reduction.
+
+[#56 current29 audit](https://github.com/swear01/cpachecker/issues/56#issuecomment-5585100465) is accepted: Stock27 definite (16 correct/11 wrong),
+Augmented29 (18 correct/11 wrong). All 29 public matches are **name/property-only**;
+11 task names also occur in the historical local audit, which does not establish official
+source-byte/data-model equality. Public raw definite results are 20 conflicting, 8 agreeing,
+and 1 unanimously opposite to expected (`sll-01-1`), correcting the earlier no-result count.
+Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays open for
+stronger provenance/independent-verification disposition. Exact table and checker are in
+`reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
+
+The two finished preparation/audit sessions are archived and clean navigation worktrees
+removed. Root-owned ledger: 47 archived, 1 active (#235 execution, Codex Luna medium,
+Fast OFF/YOLO, actual runtime checked). Root corrected the existing verdict-audit memory
+note, validated all 156 tracked files/history, refreshed and query-checked QMD, then
+synchronized Git at `f81125198dd3f41d10f917a9548bf564e474540a`. Vectors were not refreshed.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
