@@ -59,15 +59,19 @@ validated/injected 58 and rejected 3. Control used 11,950 provider-reported tota
 tokens; treatment used 12,921 (+8.1%). All request/prompt/runtime/attempt checks pass.
 This small saturated sample does not establish a treatment solve advantage, useful
 predicate rate, or hard218 gain. All six rejected candidates used array accesses;
-[#219](https://github.com/swear01/cpachecker/issues/219) investigates the mismatch
-between the prompt's permitted C-syntax array reads and the scope-pipeline rejection
-using existing evidence and a model-free helper diagnosis.
+[#219](https://github.com/swear01/cpachecker/issues/219#issuecomment-5578563363)
+completed a model-free diagnosis: no recognized array template routes these permitted
+C-syntax reads through scalar parsing. The diagnosis is accepted and closed; no
+production fix or candidate usefulness claim is included in the frozen experiment.
 The [prospective #208 continuation](https://github.com/swear01/cpachecker/issues/208#issuecomment-5578499529)
 admits the 194 previously unlaunched Stock cells on the same frozen runtime and
 65/65/64 shards; zero provider calls. Isolated fully captured/cleaned failures remain
 outcomes while independent tasks continue. Original Stock24 and STOP receipts stay
-unchanged; no outcome-based exclusion or repeated Stock24. Augmented218 preparation
-proceeds independently of #215 repair; live Augmented is not launched by this admission.
+unchanged; no outcome-based exclusion or repeated Stock24. The
+[Augmented218 packet is approved](https://github.com/swear01/cpachecker/issues/208#issuecomment-5578780495)
+for per-host continuation after that host's Stock completes, cleanup/integrity are verified
+and cores are released. There is no all-host barrier or intermediate stage gate;
+no Augmented cell has launched at this checkpoint.
 The frozen218 cohort remains unchanged; no complete paired218 or prompt gain is claimed.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
 It remains separate from the old #180/#198 66-cell supplement. The #92
