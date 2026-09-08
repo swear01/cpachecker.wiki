@@ -133,6 +133,13 @@ stride inference was added. #221 is closed: byte/hash checks confirm 8 incomplet
 responses after stream_success and 1 empty-content stream failure; finish reasons and
 causes remain unknown. #223 tracks the next bounded stream/parser diagnostic change
 with offline tests. No benchmark remains active; the frozen #208 runtime is unchanged.
+
+The next research priority is #224: dedicated source/prompt/trajectory studies and
+bounded model-free counterfactuals for the two Augmented-only solves. #225 builds a
+218-row failure-layer census and a transparent panel of at most 6 nearby/representative
+failures. Three fresh Luna/medium, Fast-off workers analyze the two gains and failure
+census in parallel; no new provider or verifier run is part of the initial analysis remit.
+The causal method reuses #105/#139; observed +2 is not yet attributed to a prompt change.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
