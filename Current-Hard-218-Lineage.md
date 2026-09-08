@@ -157,13 +157,19 @@ The completed #225, #223 and #226 sessions are archived, with clean task worktre
 40 injection/dumper tests and 17 client tests pass, with clean Gemini review on the exact
 rebased head. The actual callback fixture covers fallback and cross-round selection;
 normal pending-dump behavior remains to be qualified by the upcoming replay artifacts.
-A fresh #224 session on Valkyrie is preparing and building the common runtime and eight-slot
-packet. It uses Luna/medium, Fast off. The prospective plan pairs FULL/SUPPRESS_ALL in opposite
-orders across two repeats per case, on Athena (Problem14) and Cthulhu (token_ring.06);
-two repeat pairs per host may overlap under ordinary load, with no timing-gain claim.
-No new provider or causal verifier run has occurred. Full response acquisition/validation
-stays constant; empty-response rewriting is excluded. #208 remains frozen. The causal method reuses #105/#139; observed +2 is
-not yet attributed to a prompt change.
+The common #224 runtime is built and frozen at `70f38b2c932d76e51361311094b2fdccf23f2afd97cbddab252ebbcc005f0e65`.
+[Root admitted all eight gain replays](https://github.com/swear01/cpachecker/issues/224#issuecomment-5582864224);
+two fresh Luna/medium, Fast-off execution sessions are running on Athena (Problem14) and
+Cthulhu (token_ring.06). Each executes R1 FULL→SUPPRESS_ALL and R2 SUPPRESS_ALL→FULL,
+with at most two CPA children per host under ordinary load. The preparation session is archived;
+the shared runtime is preserved. No per-pair admission pause or extra qualification run is required.
+[Issue #229](https://github.com/swear01/cpachecker/issues/229) independently prepares eight paired
+replays for Problem13_label57 and token_ring.11 on Valkyrie, reusing this common runtime;
+it remains preparation-only pending exact packet acceptance. All replay arms preserve original
+response bytes and full validation, changing only post-validation injection. No new provider draw
+is permitted. Actual first-request/cache/binding evidence is required before causal interpretation;
+no result or timing gain is claimed while these runs are incomplete. #208 remains frozen.
+The method reuses #105/#139; the observed +2 has not yet been attributed to a prompt change.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
