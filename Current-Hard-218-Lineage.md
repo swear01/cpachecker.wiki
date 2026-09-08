@@ -136,15 +136,20 @@ with offline tests. No benchmark remains active; the frozen #208 runtime is unch
 
 The next research priority is #224: dedicated source/prompt/trajectory studies and
 bounded model-free counterfactuals for the two Augmented-only solves. #225 builds a
-218-row failure-layer census and a transparent panel of at most 6 nearby/representative
-failures. Problem14 Phase A is accepted: exact source/response/head-binding evidence
+218-row failure-layer census and a transparent six-case panel (two gain controls plus
+four nearby/representative failures). Problem14 Phase A is accepted: exact source/response/head-binding evidence
 and the bounded full/suppressed/family-removal design are documented. #226 implements
 the shared replay-only post-validation injection control in a fresh worktree; existing
 validated/injected flags are reused. Token-ring Phase A is also accepted; both completed
-case-study sessions are archived. #225 completes the per-row failure census while #226
-implements the shared control. Active workers use Luna/medium, Fast off. No new provider or
-causal verifier run has occurred; every future arm requires one newly qualified common
-runtime while #208 remains frozen. The causal method reuses #105/#139; observed +2 is
+case-study sessions are archived. #225 now has a verified 218-row joined census; its
+source/prompt comparisons for two neighboring failures and ranked actions are being completed.
+A root audit parsed all 161 retained refinement files (3,084 JSON rows): 299 rejection entries;
+head-not-on-trace affects 26 tasks, variable-not-in-scope 35, parse-error 14, contract-violation 1
+(overlapping task counts). #226 has open PR #227; new suppression/exclusion route tests are
+required before acceptance, beyond the 33 existing tests. #223 has a fresh Cthulhu implementation
+session for bounded stream/parser diagnostics, independent of #226 on Athena and #225 on Valkyrie.
+All three workers use Luna/medium, Fast off. No new provider or causal verifier run has occurred;
+every future causal arm requires one newly qualified common runtime while #208 remains frozen. The causal method reuses #105/#139; observed +2 is
 not yet attributed to a prompt change.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
