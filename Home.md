@@ -105,13 +105,17 @@ affects 26 tasks, variable-not-in-scope 35, parse-error 14, contract-violation 1
 Problem13 has two numeric axes and sliced source context with its error57 guard still visible;
 token_ring.11 has eleven transmit stages and an accepted +11 relation. Both injected usable
 candidates and timed out; scaling/context/proof-search explanations remain hypotheses.
-The completed #225 and #223 sessions are archived, with clean task worktrees removed.
-#226/PR #227 remains active on Athena: final actual-callback/serializer and cross-round
-selector tests are being completed on the updated main before the final exact-head review.
-The remaining worker uses Luna/medium, Fast off. No new provider or causal verifier run
-has occurred. #224 requires one newly qualified common runtime after #226; full response
-acquisition/validation stays constant between FULL and SUPPRESS_ALL injection. Empty-response
-rewriting is excluded. #208 remains frozen. The causal method reuses #105/#139; observed +2 is
+The completed #225, #223 and #226 sessions are archived, with clean task worktrees removed.
+#226/PR #227 merged at accepted main `b3ad20052f6c3da7d5ad321f050a4cb0d18fce0c`:
+40 injection/dumper tests and 17 client tests pass, with clean Gemini review on the exact
+rebased head. The actual callback fixture covers fallback and cross-round selection;
+normal pending-dump behavior remains to be qualified by the upcoming replay artifacts.
+A fresh #224 session on Valkyrie is preparing and building the common runtime and eight-slot
+packet. It uses Luna/medium, Fast off. The prospective plan pairs FULL/SUPPRESS_ALL in opposite
+orders across two repeats per case, on Athena (Problem14) and Cthulhu (token_ring.06);
+two repeat pairs per host may overlap under ordinary load, with no timing-gain claim.
+No new provider or causal verifier run has occurred. Full response acquisition/validation
+stays constant; empty-response rewriting is excluded. #208 remains frozen. The causal method reuses #105/#139; observed +2 is
 not yet attributed to a prompt change.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
