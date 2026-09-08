@@ -126,8 +126,13 @@ Actual160 logical/HTTP starts,151 usage-observed and9 unknown;1712 validated/inj
 predicates do not prove usefulness. One Cthulhu HTTP200 empty-stream failure was recorded,
 and that shard continued despite the admitted terminal-provider-stop rule. This operational
 deviation is retained without reruns or exclusions; no clean stop-policy PASS is claimed.
-All three experiment workers are archived. Fresh workers handle #220 unsupported-array
-diagnostic repair and #221 nine-case response/stream failure diagnosis; no benchmark remains active.
+All three experiment workers are archived. #220 is closed: PR #222 merged at main
+`223ebaaf4452586950d6b9950805f4acbb745dd4` after 31 focused tests and exact-head review.
+It reports unsupported C-array translation before scalar parsing; no array admission or
+stride inference was added. #221 is closed: byte/hash checks confirm 8 incomplete JSON
+responses after stream_success and 1 empty-content stream failure; finish reasons and
+causes remain unknown. #223 tracks the next bounded stream/parser diagnostic change
+with offline tests. No benchmark remains active; the frozen #208 runtime is unchanged.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
