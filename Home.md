@@ -71,13 +71,20 @@ unchanged; no outcome-based exclusion or repeated Stock24. The
 [Augmented218 packet is approved](https://github.com/swear01/cpachecker/issues/208#issuecomment-5578780495)
 for per-host continuation after that host's Stock completes, cleanup/integrity are verified
 and cores are released. There is no all-host barrier or intermediate stage gate;
-Stock218 is complete:16 correct,11 wrong,191 unresolved (144 timeout,43 analysis
-failure,2 native crash,2 out-of-memory),zero provider calls. Original24 plus new194
-have exact unique manifest coverage; raw log/execution hashes and accepted structural
-validation reconcile. Fresh workers have launched all Augmented host sequences:
-Valkyrie73, Athena73, Cthulhu72, using the exact frozen packet/runtime. Each continues
-stage24 then remaining194. All completed Stock sessions are archived; failures remain outcomes.
-The frozen218 cohort remains unchanged; no complete paired218 or prompt gain is claimed.
+Full218 pairing is complete (436 arm cells):Stock16 correct/11 wrong/191 unresolved;
+Augmented18 correct/11 wrong/189 unresolved. Two additional correct tasks and no
+correctness losses were observed; the same11 official wrongs remain. All three paired
+structural checks and exact cohort/log/execution hashes pass; frozen packet unchanged.
+Actual160 logical/HTTP starts,151 usage-observed and9 unknown;1712 validated/injected
+predicates do not prove usefulness. One Cthulhu HTTP200 empty-stream failure was recorded,
+and that shard continued despite the admitted terminal-provider-stop rule. This operational
+deviation is retained without reruns or exclusions; no clean stop-policy PASS is claimed.
+All three experiment workers are archived. Fresh workers handle #220 unsupported-array
+diagnostic repair and #221 nine-case response/stream failure diagnosis; no benchmark remains active.
+The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
+is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
+`reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
+are in `root-paired218-summary.json` alongside it.
 Supported foreground work stays inside active agent turns; HAPI Jobs remain unavailable.
 It remains separate from the old #180/#198 66-cell supplement. The #92
 original-symbol fix is merged, but three interpolation limitations remain and
