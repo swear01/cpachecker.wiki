@@ -156,23 +156,36 @@ The completed #225, #223 and #226 sessions are archived, with clean task worktre
 #226/PR #227 merged at accepted main `b3ad20052f6c3da7d5ad321f050a4cb0d18fce0c`:
 40 injection/dumper tests and 17 client tests pass, with clean Gemini review on the exact
 rebased head. The actual callback fixture covers fallback and cross-round selection;
-normal pending-dump behavior remains to be qualified by the upcoming replay artifacts.
+actual replay arrays now confirm normal pending-dump selection; the text summary has the separate #230 defect.
 The common #224 runtime is built and frozen at `70f38b2c932d76e51361311094b2fdccf23f2afd97cbddab252ebbcc005f0e65`.
 [Root admitted all eight gain replays](https://github.com/swear01/cpachecker/issues/224#issuecomment-5582864224);
-two fresh Luna/medium, Fast-off execution sessions are running on Athena (Problem14) and
-Cthulhu (token_ring.06). Each executes R1 FULL→SUPPRESS_ALL and R2 SUPPRESS_ALL→FULL,
-with at most two CPA children per host under ordinary load. The preparation session is archived;
-the shared runtime is preserved. No per-pair admission pause or extra qualification run is required.
+Cthulhu completed all four token_ring.06 rows: FULL2/2TRUE and SUPPRESS_ALL2/2TRUE,
+with identical first-request/cache/validated bindings and14 versus0 actual injected predicates.
+Injection necessity is not demonstrated in these repeats; this does not establish Stock equivalence
+or LLM/validation irrelevance. Its execution session is archived and clean navigation removed.
+Athena rebooted at2026-09-08 09:55:46UTC: one FULL TRUE and one SUPPRESS timeout completed,
+but the other two attempts lost their processes without terminal sidecars. Reboot cause remains unknown.
+Their exact remaining artifacts are preserved as HOST_REBOOT_INTERRUPTED, not solver timeouts.
+[Root admitted exactly two additional attempts](https://github.com/swear01/cpachecker/issues/224#issuecomment-5583460644)
+in a new continuation root/session, same frozen runtime and max2CPA. #224 accounting must retain
+10 total attempts, including2 interrupted originals, for up to8 terminal qualified rows; pairing spans
+the reboot boundary. The original eight-attempt run did not complete cleanly. No additional retries
+or new provider draw are admitted. The shared runtime and original packet remain unchanged.
 [Issue #229](https://github.com/swear01/cpachecker/issues/229) independently runs eight paired
 replays for Problem13_label57 and token_ring.11 on Valkyrie, reusing this common runtime.
 [Root admitted the corrected packet](https://github.com/swear01/cpachecker/issues/229#issuecomment-5583062771)
 and a fresh Luna/medium, Fast-off session launched its four pair leaders (max four CPA).
 The completed preparation session is archived and its clean navigation worktree removed.
-The two tracks contain sixteen planned executions in total. All replay arms preserve original
+The two tracks target sixteen terminal observations, with two explicitly counted additional attempts after the reboot. All replay arms preserve original
 response bytes and full validation, changing only post-validation injection. No new provider draw
 is permitted. Actual first-request/cache/binding evidence is required before causal interpretation;
-no result or timing gain is claimed while these runs are incomplete. #208 remains frozen.
+only the completed case-specific results above are reported; no population or timing gain is claimed. #208 remains frozen.
 The method reuses #105/#139; the observed +2 has not yet been attributed to a prompt change.
+[#230](https://github.com/swear01/cpachecker/issues/230) tracks pre-selection injected counts in
+refinement_outcome text. Structured validated/injected arrays are correct. Root preserved the
+original checker rejection and added a separate hash-pinned report adapter labeling TEXT_SUMMARY_DEFECT;
+all request/cache/binding/terminal checks remain. A fresh Mazu implementation session works in an
+isolated worktree; no fix is imported into active experiments. Memory/QMD was updated and then Git-synced.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
