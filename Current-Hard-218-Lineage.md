@@ -157,35 +157,54 @@ The completed #225, #223 and #226 sessions are archived, with clean task worktre
 40 injection/dumper tests and 17 client tests pass, with clean Gemini review on the exact
 rebased head. The actual callback fixture covers fallback and cross-round selection;
 actual replay arrays now confirm normal pending-dump selection; the text summary has the separate #230 defect.
-The common #224 runtime is built and frozen at `70f38b2c932d76e51361311094b2fdccf23f2afd97cbddab252ebbcc005f0e65`.
-[Root admitted all eight gain replays](https://github.com/swear01/cpachecker/issues/224#issuecomment-5582864224);
-Cthulhu completed all four token_ring.06 rows: FULL2/2TRUE and SUPPRESS_ALL2/2TRUE,
-with identical first-request/cache/validated bindings and14 versus0 actual injected predicates.
-Injection necessity is not demonstrated in these repeats; this does not establish Stock equivalence
-or LLM/validation irrelevance. Its execution session is archived and clean navigation removed.
-Athena rebooted at2026-09-08 09:55:46UTC: one FULL TRUE and one SUPPRESS timeout completed,
-but the other two attempts lost their processes without terminal sidecars. Reboot cause remains unknown.
-Their exact remaining artifacts are preserved as HOST_REBOOT_INTERRUPTED, not solver timeouts.
-[Root admitted exactly two additional attempts](https://github.com/swear01/cpachecker/issues/224#issuecomment-5583460644)
-in a new continuation root/session, same frozen runtime and max2CPA. #224 accounting must retain
-10 total attempts, including2 interrupted originals, for up to8 terminal qualified rows; pairing spans
-the reboot boundary. The original eight-attempt run did not complete cleanly. No additional retries
-or new provider draw are admitted. The shared runtime and original packet remain unchanged.
-[Issue #229](https://github.com/swear01/cpachecker/issues/229) independently runs eight paired
-replays for Problem13_label57 and token_ring.11 on Valkyrie, reusing this common runtime.
-[Root admitted the corrected packet](https://github.com/swear01/cpachecker/issues/229#issuecomment-5583062771)
-and a fresh Luna/medium, Fast-off session launched its four pair leaders (max four CPA).
-The completed preparation session is archived and its clean navigation worktree removed.
-The two tracks target sixteen terminal observations, with two explicitly counted additional attempts after the reboot. All replay arms preserve original
-response bytes and full validation, changing only post-validation injection. No new provider draw
-is permitted. Actual first-request/cache/binding evidence is required before causal interpretation;
-only the completed case-specific results above are reported; no population or timing gain is claimed. #208 remains frozen.
-The method reuses #105/#139; the observed +2 has not yet been attributed to a prompt change.
-[#230](https://github.com/swear01/cpachecker/issues/230) tracks pre-selection injected counts in
-refinement_outcome text. Structured validated/injected arrays are correct. Root preserved the
-original checker rejection and added a separate hash-pinned report adapter labeling TEXT_SUMMARY_DEFECT;
-all request/cache/binding/terminal checks remain. A fresh Mazu implementation session works in an
-isolated worktree; no fix is imported into active experiments. Memory/QMD was updated and then Git-synced.
+The common #224 runtime remains frozen at `70f38b2c932d76e51361311094b2fdccf23f2afd97cbddab252ebbcc005f0e65`.
+[The first causal contrast is root accepted](https://github.com/swear01/cpachecker/issues/224#issuecomment-5583754234):
+
+| Task | FULL (two repeats) | SUPPRESS_ALL (two repeats) | Validated / injected per run |
+|---|---|---|---|
+| Problem14_label45 | TRUE, TRUE | timeout, timeout; verdicts blank | FULL 12/12, SUPPRESS 12/0 |
+| token_ring.06.cil-2 | TRUE, TRUE | TRUE, TRUE | FULL 14/14, SUPPRESS 14/0 |
+
+These are eight qualified terminal observations from ten total attempts. The original Athena
+sequence had two HOST_REBOOT_INTERRUPTED attempts at 2026-09-08 09:55:46 UTC, preserved with
+missing terminal sidecars; exactly two separately admitted supplemental attempts completed in
+a new artifact root. Both modes have one completed observation before and one after the reboot;
+nominal repeat pairs span that boundary. Reboot cause remains unknown. No original raw row was
+replaced, and the original eight-attempt sequence is not called a clean completed run.
+
+Problem14 supports a repeatable direct solve contrast for injection of this frozen response in
+this runtime/resource envelope. This is not a population or prompt-improvement claim. token_ring.06
+shows no injection necessity in these repeats; suppressed replay still validates the response,
+so Stock equivalence and validation/LLM irrelevance are not established. Total terminal bindings:
+104 validated, 52 injected; zero observed provider HTTP events. Report:
+`reports/issue224-causal-packet-20260908/FIRST-STAGE-REPORT.md` and
+`root-integrated-first-stage-summary.json`.
+
+[#229](https://github.com/swear01/cpachecker/issues/229) is complete and closed: all eight neighboring
+Problem13_label57/token_ring.11 replays timed out (two FULL Problem13 verdicts blank, six UNKNOWN),
+116 validated/58 injected, zero provider HTTP events. No equivalence conclusion follows from
+both arms timing out. Four stale text summaries and two attempt-vs-completed-dump counter
+differences remain explicitly recorded. Root's v2 report adapter verifies all eight identities,
+requests/cache bytes, bindings and terminal records without changing raw evidence. Report:
+`reports/issue229-failure-controls-20260908/FINAL-REPORT.md`.
+
+[#230](https://github.com/swear01/cpachecker/issues/230)/[PR231](https://github.com/swear01/cpachecker/pull/231)
+is merged at `5e48cf9704b2281e706a8a108a397540527a18fd`: text outcome counts now use the actual
+post-selection injection count. Build, Checkstyle and 16 focused tests pass; exact-head Gemini
+review is clean. Swear failed for review infrastructure/model reasons with zero findings;
+existing OR review policy accepted Gemini. Frozen runtime224 is unchanged. All four #224
+SUPPRESS text defects remain visible through a separate v3 integration checker with explicit
+original-six/supplemental-two mapping; every record-addressed dump hash is rechecked.
+
+Next work is split across fresh Luna/medium, Fast-off sessions: [#232](https://github.com/swear01/cpachecker/issues/232)
+prepares four preregistered Problem14 discrete-vs-numeric family removals on the same frozen
+runtime; [#233](https://github.com/swear01/cpachecker/issues/233) investigates token_ring's preserved
+suppressed trajectories; [#234](https://github.com/swear01/cpachecker/issues/234) diagnoses concrete
+scope/head rejection paths before proposing prompt/harness changes. #233/#234 are existing-evidence
+only. #232 launch follows root review of its concrete packet, with no user reconfirmation needed.
+No new live draw, full218 rerun or native-crash probe is scheduled. Memory/QMD was refreshed and
+then Git-synced at `13327157eb26df9531c7aff4d66941eb398a30fe`; these research outcomes are indexed
+here rather than duplicated as machine troubleshooting memory.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
