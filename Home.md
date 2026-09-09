@@ -204,15 +204,22 @@ compare with NULL; one compares with an allocated sentinel variable named `null`
 arithmetic cases and reverse-copy retain unproved modeling hypotheses. All 11 fail in Stock;
 all seven heap Augmented rows have zero LLM calls.
 
-[#236 allocation diagnostic](https://github.com/swear01/cpachecker/issues/236#issuecomment-5599269610)
-has all six terminal executions accepted. Each of ifeqn4, revcpyswp2 and sll-token-2
-returned FALSE with allocations allowed to fail, and UNKNOWN/analysis_failure with
-allocations forced successful. All three latter logs report MathSAT5 `can't build ie-local interpolant`.
-The FALSE arms retain SMT formula, model and YAML witness; GraphML is absent and recorded.
-No task is newly solved, and no official label changes. The corrected launcher passed actual
-model-free exit2/nonzero continuation, duplicate-output refusal and missing-terminal stopping.
-A fresh Luna medium session `84a56f56-47d7-4b30-b31e-89a0cf2d384b` now maps the preserved
-counterexamples to source and allocation encoding, with no additional experiment admitted.
+[#236 diagnostic and interpretation are complete](https://github.com/swear01/cpachecker/issues/236#issuecomment-5600322189).
+All six executions passed provenance/terminal checks. Three allocation=false arms returned
+FALSE with SMT formula/model/YAML, and three allocation=true arms returned UNKNOWN with
+MathSAT ie-local interpolation failures. The FALSE paths concretely select NULL and then
+dereference/write before assertion; these do not establish defined-C counterexamples or the
+intended official allocation contract. No current11wrong is fixed; no generalization to the
+remaining eight tasks. GraphML is absent with cause unknown. Both completed execution and
+interpretation sessions are archived; frozen raw artifacts remain unchanged.
+
+Two new evidence-only lanes are running, without new solver/model experiments:
+[#56 allocation contract](https://github.com/swear01/cpachecker/issues/56#issuecomment-5600379723)
+on Valkyrie session `b7425f2e-6548-45ea-a416-09b2ce85d648` and
+[#139 numeric polarity](https://github.com/swear01/cpachecker/issues/139#issuecomment-5600380119)
+on Athena session `61f08bfd-39e4-4ad2-a87c-4d11a4fa4889`.
+The first checks official source/model/property/allocation assumptions for the three cases;
+the second traces numeric-six versus numeric-three exact predicates and consumer trajectories.
 
 [#235 continuation is complete and closed](https://github.com/swear01/cpachecker/issues/235#issuecomment-5599242036).
 All four rows qualified: LEQ IDs7/9/11 twice timeout, GT IDs8/10/12 twice timeout;
@@ -232,12 +239,14 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned ledger on 2026-09-09: 53 archived, one active session (#236 existing-evidence
-interpretation), Codex Luna medium, Fast OFF/YOLO, actual runtime verified.
-No open PRs; 46 open issues include historical and umbrella work. Root saved the verified
-counterexample export call chain, validated 163 tracked memory files/history, refreshed and
-query-checked QMD, then synchronized Git at `cef040a28ff59f486da70c72265be04359b531ad`.
-Causal hypotheses remain in reports and are not promoted to verified memory lessons.
+Root-owned ledger on 2026-09-09: 54 archived, two active evidence-only sessions (#56/#139),
+Codex Luna medium, Fast OFF/YOLO, actual runtime verified. No open CPAchecker PRs;
+45 open issues include old baselines, provider experiments and research umbrellas.
+The current priority audit is `reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
+#197/#215 remain held and unresolved. HAPI PR18 is closed/unmerged; CPAchecker PR186 is merged.
+Root saved the source-verified allocation-selector versus pointer-address lesson, validated
+165 tracked memory files/history, refreshed and query-checked QMD, then synchronized Git at
+`84d7a74b7427ce0016b3f772d64febca47f66c08`. Research outcomes stay in reports/Wiki.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
