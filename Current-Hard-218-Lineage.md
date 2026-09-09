@@ -251,14 +251,19 @@ compare with NULL; one compares with an allocated sentinel variable named `null`
 arithmetic cases and reverse-copy retain unproved modeling hypotheses. All 11 fail in Stock;
 all seven heap Augmented rows have zero LLM calls.
 
-[#236 allocation diagnostic](https://github.com/swear01/cpachecker/issues/236) has a fresh
-Valkyrie worker preparing six Stock-only slots (three representatives, allocation option
-false/true) with supported counterexample export. An outcome change establishes sensitivity,
-not automatically a correct fix. [#235 continuation preparation](https://github.com/swear01/cpachecker/issues/235#issuecomment-5598653835)
-has a fresh Athena worker reusing the accepted comparison in a separate output root. The two
-old interrupted attempts stay preserved; supplemental versus first attempts are explicit.
-Both workers are preparing executable packets; no new solver run has started. Root owns
-review and launch admission under the existing user authorization.
+[#236 allocation diagnostic](https://github.com/swear01/cpachecker/issues/236) remains in
+preparation correction on Valkyrie. Root reproduced an unset-JAVA_HOME launch error and
+traced the existing conditional formula/model exporters; the delivered claim that these
+exports are unsupported was withdrawn. Actual dispatch, terminal handling, runtime/admission
+checks and output preservation must pass before the six diagnostic executions begin.
+
+[#235 continuation is admitted and running](https://github.com/swear01/cpachecker/issues/235#issuecomment-5598865003)
+on Athena in fresh session `a1336cb9-e163-4c02-8ece-ee9f8104d6ec`. Root verified the corrected
+packet, admitted lifecycle, actual stub dispatch and 18 original partial-artifact hashes.
+First run metadata confirms r01-LEQ and r02-GT supplemental attempt2 with the exact frozen
+runtime/cache; the two previously unlaunched attempt1 slots follow automatically. The two
+historical interruptions remain preserved; no outcome is inferred from partial evidence.
+The completed recovery-preparation session is archived.
 
 [#56 current29 audit](https://github.com/swear01/cpachecker/issues/56#issuecomment-5585100465) is accepted: Stock27 definite (16 correct/11 wrong),
 Augmented29 (18 correct/11 wrong). All 29 public matches are **name/property-only**;
@@ -269,11 +274,12 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned ledger on 2026-09-09: 49 archived, two active preparation sessions (#235/#236),
-Codex Luna medium, Fast OFF/YOLO, actual runtime verified. No open PRs; 47 open issues
-include historical and umbrella work. Current root-cause hypotheses remain in reports.
-No new durable verified memory lesson or QMD refresh this turn. The previous memory/QMD
-update was synchronized to Git at `f81125198dd3f41d10f917a9548bf564e474540a`.
+Root-owned ledger on 2026-09-09: 50 archived, two active sessions (#235 execution and #236
+preparation correction), Codex Luna medium, Fast OFF/YOLO, actual runtime verified.
+No open PRs; 47 open issues include historical and umbrella work. Root saved the verified
+counterexample export call chain, validated 163 tracked memory files/history, refreshed and
+query-checked QMD, then synchronized Git at `cef040a28ff59f486da70c72265be04359b531ad`.
+Causal hypotheses remain in reports and are not promoted to verified memory lessons.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
