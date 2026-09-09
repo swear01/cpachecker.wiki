@@ -215,22 +215,22 @@ compressed `.graphml.gz` witnesses (default `compressWitness=true`); XML readabi
 not independent witness validation. Both completed execution and
 interpretation sessions are archived; frozen raw artifacts remain unchanged.
 
-Two fresh HAPI preparation workers remain active; completed evidence and interrupted execution workers were accepted and archived. Actual settings are Codex Luna medium, Fast OFF (`service_tier=null`), YOLO.
+Two HAPI workers remain active: #103 bounded import/replay capture execution and #56 official input/allocation provenance. Completed preparation, execution and interpretation workers were verified and archived. Actual settings are Codex Luna medium, Fast OFF (`service_tier=null`), YOLO.
 
 | Issue | Host / session | Current remit |
 |---|---|---|
-| [#237](https://github.com/swear01/cpachecker/issues/237) | valkyrie / `1abfa5be-42f0-46fb-9f44-e7024eea2d71` | Prepare five remaining executions after the Athena reboot; one interrupted-slot supplement and four first attempts. NOT_ADMITTED. |
-| [#103](https://github.com/swear01/cpachecker/issues/103) | cthulhu / `11da500b-3afa-43c9-92e1-0f01f597918b` | Prepare bounded native-import/CFA-binding and cached-request qualification for the four accepted reference cases. NOT_ADMITTED. |
+| [#103](https://github.com/swear01/cpachecker/issues/103) | cthulhu / `cdea2b7b-143b-46ca-99c5-df7b95d519c4` | ROOT_ADMITTED eight sequential 90-second import/replay captures; foreground tool89530, launcher2400038. |
+| [#56](https://github.com/swear01/cpachecker/issues/56) | mazu / `0269b2b4-6d28-4d01-b347-ee876a23e1b3` | Read-only official task/source/property/data-model and allocation-convention evidence for all11 cases. |
 
-#237 has 11 terminal slots from 12 solver starts: six allocation=false FALSE, five completed allocation=true UNKNOWN/analysis_failure. Athena rebooted on 2026-09-09 at 19:24:54 local during V237-08; its partial files remain preserved without a terminal outcome. V237-07 completed; V237-09..12 were unstarted. The prior Athena mkdir failure was a separate zero-solver wrapper setup failure. Recovery moves to Valkyrie with five prospective executions, yielding at most 16 terminal slots from 17 solver attempts. No completed slot is rerun, no timing comparison is claimed, and frozen output bytes are unchanged. Receipt: `reports/issue237-remaining8-allocation-20260909/root-athena-reboot-receipt.json`.
+[#237 is complete and closed](https://github.com/swear01/cpachecker/issues/237#issuecomment-5601986016): 16 terminal slots from 17 solver attempts, including one separately preserved Athena reboot interruption. Allocation=false produced eight FALSE/ok; allocation=true produced eight reported UNKNOWN (seven analysis failures and one timeout). Provider calls/failures are zero. The five recovery slots finished on Valkyrie; no completed slot was rerun. Original partial V237-08 and the separate zero-solver setup failure remain recorded. The execution JVM is OpenJDK 21.0.12, distinct from the old build JDK receipt; a full launch-time JDK-file receipt is unavailable. No timing comparison or correctness-fix claim follows. Canonical join/checker: `reports/issue237-valkyrie-recovery-20260909/root-combined-results.json` and `root-integrate-results.py`.
 
-[#54 five-task diagnosis is accepted](https://github.com/swear01/cpachecker/issues/54#issuecomment-5601172272): ifcomp, sqm, dll-circular-2, sll-rb-cnstr_1-1 and sll-rb-sentinel-1 each have a failed-allocation selector and a NULL-dependent source operation before their reported error. Together with #236 this covers eight of the current 11 wrong tasks. These paths do not prove a defined-C algorithm defect or official byte/model equality; all 11 wrong labels remain unchanged. The two diagnosis sessions are archived. The other three tasks await #237 completion and interpretation.
+[#54 final-three interpretation is accepted](https://github.com/swear01/cpachecker/issues/54#issuecomment-5601985711). sll-01-1 selects NULL then writes list->next; sll-buckets-1 selects NULL then writes bucket->data; sll-circular-1 first allocates head, then selects NULL for a later allocation and writes x->next directly at x=0. Together with the previous eight cases, all11 diagnostic FALSE paths have observed allocation-failure selectors followed by NULL-dependent source operations. This does not prove a defined-C counterexample, official byte/model equality or a correctness fix. All11 official-wrong labels remain unchanged. Across #236/#237 the allocation=true diagnostic arms yield ten analysis failures and one timeout. Parent #54 remains open; #56 now owns the official input/semantic alignment gap.
 
-#103's four-case hand-derived references and 12 literal capture-command templates are accepted as preparation only. Import/CFA/bit-width acceptance, fresh request fingerprints and a fail-closed executable dispatcher are still unqualified; failure with these references cannot establish backend incapacity. The original preparation worker is archived and the new qualification worker owns those concrete gaps.
+[#103's exact eight-slot packet is admitted](https://github.com/swear01/cpachecker/issues/103#issuecomment-5601957753) and running once in a fresh execution session. Each capture is 600 CPU/90 wall/10 grace/6000M on the fixed P-core mask, with zero provider calls allowed. The first array-import capture reached wall timeout and the batch continued to array replay. Import/CFA/type artifacts are collected without claiming successful import; exact first-request replay identity can qualify independently of solver completion. Root passed actual-runtime/JDK/source/task/map/cache checks and the real-helper all8 synthetic boundary test. Ordinary terminal/qualification failures continue; unsafe or missing evidence stops. No result establishes backend incapacity. The completed preparation worker is archived.
 
-Historical issue dispositions are published: #39 closed as superseded; #73/#76/#90 closed for completed historical scope. #63 remains open because 755 observed rows do not account for all 764 requested tasks. #78/#79/#82/#88/#100/#115/#180 retain explicit acceptance gaps. #104's acceptance matrix is reconciled; the broader research umbrellas stay open. #201 confirms PR18 closed/unmerged and the installed 0.29.0.6 binary matches the unpatched release; the dirty repair worktree is preserved, with no live ACP test or deployment claimed.
+[#63 historical accounting is accepted and closed with the unexecuted remainder not planned](https://github.com/swear01/cpachecker/issues/63#issuecomment-5601843691): the exact nine missing inputs are knuth_valuebound1/2 and mannadiv_valuebound1/2/5/10/20/50/100. All were explicitly skipped as missing; the same 755 unique tasks appear in CSV, launch and completion logs. There were 502 non-UNKNOWN results and 253 UNKNOWN; recomputed PAR-2 is 209.8s with denominator 755. This is not full764 coverage or independently verified expected correctness. No old-provider rerun is planned; current hard218 remains separate. #39 was closed as superseded, and #73/#76/#90 for completed historical scope. #78/#79/#82/#88/#100/#115/#180 retain explicit acceptance gaps.
 
-The accepted #56 benchmark guide supports a prospective non-NULL allocation convention without proving official byte/model equality. #139's pre-injection comparison and numeric-six versus three results still leave downstream proof-search cause unknown. #197/#215 holds remain unchanged.
+#104's acceptance matrix is reconciled; broader research umbrellas stay open. #201 confirms PR18 closed/unmerged and installed 0.29.0.6 matches the unpatched release; the dirty repair worktree is preserved with no live ACP test or deployment claimed. The accepted #56 guide supports a prospective non-NULL allocation convention without proving official byte/model equality. #139 still has no established downstream proof-search explanation for numeric-six versus three. #197/#215 holds remain unchanged.
 
 [#235 continuation is complete and closed](https://github.com/swear01/cpachecker/issues/235#issuecomment-5599242036).
 All four rows qualified: LEQ IDs7/9/11 twice timeout, GT IDs8/10/12 twice timeout;
@@ -250,14 +250,15 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned ledger on 2026-09-09: 67 archived, two active independent preparation sessions.
-Codex Luna medium, Fast OFF/YOLO, actual runtime verified. No open CPAchecker PRs;
-42 open issues remain after four historical closeouts.
-The current priority audit is `reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
-#197/#215 remain held and unresolved. HAPI PR18 is closed/unmerged and its fix is absent from the current release; CPAchecker PR186 is merged.
-Root saved the compressed-GraphML inventory lesson, validated 166 tracked memory files and full history,
-refreshed and query-checked QMD, then synchronized Git at
-`f1bff0cdb66b20df3601c7e008591b287fc968b1`. Research outcomes stay in reports/Wiki.
+Root-owned ledger on 2026-09-09: 72 archived, two active execution/evidence sessions.
+Codex Luna medium, Fast OFF/YOLO, actual runtime verified. There are 40 open issues
+and zero open CPAchecker PRs. The current priority audit is
+`reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
+Root's compressed-GraphML and reboot-attempt lessons were validated and synchronized;
+this closeout adds no new durable lesson. The shared memory checkout received a remote
+update, QMD was refreshed and lexical-query checked, then Git was synchronized again.
+Current clean local/remote memory HEAD is `58d66a722fc354472310841c0edd152f882e6a7e`.
+Research outcomes stay in reports/Wiki; the sync receipt is `memory-current-readback-20260909.json`.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
