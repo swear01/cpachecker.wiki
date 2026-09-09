@@ -251,19 +251,24 @@ compare with NULL; one compares with an allocated sentinel variable named `null`
 arithmetic cases and reverse-copy retain unproved modeling hypotheses. All 11 fail in Stock;
 all seven heap Augmented rows have zero LLM calls.
 
-[#236 allocation diagnostic](https://github.com/swear01/cpachecker/issues/236) remains in
-preparation correction on Valkyrie. Root reproduced an unset-JAVA_HOME launch error and
-traced the existing conditional formula/model exporters; the delivered claim that these
-exports are unsupported was withdrawn. Actual dispatch, terminal handling, runtime/admission
-checks and output preservation must pass before the six diagnostic executions begin.
+[#236 allocation diagnostic](https://github.com/swear01/cpachecker/issues/236#issuecomment-5599269610)
+has all six terminal executions accepted. Each of ifeqn4, revcpyswp2 and sll-token-2
+returned FALSE with allocations allowed to fail, and UNKNOWN/analysis_failure with
+allocations forced successful. All three latter logs report MathSAT5 `can't build ie-local interpolant`.
+The FALSE arms retain SMT formula, model and YAML witness; GraphML is absent and recorded.
+No task is newly solved, and no official label changes. The corrected launcher passed actual
+model-free exit2/nonzero continuation, duplicate-output refusal and missing-terminal stopping.
+A fresh Luna medium session `84a56f56-47d7-4b30-b31e-89a0cf2d384b` now maps the preserved
+counterexamples to source and allocation encoding, with no additional experiment admitted.
 
-[#235 continuation is admitted and running](https://github.com/swear01/cpachecker/issues/235#issuecomment-5598865003)
-on Athena in fresh session `a1336cb9-e163-4c02-8ece-ee9f8104d6ec`. Root verified the corrected
-packet, admitted lifecycle, actual stub dispatch and 18 original partial-artifact hashes.
-First run metadata confirms r01-LEQ and r02-GT supplemental attempt2 with the exact frozen
-runtime/cache; the two previously unlaunched attempt1 slots follow automatically. The two
-historical interruptions remain preserved; no outcome is inferred from partial evidence.
-The completed recovery-preparation session is archived.
+[#235 continuation is complete and closed](https://github.com/swear01/cpachecker/issues/235#issuecomment-5599242036).
+All four rows qualified: LEQ IDs7/9/11 twice timeout, GT IDs8/10/12 twice timeout;
+each validates12/injects3 with zero provider/HTTP. Raw reported verdicts stay blank and
+scored CPU/wall/refinements record fields stay null. Six total attempts include two preserved
+historical reboot interruptions and four fresh terminal rows. The tested three-predicate
+compression did not retain #232 numeric-six solving under this fixed response/runtime/budget;
+mathematical necessity or an internal solver cause is not established. Both completed
+execution sessions are archived and their clean navigation worktrees removed.
 
 [#56 current29 audit](https://github.com/swear01/cpachecker/issues/56#issuecomment-5585100465) is accepted: Stock27 definite (16 correct/11 wrong),
 Augmented29 (18 correct/11 wrong). All 29 public matches are **name/property-only**;
@@ -274,9 +279,9 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned ledger on 2026-09-09: 50 archived, two active sessions (#235 execution and #236
-preparation correction), Codex Luna medium, Fast OFF/YOLO, actual runtime verified.
-No open PRs; 47 open issues include historical and umbrella work. Root saved the verified
+Root-owned ledger on 2026-09-09: 53 archived, one active session (#236 existing-evidence
+interpretation), Codex Luna medium, Fast OFF/YOLO, actual runtime verified.
+No open PRs; 46 open issues include historical and umbrella work. Root saved the verified
 counterexample export call chain, validated 163 tracked memory files/history, refreshed and
 query-checked QMD, then synchronized Git at `cef040a28ff59f486da70c72265be04359b531ad`.
 Causal hypotheses remain in reports and are not promoted to verified memory lessons.
