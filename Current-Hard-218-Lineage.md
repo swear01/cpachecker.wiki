@@ -266,7 +266,7 @@ One HAPI worker remains active: #238 JSON dump serialization, with build/checkst
 
 | Issue | Host / session | Current remit |
 |---|---|---|
-| [#238](https://github.com/swear01/cpachecker/issues/238) | valkyrie / `1fc69825-9954-4ef1-aaff-13a7b66ea669` | Minimal streaming JSON serialization fix, focused offline checks and ready PR. |
+| [#238](https://github.com/swear01/cpachecker/issues/238) | valkyrie / `1fc69825-9954-4ef1-aaff-13a7b66ea669` | Ready PR #240 at `7e27c4c5ae0267c4e50e463d5813960c8764aab1`; build/checkstyle/five focused tests reported PASS; Swear Review pending. |
 
 [#237 is complete and closed](https://github.com/swear01/cpachecker/issues/237#issuecomment-5601986016): 16 terminal slots from 17 solver attempts, including one separately preserved Athena reboot interruption. Allocation=false produced eight FALSE/ok; allocation=true produced eight reported UNKNOWN (seven analysis failures and one timeout). Provider calls/failures are zero. The five recovery slots finished on Valkyrie; no completed slot was rerun. Original partial V237-08 and the separate zero-solver setup failure remain recorded. The execution JVM is OpenJDK 21.0.12, distinct from the old build JDK receipt; a full launch-time JDK-file receipt is unavailable. No timing comparison or correctness-fix claim follows. Canonical join/checker: `reports/issue237-valkyrie-recovery-20260909/root-combined-results.json` and `root-integrate-results.py`.
 
@@ -302,7 +302,7 @@ stronger provenance/independent-verification disposition. Exact table and checke
 
 Root-owned ledger on 2026-09-09: 75 archived, one active implementation/review session.
 Codex Luna medium, Fast OFF/YOLO, actual runtime verified. There are 41 open issues
-and zero open CPAchecker PRs at this snapshot. The current priority audit is
+and one open CPAchecker PR, [#240](https://github.com/swear01/cpachecker/pull/240), awaiting exact-head review. The current priority audit is
 `reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
 Root recorded the verified distinction between C carrier width and masked logical domain;
 QMD update and lexical `SORT_1` retrieval passed, followed by Git synchronization.
