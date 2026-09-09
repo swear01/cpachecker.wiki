@@ -243,14 +243,22 @@ new boot and zero owned processes separately. The execution session is archived;
 and partial artifacts remain preserved. A separate prospective continuation must account for
 both interrupted and unlaunched slots; no result or cause is inferred from the interruption.
 
-[#54 root-cause work](https://github.com/swear01/cpachecker/issues/54#issuecomment-5585236794)
-now has a fresh dedicated Cthulhu worker. It traces the current11 FALSE-on-TRUE tasks
-(3 arithmetic arrays, 1 reverse-copy, 7 heap/list) through actual source, config, encoding and
-counterexample evidence. All11 already fail in Stock; all7 heap Augmented rows have0LLM calls.
-The three arithmetic cases have an unproved overflow/bitvector-semantics hypothesis; no
-shared root cause is established for reverse-copy or heap/list. The deliverable identifies
-concrete false paths, missing evidence and minimal discriminating tests, without repeating
-only the public-table audit. No model/provider/build/native/solver run belongs to this remit.
+[#54 source/log diagnosis](https://github.com/swear01/cpachecker/issues/54#issuecomment-5598675327)
+is accepted with root corrections; the completed worker is archived. All 11 wrong verdicts
+remain unresolved. The nullable malloc branch is source-confirmed, but no concrete witness
+establishes the cause or intended benchmark allocation contract. Six heap target checks
+compare with NULL; one compares with an allocated sentinel variable named `null`. The three
+arithmetic cases and reverse-copy retain unproved modeling hypotheses. All 11 fail in Stock;
+all seven heap Augmented rows have zero LLM calls.
+
+[#236 allocation diagnostic](https://github.com/swear01/cpachecker/issues/236) has a fresh
+Valkyrie worker preparing six Stock-only slots (three representatives, allocation option
+false/true) with supported counterexample export. An outcome change establishes sensitivity,
+not automatically a correct fix. [#235 continuation preparation](https://github.com/swear01/cpachecker/issues/235#issuecomment-5598653835)
+has a fresh Athena worker reusing the accepted comparison in a separate output root. The two
+old interrupted attempts stay preserved; supplemental versus first attempts are explicit.
+Both workers are preparing executable packets; no new solver run has started. Root owns
+review and launch admission under the existing user authorization.
 
 [#56 current29 audit](https://github.com/swear01/cpachecker/issues/56#issuecomment-5585100465) is accepted: Stock27 definite (16 correct/11 wrong),
 Augmented29 (18 correct/11 wrong). All 29 public matches are **name/property-only**;
@@ -261,11 +269,11 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-The two finished preparation/audit sessions are archived and clean navigation worktrees
-removed. Root-owned ledger: 48 archived, 1 active (#54 root-cause analysis, Codex Luna high,
-Fast OFF/YOLO, actual runtime checked). Root corrected the existing verdict-audit memory
-note, validated all 156 tracked files/history, refreshed and query-checked QMD, then
-synchronized Git at `f81125198dd3f41d10f917a9548bf564e474540a`. Vectors were not refreshed.
+Root-owned ledger on 2026-09-09: 49 archived, two active preparation sessions (#235/#236),
+Codex Luna medium, Fast OFF/YOLO, actual runtime verified. No open PRs; 47 open issues
+include historical and umbrella work. Current root-cause hypotheses remain in reports.
+No new durable verified memory lesson or QMD refresh this turn. The previous memory/QMD
+update was synchronized to Git at `f81125198dd3f41d10f917a9548bf564e474540a`.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
