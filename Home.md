@@ -210,20 +210,27 @@ FALSE with SMT formula/model/YAML, and three allocation=true arms returned UNKNO
 MathSAT ie-local interpolation failures. The FALSE paths concretely select NULL and then
 dereference/write before assertion; these do not establish defined-C counterexamples or the
 intended official allocation contract. No current11wrong is fixed; no generalization to the
-remaining eight tasks. GraphML is absent with cause unknown. Both completed execution and
+remaining eight tasks. Root corrected the GraphML inventory: all three FALSE arms have
+compressed `.graphml.gz` witnesses (default `compressWitness=true`); XML readability is
+not independent witness validation. Both completed execution and
 interpretation sessions are archived; frozen raw artifacts remain unchanged.
 
-Five independent HAPI workers are active after root accepted and archived the completed #56/#139 evidence workers. Seven lanes were assigned in this round: two completed and five active. All new sessions are Codex Luna medium, Fast OFF (`service_tier=null`), YOLO; actual turn settings were checked.
+Two fresh HAPI preparation workers remain active; completed evidence and interrupted execution workers were accepted and archived. Actual settings are Codex Luna medium, Fast OFF (`service_tier=null`), YOLO.
 
-| Issue | Host / session | Active remit |
+| Issue | Host / session | Current remit |
 |---|---|---|
-| [#103](https://github.com/swear01/cpachecker/issues/103) | cthulhu / `0740e6cc-6259-40cb-87bf-44832423040e` | Prepare four-case manual-reference predicates and prospective three-arm capacity test. |
-| [#201](https://github.com/swear01/cpachecker/issues/201) | mazu / `48d1e750-9b66-4771-8178-019b17f394b4` | Resolve HAPI PR18 integration and deployed-version evidence. |
-| [#182](https://github.com/swear01/cpachecker/issues/182) | valkyrie / `ab07a0c0-c98f-48c4-9650-350cfad3ed53` | Propose exact dispositions for 12 historical experiment issues. |
-| [#104](https://github.com/swear01/cpachecker/issues/104) | athena / `b707ec1c-08f0-4cc4-bba0-04d1462e5e79` | Map seven parent issues to completed evidence and remaining acceptance. |
-| [#237](https://github.com/swear01/cpachecker/issues/237) | valkyrie / `12d0f13e-1078-4d87-8f13-c81267874de0` | Prepare 16 diagnostic slots for the remaining eight wrong tasks; reuse #236, no launch yet. |
+| [#237](https://github.com/swear01/cpachecker/issues/237) | valkyrie / `1abfa5be-42f0-46fb-9f44-e7024eea2d71` | Prepare five remaining executions after the Athena reboot; one interrupted-slot supplement and four first attempts. NOT_ADMITTED. |
+| [#103](https://github.com/swear01/cpachecker/issues/103) | cthulhu / `11da500b-3afa-43c9-92e1-0f01f597918b` | Prepare bounded native-import/CFA-binding and cached-request qualification for the four accepted reference cases. NOT_ADMITTED. |
 
-The #56 source-pinned benchmark guide supports a prospective non-NULL allocation convention; no task fix or official byte/model equality is established. #139 verifies equal named pre-injection fields and divergent selected/local precision for numeric-six versus three; downstream proof-search cause remains unknown. Both evidence subtasks passed root checks and are archived; parent issues remain open. No new solver/provider experiment was launched by this dispatch. Root will review each concrete executable packet once before prospective launch; #197/#215 holds remain unchanged.
+#237 has 11 terminal slots from 12 solver starts: six allocation=false FALSE, five completed allocation=true UNKNOWN/analysis_failure. Athena rebooted on 2026-09-09 at 19:24:54 local during V237-08; its partial files remain preserved without a terminal outcome. V237-07 completed; V237-09..12 were unstarted. The prior Athena mkdir failure was a separate zero-solver wrapper setup failure. Recovery moves to Valkyrie with five prospective executions, yielding at most 16 terminal slots from 17 solver attempts. No completed slot is rerun, no timing comparison is claimed, and frozen output bytes are unchanged. Receipt: `reports/issue237-remaining8-allocation-20260909/root-athena-reboot-receipt.json`.
+
+[#54 five-task diagnosis is accepted](https://github.com/swear01/cpachecker/issues/54#issuecomment-5601172272): ifcomp, sqm, dll-circular-2, sll-rb-cnstr_1-1 and sll-rb-sentinel-1 each have a failed-allocation selector and a NULL-dependent source operation before their reported error. Together with #236 this covers eight of the current 11 wrong tasks. These paths do not prove a defined-C algorithm defect or official byte/model equality; all 11 wrong labels remain unchanged. The two diagnosis sessions are archived. The other three tasks await #237 completion and interpretation.
+
+#103's four-case hand-derived references and 12 literal capture-command templates are accepted as preparation only. Import/CFA/bit-width acceptance, fresh request fingerprints and a fail-closed executable dispatcher are still unqualified; failure with these references cannot establish backend incapacity. The original preparation worker is archived and the new qualification worker owns those concrete gaps.
+
+Historical issue dispositions are published: #39 closed as superseded; #73/#76/#90 closed for completed historical scope. #63 remains open because 755 observed rows do not account for all 764 requested tasks. #78/#79/#82/#88/#100/#115/#180 retain explicit acceptance gaps. #104's acceptance matrix is reconciled; the broader research umbrellas stay open. #201 confirms PR18 closed/unmerged and the installed 0.29.0.6 binary matches the unpatched release; the dirty repair worktree is preserved, with no live ACP test or deployment claimed.
+
+The accepted #56 benchmark guide supports a prospective non-NULL allocation convention without proving official byte/model equality. #139's pre-injection comparison and numeric-six versus three results still leave downstream proof-search cause unknown. #197/#215 holds remain unchanged.
 
 [#235 continuation is complete and closed](https://github.com/swear01/cpachecker/issues/235#issuecomment-5599242036).
 All four rows qualified: LEQ IDs7/9/11 twice timeout, GT IDs8/10/12 twice timeout;
@@ -243,14 +250,14 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned ledger on 2026-09-09: 56 archived, five active independent preparation/evidence sessions; seven lanes were assigned in this round.
+Root-owned ledger on 2026-09-09: 67 archived, two active independent preparation sessions.
 Codex Luna medium, Fast OFF/YOLO, actual runtime verified. No open CPAchecker PRs;
-46 open issues include the new remaining-eight diagnostic #237, old baselines, provider experiments and research umbrellas.
+42 open issues remain after four historical closeouts.
 The current priority audit is `reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
-#197/#215 remain held and unresolved. HAPI PR18 is closed/unmerged; CPAchecker PR186 is merged.
-Root saved the source-verified allocation-selector versus pointer-address lesson, validated
-165 tracked memory files/history, refreshed and query-checked QMD, then synchronized Git at
-`84d7a74b7427ce0016b3f772d64febca47f66c08`. Research outcomes stay in reports/Wiki.
+#197/#215 remain held and unresolved. HAPI PR18 is closed/unmerged and its fix is absent from the current release; CPAchecker PR186 is merged.
+Root saved the compressed-GraphML inventory lesson, validated 166 tracked memory files and full history,
+refreshed and query-checked QMD, then synchronized Git at
+`f1bff0cdb66b20df3601c7e008591b287fc968b1`. Research outcomes stay in reports/Wiki.
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
 `reports/issue208-continuation-20260908/FINAL-REPORT.md`; machine-readable summary and source hashes
