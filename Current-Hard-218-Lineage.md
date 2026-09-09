@@ -260,13 +260,17 @@ intended official allocation contract. No current11wrong is fixed; no generaliza
 remaining eight tasks. GraphML is absent with cause unknown. Both completed execution and
 interpretation sessions are archived; frozen raw artifacts remain unchanged.
 
-Two new evidence-only lanes are running, without new solver/model experiments:
-[#56 allocation contract](https://github.com/swear01/cpachecker/issues/56#issuecomment-5600379723)
-on Valkyrie session `b7425f2e-6548-45ea-a416-09b2ce85d648` and
-[#139 numeric polarity](https://github.com/swear01/cpachecker/issues/139#issuecomment-5600380119)
-on Athena session `61f08bfd-39e4-4ad2-a87c-4d11a4fa4889`.
-The first checks official source/model/property/allocation assumptions for the three cases;
-the second traces numeric-six versus numeric-three exact predicates and consumer trajectories.
+Five independent HAPI workers are active after root accepted and archived the completed #56/#139 evidence workers. Seven lanes were assigned in this round: two completed and five active. All new sessions are Codex Luna medium, Fast OFF (`service_tier=null`), YOLO; actual turn settings were checked.
+
+| Issue | Host / session | Active remit |
+|---|---|---|
+| [#103](https://github.com/swear01/cpachecker/issues/103) | cthulhu / `0740e6cc-6259-40cb-87bf-44832423040e` | Prepare four-case manual-reference predicates and prospective three-arm capacity test. |
+| [#201](https://github.com/swear01/cpachecker/issues/201) | mazu / `48d1e750-9b66-4771-8178-019b17f394b4` | Resolve HAPI PR18 integration and deployed-version evidence. |
+| [#182](https://github.com/swear01/cpachecker/issues/182) | valkyrie / `ab07a0c0-c98f-48c4-9650-350cfad3ed53` | Propose exact dispositions for 12 historical experiment issues. |
+| [#104](https://github.com/swear01/cpachecker/issues/104) | athena / `b707ec1c-08f0-4cc4-bba0-04d1462e5e79` | Map seven parent issues to completed evidence and remaining acceptance. |
+| [#237](https://github.com/swear01/cpachecker/issues/237) | valkyrie / `12d0f13e-1078-4d87-8f13-c81267874de0` | Prepare 16 diagnostic slots for the remaining eight wrong tasks; reuse #236, no launch yet. |
+
+The #56 source-pinned benchmark guide supports a prospective non-NULL allocation convention; no task fix or official byte/model equality is established. #139 verifies equal named pre-injection fields and divergent selected/local precision for numeric-six versus three; downstream proof-search cause remains unknown. Both evidence subtasks passed root checks and are archived; parent issues remain open. No new solver/provider experiment was launched by this dispatch. Root will review each concrete executable packet once before prospective launch; #197/#215 holds remain unchanged.
 
 [#235 continuation is complete and closed](https://github.com/swear01/cpachecker/issues/235#issuecomment-5599242036).
 All four rows qualified: LEQ IDs7/9/11 twice timeout, GT IDs8/10/12 twice timeout;
@@ -286,9 +290,9 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned ledger on 2026-09-09: 54 archived, two active evidence-only sessions (#56/#139),
+Root-owned ledger on 2026-09-09: 56 archived, five active independent preparation/evidence sessions; seven lanes were assigned in this round.
 Codex Luna medium, Fast OFF/YOLO, actual runtime verified. No open CPAchecker PRs;
-45 open issues include old baselines, provider experiments and research umbrellas.
+46 open issues include the new remaining-eight diagnostic #237, old baselines, provider experiments and research umbrellas.
 The current priority audit is `reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
 #197/#215 remain held and unresolved. HAPI PR18 is closed/unmerged; CPAchecker PR186 is merged.
 Root saved the source-verified allocation-selector versus pointer-address lesson, validated
