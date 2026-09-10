@@ -300,14 +300,15 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned ledger on 2026-09-10: 78 archived sessions, zero active delegated sessions.
+Root-owned dispatch ledger on 2026-09-10: 78 archived child sessions, zero active delegated sessions.
+One additional user-referenced `cpachecker` research session (`bd2c7463-1d2a-4c4a-a16a-405b1c84ab22`) was outside that ledger. Root inspected its completed Project06 literature remit, preserved the previously conversation-only research in `reports/session-closeout-bd2c7463-20260910/HANDOFF.md`, reviewed owned-process/memory status and archived it. The79 individually checked sessions comprise78 dispatched children plus1 user reference; this is not an exhaustive repository/Hub census.
 This round used Codex Luna medium, Fast OFF/YOLO, actual runtime verified.
 There are 40 open issues and zero open CPAchecker PRs; #103 remains open.
 The current priority audit is `reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
-Root recorded JSONL writer ownership, predicate-import warning semantics and source-symbol scope;
+Root recorded JSONL writer ownership, predicate-import warning semantics, source-symbol scope and session-census boundaries;
 QMD update and lexical retrieval passed, followed by Git synchronization.
-Clean local/remote memory HEAD at synchronization was `59dc737552f21937a17d5bfaafdadf37d2741a30`.
-The latest sync receipt is `memory-oracle-scope-sync-20260910.json`; research results stay in reports/Wiki.
+Clean local/remote memory HEAD at synchronization was `f9a0d1b1ed5e8c19c347e49d72fa2d0d300b9ead`.
+The latest sync receipt is `memory-session-census-sync-20260910.json`; research results stay in reports/Wiki.
 
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
