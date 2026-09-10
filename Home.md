@@ -253,15 +253,24 @@ Current 11 wrongs remain wrong; historical 12 disputes stay separate. #56 stays 
 stronger provenance/independent-verification disposition. Exact table and checker are in
 `reports/issue56-current-verdict-crosscheck-20260908/`; root validation and hashes pass.
 
-Root-owned dispatch ledger on 2026-09-10: 78 archived child sessions, zero active delegated sessions.
-One additional user-referenced `cpachecker` research session (`bd2c7463-1d2a-4c4a-a16a-405b1c84ab22`) was outside that ledger. Root inspected its completed Project06 literature remit, preserved the previously conversation-only research in `reports/session-closeout-bd2c7463-20260910/HANDOFF.md`, reviewed owned-process/memory status and archived it. A subsequent #230 nested-child audit found two test children omitted from the direct-dispatch ledger. The first (`d62c6e20-154d-46be-8b54-85a963ffdbaf`) was idle after16 tests/1 failure; the later passing child (`ed2c8eb6-6fc8-4fac-84eb-ac9e8afa2832`) had already been archived. Root preserved both results, confirmed PR231/#230 merged/closed, and archived the first child after memory/process checks; all its old processes exited. No rerun or worktree recreation. Evidence: `reports/session-closeout-d62c6e20-20260910/ROOT-HANDOFF.md`. A bounded scan of80 registered-worktree Codex rollouts (September7–10) found these two extra successful structured native spawn receipts. The81 individually checked sessions comprise78 direct children,2 nested children and1 independently referenced research chat, all archived; this is not an exhaustive repository/Hub census.
-This round used Codex Luna medium, Fast OFF/YOLO, actual runtime verified.
-There are 40 open issues and zero open CPAchecker PRs; #103 remains open.
-The current priority audit is `reports/next-round-dispatch-20260907/ISSUE-PRIORITIES-20260909.md`.
-Root recorded JSONL writer ownership, predicate-import warning semantics, source-symbol scope and session-census/nested-child lifecycle boundaries;
-QMD update and lexical retrieval passed, followed by Git synchronization.
-Clean local/remote memory HEAD at synchronization was `9e32f48d0880c8e611dfce90e21581e02779ccac`.
-The latest sync receipt is `memory-nested-session-sync-20260910.json`; research results stay in reports/Wiki.
+Root-owned dispatch ledger on 2026-09-10: 78 prior direct children archived, six NEW direct children running (#243–#248). Two nested #230 children and the separately user-referenced Project06 chat are archived. Total known inventory is87:81 archived and6 running; this is not an exhaustive Hub census. The old cleanup receipts remain under reports/session-closeout-d62c6e20-20260910 and reports/session-closeout-bd2c7463-20260910.
+
+The user authorized the next six-lane batch. Actual runtime context is verified for all six: Codex gpt-5.6-luna, medium, service_tier=null (Fast OFF), danger-full-access/YOLO. Fresh independent worktrees are under ~/.agent-worktrees/cpachecker-batch-20260910/. No nested sessions are permitted in this batch. Root reviews/admits/accepts each lane independently; ordinary timeout outcomes do not create repeated checkpoints.
+
+| Issue | Work | Host | State at dispatch |
+|---|---|---|---|
+| [#243](https://github.com/swear01/cpachecker/issues/243) | four-task Stock/replay/reference capacity comparison after scope correction | cthulhu | Preparing finite executable packet; no CPA launched |
+| [#244](https://github.com/swear01/cpachecker/issues/244) | observe predicate and region identities behind Problem14 six-versus-three divergence | athena | Analysis / bounded implementation underway |
+| [#245](https://github.com/swear01/cpachecker/issues/245) | same-runtime Stock versus replay-suppressed token_ring.06 contrast | athena | Preparing finite executable packet; no CPA launched |
+| [#246](https://github.com/swear01/cpachecker/issues/246) | allocation semantics and independent witness-validation design for current wrong verdicts | valkyrie | Analysis / bounded implementation underway |
+| [#247](https://github.com/swear01/cpachecker/issues/247) | bounded transition-context prompt candidate and matched evaluation panel | valkyrie | Analysis / bounded implementation underway |
+| [#248](https://github.com/swear01/cpachecker/issues/248) | identify and reduce retained refinement dump amplification after PR240 | mazu | Analysis / bounded implementation underway |
+
+#243 plans12 first-pass cells (four tasks x Stock/replay/reference); #245 plans4 (token06 Stock/replay-suppressed x two repeats). These are plans, not execution results. Fixed ordinary-load 600 CPU/900 wall limits and fresh per-host checks apply; no new provider draw is admitted. Corrected ECA input/binding qualification is local to that task, so it does not block the other three. Unsolved reference arms do not establish a backend ceiling. #197/#215 holds remain unchanged.
+
+Dispatch index and exact session links: `reports/next-parallel-batch-20260910/README.md`; machine-readable `plan.json` and six spawn/runtime receipts. Cthulhu/Athena first preflights had low load and no Java/CPA work. Valkyrie later load spiked; read-only work proceeds while its worker checks pressure before builds. Current counts at dispatch:46 open issues, zero open CPAchecker PRs.
+
+No new durable memory lesson arose from dispatch; canonical memory/QMD were not changed. The verified previous memory synchronization remains9e32f48d0880c8e611dfce90e21581e02779ccac, receipt `memory-nested-session-sync-20260910.json`. Future memory edits still require QMD update/query plus Git synchronization.
 
 The frozen218 cohort remains unchanged. This single-draw, development-informed exploratory result
 is an observed +2 correct tasks, not a causal prompt-gain or timing claim. Full report:
