@@ -1,5 +1,26 @@
 # VGuide Research Wiki
 
+## Current follow-up — 2026-09-11
+
+Root has started two fresh issue-scoped workers after closing the previous seven-issue/eight-worker batch. These are real HAPI sessions with persisted host preflights, not revived archived sessions.
+
+| Child | Parents | Host | Session | Current work |
+|---|---|---|---|---|
+| [#253](https://github.com/swear01/cpachecker/issues/253) | #103 | cthulhu | [reference](https://hapi.5334601.xyz/sessions/e79652cb-f799-4e7d-b6fb-5aa4eda8350d) | Four-map import → initial precision → consumer-use audit |
+| [#254](https://github.com/swear01/cpachecker/issues/254) | #139/#105 | valkyrie | [problem14](https://hapi.5334601.xyz/sessions/1789a2e0-c887-4c18-bdcd-b5abb2737871) | Fresh PR250 runtime and six-cell numeric6/LEQ3/GT3 diagnostic packet |
+
+Both are Codex Luna / medium / YOLO, Fast OFF requested; applied model/effort/permission are verified in the spawn responses, canonical service_tier is unset (per-session tier is not exposed). Cthulhu and Valkyrie preflights show ordinary load and no existing CPA workload. Root owns integration, source acceptance, exact experiment admission and session cleanup. No new provider draw or CPA benchmark has launched in this follow-up; focused offline work/new isolated builds proceed autonomously.
+
+#253 answers the unresolved #103 acceptance question using the four exact #243 maps and retained outputs. Any minimal instrumentation must close a specific import/initial-precision evidence gap; no repeated 12-cell run. Parent #103's outdated rule was corrected: imported predicates plus timeout do not by themselves establish a backend ceiling.
+
+#254 prepares six fixed Problem14 cells (NUMERIC6, LEQ3, GT3 × two repeats), balanced sequence order, using the exact saved response and post-validation selectors. Merged PR250 supplies first matching consumer identity/disposition evidence. One new common runtime is built from 7a3df8843a1db50099c650d2adfb2c51c0069bf4; runtime208/224/241 and old artifacts remain immutable. Root reviews the executable packet and admits exact bytes once; ordinary outcomes then continue without per-cell user checkpoints. No new token06 run or population-gain claim. #197/#215 native holds remain unchanged.
+
+Historical conclusions remain: #243 twelve cells yielded10 timeout/2 recorded OOM, with actual reference seeding unknown; #245 Stock and injection-suppressed token06 each solved twice in the new setting. #139/#105 now prioritize Problem14's six-vs-three mechanism. #54/#56's eleven current wrong labels remain unresolved. The older dated snapshots below are historical, not current worker status.
+
+Current known inventory:91 sessions (89 archived,2 active), scoped to root-owned/previously cited records rather than all Hub sessions. GitHub:42 open CPAchecker issues,0 open CPAchecker PRs. No new durable memory lesson was produced by dispatch; existing verified memory was consulted, so no QMD rewrite/refresh was needed. Exact selectors/preflight/parent updates: reports/next-mechanism-batch-20260911/.
+
+Snapshot UTC: 2026-09-10T16:53:02.780366+00:00.
+
 This Wiki records VGuide research decisions and dated evidence. The current fork checkpoint and its main-branch integration are summarized first; the older upstream-based rewrite and dataset campaigns remain separate historical records.
 
 ## Current hard-218 checkpoint (2026-09-08)
