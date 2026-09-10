@@ -2,24 +2,22 @@
 
 ## Current follow-up — 2026-09-11
 
-Root has started two fresh issue-scoped workers after closing the previous seven-issue/eight-worker batch. These are real HAPI sessions with persisted host preflights, not revived archived sessions.
+[#253](https://github.com/swear01/cpachecker/issues/253) is complete through merged [PR #255](https://github.com/swear01/cpachecker/pull/255), merge `b3ce8d90cb0513b65a3ab0bffe5febeba124168a`. Existing FINEST initial-precision placement is reused; one bounded plain-map lookup/handoff observation was added. Build/checkstyle and 22 focused tests passed; exact-head Swear Review reported 0 findings. The worker completed memory/process checks, its session is archived, and its clean source worktree was removed. This does not qualify historical reference runs or close parent #103.
 
-| Child | Parents | Host | Session | Current work |
-|---|---|---|---|---|
-| [#253](https://github.com/swear01/cpachecker/issues/253) | #103 | cthulhu | [reference](https://hapi.5334601.xyz/sessions/e79652cb-f799-4e7d-b6fb-5aa4eda8350d) | Four-map import → initial precision → consumer-use audit |
-| [#254](https://github.com/swear01/cpachecker/issues/254) | #139/#105 | valkyrie | [problem14](https://hapi.5334601.xyz/sessions/1789a2e0-c887-4c18-bdcd-b5abb2737871) | Fresh PR250 runtime and six-cell numeric6/LEQ3/GT3 diagnostic packet |
+| Active issue | Parents | Host/session | Concrete next work |
+|---|---|---|---|
+| [#254](https://github.com/swear01/cpachecker/issues/254) | #139/#105 | Valkyrie [problem14](https://hapi.5334601.xyz/sessions/1789a2e0-c887-4c18-bdcd-b5abb2737871) | Six Problem14 NUMERIC6/LEQ3/GT3 cells; fix actual CWD and exact selector comparison, then root admission |
+| [#256](https://github.com/swear01/cpachecker/issues/256) | #103 | Cthulhu [reference qualification](https://hapi.5334601.xyz/sessions/f2b986fd-15d0-453d-bc5f-0b502f579aa0) | Prepare four exact reference-only import/first-lookup observations after PR255; no repeat of twelve cells |
 
-Both are Codex Luna / medium / YOLO, Fast OFF requested; applied model/effort/permission are verified in the spawn responses, canonical service_tier is unset (per-session tier is not exposed). Cthulhu and Valkyrie preflights show ordinary load and no existing CPA workload. Root owns integration, source acceptance, exact experiment admission and session cleanup. No new provider draw or CPA benchmark has launched in this follow-up; focused offline work/new isolated builds proceed autonomously.
+Both are fresh Codex Luna/medium/YOLO sessions; Fast OFF requested, canonical service tier unset, per-session tier unexposed. Ten prospective cells total, zero launched and zero new provider draws as of this snapshot. Root owns one prospective admission for each exact packet and ordinary terminal outcomes continue without per-cell user checkpoints. The two issues are independent.
 
-#253 answers the unresolved #103 acceptance question using the four exact #243 maps and retained outputs. Any minimal instrumentation must close a specific import/initial-precision evidence gap; no repeated 12-cell run. Parent #103's outdated rule was corrected: imported predicates plus timeout do not by themselves establish a backend ceiling.
+#254 narrow build is complete at source `7a3df8843a1db50099c650d2adfb2c51c0069bf4`, runtime `068146e31cf42976d7247c9642271d56a7f702237c31d7ba3184021512ad2158`; Error Prone/-Werror retained with only the deliberate IdentityHashMapUsage exception. Packet `330843cf…` was returned for concrete launcher/checker fixes; NOT_ADMITTED. Root's preserved baseline comparison found 0/12 selector matches caused by an extra space, and the launcher recorded an expected CWD without changing actual CWD. Real production-schema fixtures are required before launch. Source/runtime need no rebuild.
 
-#254 prepares six fixed Problem14 cells (NUMERIC6, LEQ3, GT3 × two repeats), balanced sequence order, using the exact saved response and post-validation selectors. Merged PR250 supplies first matching consumer identity/disposition evidence. One new common runtime is built from 7a3df8843a1db50099c650d2adfb2c51c0069bf4; runtime208/224/241 and old artifacts remain immutable. Root reviews the executable packet and admits exact bytes once; ordinary outcomes then continue without per-cell user checkpoints. No new token06 run or population-gain claim. #197/#215 native holds remain unchanged.
+Historical hard218 remains Stock 16 correct/11 wrong/191 unresolved versus Augmented 18/11/189. No new full218 evaluation of the latest merged stack. Problem14 numeric6 solved twice while either three-predicate polarity subset timed out twice; token06 Stock and replay-with-injection-suppressed each solved twice in the later matched setting. #243 yielded ten timeouts/two recorded OOM; reference seeding remains unknown. The eleven wrong labels and #197/#215 native holds remain unchanged.
 
-Historical conclusions remain: #243 twelve cells yielded10 timeout/2 recorded OOM, with actual reference seeding unknown; #245 Stock and injection-suppressed token06 each solved twice in the new setting. #139/#105 now prioritize Problem14's six-vs-three mechanism. #54/#56's eleven current wrong labels remain unresolved. The older dated snapshots below are historical, not current worker status.
+Known scoped inventory:92 sessions (90 archived,2 active), not a whole-Hub census. GitHub:42 open issues,0 open PRs. Verified durable lookup-versus-solver-use lesson saved in existing memory, Git synchronized at `da033f0ddcc7ecea0692db91bda2d1d5bd26a747`; QMD text refresh and AtomicBoolean lexical query passed, no vector rebuild.
 
-Current known inventory:91 sessions (89 archived,2 active), scoped to root-owned/previously cited records rather than all Hub sessions. GitHub:42 open CPAchecker issues,0 open CPAchecker PRs. No new durable memory lesson was produced by dispatch; existing verified memory was consulted, so no QMD rewrite/refresh was needed. Exact selectors/preflight/parent updates: reports/next-mechanism-batch-20260911/.
-
-Snapshot UTC: 2026-09-10T16:53:02.780366+00:00.
+Snapshot UTC: 2026-09-10T17:47:29.214897+00:00.
 
 Snapshot: 2026-09-08. This page is the Wiki-side identity record for the
 current exploratory cohort and its stopped partial checkpoint. The manifests and experiment outputs live in the
