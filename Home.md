@@ -1,13 +1,13 @@
 # VGuide Research Wiki
 
-## Current follow-up — 2026-09-11
+## Current follow-up — 2026-09-12
 
 [#253](https://github.com/swear01/cpachecker/issues/253) is complete through merged [PR #255](https://github.com/swear01/cpachecker/pull/255), merge `b3ce8d90cb0513b65a3ab0bffe5febeba124168a`. Existing FINEST initial-precision placement and one bounded plain-map lookup/handoff observation are available. Build/checkstyle and 22 focused tests passed. Its worker was archived and clean source worktree removed. This does not qualify historical reference runs or close parent #103.
 
 | Tracked issue | Parents | Host/session | Current result or next work |
 |---|---|---|---|
 | [#254](https://github.com/swear01/cpachecker/issues/254) | #139/#105 | Valkyrie; completed session archived | CLOSED: six cells terminal and accepted; NUMERIC6 TRUE twice, LEQ3/GT3 timeout twice each; all24 selected first-use events passed |
-| [#256](https://github.com/swear01/cpachecker/issues/256) | #103 | Cthulhu [reference qualification](https://hapi.5334601.xyz/sessions/f2b986fd-15d0-453d-bc5f-0b502f579aa0) | Four reference-only import/first-lookup cells prepared and accepted at27dcd554; NOT_ADMITTED, zero launched |
+| [#256](https://github.com/swear01/cpachecker/issues/256) | #103 | Cthulhu; preparation session archived | Four reference-only import/first-lookup cells prepared; NOT_ADMITTED, zero launched, packet/runtime preserved |
 
 #254 ran exactly once in attached foreground session56077, launcher3512406, with balanced sequences R1 NUMERIC6->LEQ3->GT3 and R2 GT3->LEQ3->NUMERIC6, max two CPA. All six first attempts reached terminal evidence; no exceptions, sequence stops, retries, or new provider HTTP events. GT3 raw verdicts remain blank and scored CPU/wall remain null. The installed HAPI CLI lacked job support; the worker retained foreground ownership through completion. Its final memory/process/worktree check passed; root archived the session and retained the clean frozen runtime and raw evidence. [Root closeout](https://github.com/swear01/cpachecker/issues/254#issuecomment-5631165711).
 
@@ -15,13 +15,13 @@ Accepted #254 identities remain packet `aa1419f70d743a7e471541063fecd2ab2b8dde57
 
 All24 selected bindings reached first matching `passed` at abstraction4/N1956, candidateCount8 versus5, with no missing/unobserved key. This is computeAbstraction entry before prover construction/push, not proof of successful solver consumption or causal usefulness. Initial preselection interpolant/block/abstraction/precision-before fields match textually; local-after differs by selection. Later rows retain structural evidence, with only R1-LEQ row3 absent; same node sequences or different serialized hashes are not solver equivalence. Both GT3 shutdown stacks are inside MathSAT allSat/Boolean abstraction; LEQ3 has observed max abstraction timers558.142/553.507 seconds. This narrows the next investigation to the costly downstream abstraction call, its exact input/ordered predicates and output or incomplete status. #139/#105 remain open; no solver cause or formal timing gain is claimed.
 
-#256 remains accepted preparation only. Packet `27dcd554523864789a0e3d26f87f4c9a61a7f42fd9c4906346419bbebfc14ebf`, runtime `3ec3f0fb6bb1d8fa88f362f539319d2d0fb5a5ac7b694448cbee7483f5c79fc1`. Clean narrow build retained Error Prone/-Werror with only IdentityHashMapUsage disabled. Actual batch/slot/helper/checker fixtures and root negatives passed. Both file FINEST and console INFO logs are retained. Only run-batch.py is the prospective entry point; no new import/lookup/solver-use outcome is claimed before execution. [Root acceptance](https://github.com/swear01/cpachecker/issues/256#issuecomment-5623443048).
+#256 remains preparation-only and is archived after a root read-only handoff. Packet `27dcd554523864789a0e3d26f87f4c9a61a7f42fd9c4906346419bbebfc14ebf`, runtime `3ec3f0fb6bb1d8fa88f362f539319d2d0fb5a5ac7b694448cbee7483f5c79fc1`. Clean narrow build retained Error Prone/-Werror with only IdentityHashMapUsage disabled. Actual batch/slot/helper/checker fixtures and root negatives passed. No run was admitted, so no import/lookup/solver-use outcome exists. Archive receipt: `reports/next-mechanism-batch-20260911/256-preparation-archive-receipt.json`; a new explicit admission is required before launch. [Root acceptance](https://github.com/swear01/cpachecker/issues/256#issuecomment-5623443048).
 
 Historical hard218 remains Stock16 correct/11 wrong/191 unresolved versus Augmented18/11/189; no latest-stack full218 rerun. Token06 Stock and suppressed replay each solved twice in the later matched setting. #243 yielded ten timeouts/two recorded OOM and reference seeding remains unknown. Eleven wrong labels and #197/#215 native holds remain unchanged.
 
-Scoped known inventory:92 sessions,91 archived/1 active (the held #256 worker), not a whole-Hub census. GitHub:41 open issues,0 open PRs. Both workers used Codex Luna/medium/YOLO, Fast OFF requested, service tier unexposed. Six of ten planned cells are complete; four remain unlaunched. Verified first-use-versus-solver-success lesson is synchronized in memory at `22c360b46ba70282a799a35b494f824a7190d782`; QMD refresh, newProverEnvironment query and post-QMD Git synchronization passed. No vector rebuild.
+Scoped known inventory:92 sessions,92 archived/0 active, not a whole-Hub census. GitHub:41 open issues,0 open PRs. Workers used Codex Luna/medium/YOLO, Fast OFF requested, service tier unexposed. Six of ten planned cells are complete; four #256 cells remain unlaunched. Verified first-use-versus-solver-success lesson is synchronized in memory at `22c360b46ba70282a799a35b494f824a7190d782`; QMD refresh, newProverEnvironment query and post-QMD Git synchronization passed. No vector rebuild.
 
-Snapshot UTC: 2026-09-11T07:46:49.408271+00:00.
+Snapshot UTC: 2026-09-12T09:49:00+00:00.
 
 This Wiki records VGuide research decisions and dated evidence. The current fork checkpoint and its main-branch integration are summarized first; the older upstream-based rewrite and dataset campaigns remain separate historical records.
 
