@@ -1,5 +1,21 @@
 # VGuide Research Wiki
 
+## Current research convergence — 2026-09-21
+
+The owner has narrowed the active goal to a fixed small end-to-end comparison
+under equal total budgets: current Stock, one-shot proposals, and refinement
+feedback. **Repeated net correct solves decide expansion or a pivot.**
+Only #182/#269 are the main track; #259/#103 provide bounded diagnosis when
+a selected failure needs it. Problem14 deep attribution and compiler/model
+expansion are not prerequisites. Existing correctness/native holds remain.
+
+[Operational goal and issue map](Research-Convergence) supersede older dated
+work queues below. Forty-two open issues have been consolidated into thirteen
+retained issues and twenty-nine explicit cancellations/supersessions, not
+twenty-nine fixes. No experiment or paid call is launched by this decision.
+The platform still has an unfinished usageLimited goal and rejected replacement;
+this Wiki/#182 goal does not falsely claim a platform reset or completed research.
+
 ## Fresh affine generation and useful consumer response — 2026-09-21
 
 [#151](https://github.com/swear01/cpachecker/issues/151) completed six fresh Muse

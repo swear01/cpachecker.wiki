@@ -1,5 +1,27 @@
 # Decision Records
 
+## DR-022 — Converge on one bounded end-to-end decision
+
+Owner decision on 2026-09-21: stop treating instrument coverage, accepted
+predicates, or another single-case explanation as the research endpoint.
+Use one frozen small development panel and common runtime to compare Stock,
+one-shot generation, and refinement feedback under equal aggregate model and
+verifier budgets. Preserve all outcomes and fix the expansion/pivot criteria
+before launch. Known positive controls do not count as newly solved failures.
+
+#182 owns coordination; #269 owns the experiment. #259/#103 offer only bounded
+representative diagnosis, not a requirement to construct an adequate oracle
+for every task before the batch can proceed. Deep #139 attribution, #170 compiler
+expansion, model portfolios and orthogonal full-cohort ablations are deferred
+or retired. No new provider budget is implied. Ordinary timeout is a retained
+outcome; common integrity/provider failures stop only their affected scope.
+
+Cancelled issues use NOT_PLANNED with successor/evidence links; a negative or
+unmeasured hypothesis is not relabeled successful. #54/#56 correctness and
+#197/#215 native holds remain unresolved. [Current goal](Research-Convergence)
+controls priorities over older research-direction records, including DR-010
+and DR-019; their historical technical evidence is preserved.
+
 ## DR-021 — Bounded native C candidates use the common validation and precision path
 
 Issue #267 follows #265 native qualification; PR #268 merged at `8c3c82255f739098b9baf9736635b0bb1c3059de`. Explicit `c:` marks source-C

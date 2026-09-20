@@ -1,4 +1,5 @@
 - [Home](Home)
+- [Current Research Goal](Research-Convergence)
 - [Architecture](Architecture)
 - [Soundness](Soundness-and-Trust-Boundary)
 - [Baseline Protocol](Baseline-Protocol)
