@@ -1,5 +1,27 @@
 # VGuide Research Wiki
 
+## Native C candidate integration — 2026-09-20
+
+[#267](https://github.com/swear01/cpachecker/issues/267) / [PR #268](https://github.com/swear01/cpachecker/pull/268)
+is merged at `8c3c82255f739098b9baf9736635b0bb1c3059de`, implementing the bounded production route following #265. The existing per-head
+candidate schema accepts `c:` expressions; CPAchecker's parser and configured
+path-formula manager own typing, SSA and memory encoding. Strict purity,
+active-declaration and same-occurrence context checks precede the shared
+validation and local precision path. Untagged SMT and source-prior remain on
+their existing contracts. See [DR-021](Decision-Records#dr-021--bounded-native-c-candidates-use-the-common-validation-and-precision-path)
+and [Predicate Lifecycle](Predicate-Lifecycle#explicit-native-c-candidates).
+
+87 distinct focused checks passed across the initial suite and the affected
+scope/error regression reruns. One exposed sorting consumer probe rejected
+the preserved mixed-SMT array string but accepted a manually written `c:`
+relation and inserted one real local precision binding. Its CFA prefix is
+constructed and not feasibility-qualified; this is representation evidence,
+not model-generation, solve, or downstream-causality evidence. The earlier
+worker helper-comparison probe is separately disclosed and excluded from this
+comparison. No subject-provider request or full benchmark was launched.
+Historical hard218 remains Stock16/Augmented18 correct with 11 wrong in each.
+Reports: `reports/issue267-native-production-20260920/`.
+
 ## Native encoding qualification — 2026-09-20
 
 [#265](https://github.com/swear01/cpachecker/issues/265) executes a bounded

@@ -23,3 +23,20 @@ into an invariant or an entailed assumption.
 The next context also excludes prior LLM predicates from its native-predicate field. Prior counterexamples remain in the bounded CE history; this separates behavioral memory from active predicate ownership.
 
 If native refinement later produces an abstraction predicate identical to an owned candidate, CPAchecker's predicate cache gives it the same abstraction object. Clean-v1 conservatively treats that object as owned until replacement. This can remove a performance aid but cannot validate an incorrect verdict; the limitation is tracked for provenance-aware precision representation work.
+
+## Explicit native C candidates
+
+For C CFA analyses, trace-context primary/repair candidates may use `c: a[x] <= a[x+1]` in the
+existing predicate string. The parser accepts only the bounded pure-expression
+contract; it rejects calls, writes, preprocessing and conditional control flow.
+The actual CFA head declarations and last aligned path context bind names,
+widths, signedness, SSA and memory. Unknown or ambiguous declarations and new
+SSA/pointer-target state are rejected with native-path diagnostics. Untagged
+SMT keeps the existing route; tagged failures do not fall back.
+
+The resulting formula enters the shared validation/precision pipeline. A
+successful native parse or insertion does not assert an invariant, add a
+program assumption, or establish solver usefulness. See DR-021 and issue #267
+for tests and the limited constructed-context consumer probe.
+
+The existing repair-trigger allowlist is unchanged: native_c_rejected and native_c_context_unavailable are observable but do not by themselves trigger a paid repair request. Repair prompts can express tagged C when an existing eligible rejection triggers repair. A future repair-policy change must distinguish fixable syntax/scope from unsupported context; no extra calls are implied by this integration. Source: VGuideRefinementBridge.repairFeedback.

@@ -1,5 +1,39 @@
 # Decision Records
 
+## DR-021 — Bounded native C candidates use the common validation and precision path
+
+Issue #267 follows #265 native qualification; PR #268 merged at `8c3c82255f739098b9baf9736635b0bb1c3059de`. Explicit `c:` marks source-C
+expressions within the existing per-head JSON string; it is not an invariant
+certificate or a new assumption. Primary/repair prompts advertise this route
+only with trace/block context. Source-prior keeps its existing SMT contract.
+No failed tagged expression falls back to another grammar.
+
+Reuse the configured C parser and path-formula manager. Reject raw AST
+side effects, function calls, preprocessing, extra statements and conditional
+control flow before conversion; require no hidden converter side assignments.
+The fragment loader uses an empty include provider. Bind identifiers to the
+named head's active declarations and actual parser declaration; reject absent
+metadata, foreign/expired variables, ambiguous same-name locals and newly
+introduced SSA/pointer-target state. Scope snapshots do not prove nearest
+lexical shadowing order. Use the same last aligned trace occurrence as the
+block formula, without falling back to an earlier occurrence if it is missing.
+
+Common classification, repair retention and local precision injection remain
+shared with untagged SMT. New native heap symbols come from the program encoder,
+never from invented model aliases. Validation and precision insertion alone
+are not entailment, solver usefulness or benchmark improvement.
+
+Verification: initial 84 focused checks plus the final affected 31-test rerun after
+missing-metadata and unexpected-error fixes, 87 distinct tests overall; narrow Error Prone/-Werror
+build and checkstyle passed. A single root consumer probe of an exposed sorting
+source rejects the preserved mixed-SMT string and accepts/inserts a manual
+`c:` relation. Its constructed prefix is not feasibility-qualified, and no
+new model output or solve result is claimed. Earlier worker helper-comparison
+attempts are not substituted for this evidence. PR #268 and external report
+`reports/issue267-native-production-20260920/` retain the exact checks and limits.
+No new dependency, subject-provider request, reserved-set inspection or held
+native reproduction is required by this integration.
+
 ## DR-020 — Qualify native expression encoding before extending the custom grammar
 
 On 2026-09-20, the owner approved [#265](https://github.com/swear01/cpachecker/issues/265),
