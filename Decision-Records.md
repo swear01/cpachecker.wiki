@@ -1,5 +1,43 @@
 # Decision Records
 
+## DR-020 — Qualify native expression encoding before extending the custom grammar
+
+On 2026-09-20, the owner approved [#265](https://github.com/swear01/cpachecker/issues/265),
+a bounded native-reuse qualification under #259/#103. Prefer existing
+`CParser`/`CProgramScope`, `PathFormulaManager`/`ToFormulaVisitor`, and
+`FormulaManagerView.parse` over another C or SMT parser implementation.
+
+The current VGuide contract mixes SMT prefix syntax with source names and C
+array shorthand, resolves names and implicitly extends bit widths. Standard
+SMT parsing is therefore not a compatible one-line replacement. Native C
+encoding needs the actual head's declarations, SSA and pointer-target context.
+Acceptance requires actual formula/symbol/type/heap binding checks against
+the same CFA context; parser acceptance alone is insufficient.
+
+Do not inherit witness helpers' silent parse skipping or assignment-to-equality
+rewrites at the proposal boundary. Keep unproved candidates in predicate
+precision, never turn them into assumed invariants. If migration needs a new
+input contract, deliver executable qualification and the precise gap before
+changing production defaults; do not add an unused fallback or framework.
+
+The exposed sorting manual encoding intervention improved acceptance from
+10 to 11 bindings, but both executions timed out. This motivates encoding
+qualification, not a new solve or generalized-gain claim. No paid generation,
+reserved44 inspection, held native reproduction or full-cohort rerun is part
+of #265. Plan and receipts: `reports/issue265-native-reuse-20260920/` in the
+experiment checkout; source map: `reports/refinement-goal-20260920/translator-overview/NATIVE-REUSE.md`.
+
+Executed qualification: four focused tests pass real same-CFA encoding/SMT
+equivalence, heap/base and non-default SSA preservation, local shadowing,
+C signed/unsigned promotion and an 8-bit carrier. Native fragment parsing
+accepts an undeclared identifier with a null declaration; `x++` becomes an
+expression statement containing a temporary. The real sorting source probe
+also finds main::x through a different function scope's fallback. Therefore
+parse success or expression-statement kind cannot certify visibility/purity.
+Adopt the native encoder behind a future explicit contract and exact head
+PathFormula context; retain these boundary checks. This delivery adds focused
+qualification only, with no production adapter or new default.
+
 ## DR-001 — Frozen snapshot, not a fictional SV-COMP 2027 tag
 
 No official 2027 tag existed on 2026-07-22. Baseline v1 permanently pins the latest snapshots resolved on that date. It is the current paper baseline while remaining clearly described as a snapshot rather than an official competition result.

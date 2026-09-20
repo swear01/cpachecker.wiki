@@ -1,5 +1,20 @@
 # VGuide Research Wiki
 
+## Native encoding qualification — 2026-09-20
+
+[#265](https://github.com/swear01/cpachecker/issues/265) executes a bounded
+qualification of CPAchecker's existing C/SMT parsing and encoding paths before
+replacing VGuide's custom translator. The owner approved plan, issue and
+execution; [DR-020](Decision-Records#dr-020--qualify-native-expression-encoding-before-extending-the-custom-grammar)
+records the input-contract and program-binding acceptance boundary.
+Four focused native-encoding tests passed; the real-source parser probe exposed
+scope fallback and permissive fragment parsing. These qualify reuse boundaries,
+not a production replacement or a benchmark improvement. Historical hard218
+remains Stock16 versus Augmented18 correct; the recent sorting encoding pair
+accepted one additional binding but both runs timed out. #259/#103 remain open.
+Detailed plan and execution receipts live in `reports/issue265-native-reuse-20260920/`.
+The dated snapshots below remain historical, not the current session inventory.
+
 ## Current follow-up — 2026-09-12
 
 [#253](https://github.com/swear01/cpachecker/issues/253) is complete through merged [PR #255](https://github.com/swear01/cpachecker/pull/255), merge `b3ce8d90cb0513b65a3ab0bffe5febeba124168a`. Existing FINEST initial-precision placement and one bounded plain-map lookup/handoff observation are available. Build/checkstyle and 22 focused tests passed. Its worker was archived and clean source worktree removed. This does not qualify historical reference runs or close parent #103.
