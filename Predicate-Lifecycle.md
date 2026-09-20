@@ -40,3 +40,14 @@ program assumption, or establish solver usefulness. See DR-021 and issue #267
 for tests and the limited constructed-context consumer probe.
 
 The existing repair-trigger allowlist is unchanged: native_c_rejected and native_c_context_unavailable are observable but do not by themselves trigger a paid repair request. Repair prompts can express tagged C when an existing eligible rejection triggers repair. A future repair-policy change must distinguish fixable syntax/scope from unsupported context; no extra calls are implied by this integration. Source: VGuideRefinementBridge.repairFeedback.
+
+Actual production follow-up (2026-09-21, #259/#103): on one exposed sorting case,
+the native adjacent relation is validated/injected at the real first-spurious
+N45 context and observed in11 bounded downstream definitionPush/AllSAT/return
+calls. Same-runtime baseline10 bindings and treatment11 bindings both time
+out; no solve or model-discovery claim. Initial recorded context fields match.
+The diagnostic budget exhausts, so later absence is unobserved. Native memory
+encoding alone neither proves C access bounds nor supplies the missing global
+array/cross-loop obligation. PRECISION_ONLY remains a partitioning formula,
+not an assumed invariant. Raw results and the report-only checker correction
+are preserved in `reports/issue259-native-refinement-20260921/`.

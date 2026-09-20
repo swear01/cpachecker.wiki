@@ -1,5 +1,27 @@
 # VGuide Research Wiki
 
+## Native C in actual refinement — 2026-09-21
+
+Under #259/#103, one common-runtime sorting pair is terminal: baseline10
+validated/injected bindings versus11 with one manually added native C adjacent
+relation. Both remain UNKNOWN at600CPU seconds,93 refinements, zero provider
+calls/repairs. The added N45 relation participates in11 captured downstream
+calls with definition push, AllSAT entry and return;10 have callbacks. Bounded
+diagnostic exhaustion is explicit. This qualifies the production consumer
+boundary beyond the earlier constructed-prefix probe, not a new solve or fresh
+model discovery. A pointwise relation is not an adequate quantified/global
+sorting oracle; arbitrary PRECISION_ONLY formulas need not be invariants.
+
+The inherited post-run checker missed a descriptive receipt path field. Its
+failure is preserved; a read-only adapter rehashes all runtime/JDK bytes and
+reconciles unchanged records/context/caches. Exactly one expected cache-miss
+setup and two outcome executions; no rerun. Report:
+`reports/issue259-native-refinement-20260921/FINAL-REPORT.md`.
+Historical hard218 remains16 versus18 correct/11 wrong each. #259/#103 remain
+open for reference adequacy and generalization. The platform goal still reports
+usageLimited; this turn's completed authorized work does not reset that state.
+Prior dated sections are historical snapshots.
+
 ## Native C candidate integration — 2026-09-20
 
 [#267](https://github.com/swear01/cpachecker/issues/267) / [PR #268](https://github.com/swear01/cpachecker/pull/268)
