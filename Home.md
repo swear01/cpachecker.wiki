@@ -1,5 +1,25 @@
 # VGuide Research Wiki
 
+## Fresh affine generation and useful consumer response — 2026-09-21
+
+[#151](https://github.com/swear01/cpachecker/issues/151) completed six fresh Muse
+responses on the exposed `cggmp2005_variant` case. Actual production context
+contains `lo/mid/hi`; control and answer-free affine cue each solve 3/3 through
+one unchanged native C runtime (`8c3c822`). Both first-draw full repeats solve;
+removing all equivalent `hi = lo + 2*mid` candidates makes both time out at
+300 CPU seconds despite the remaining candidates being accepted/injected.
+Empty-response control times out; affine+bound reference solves. Six external
+HTTP calls, 12,697 observed tokens; twelve outcome runs have zero provider calls.
+
+This is evidence that this model can supply a useful coupled-variable relation
+on one case. It does not establish cue superiority, general model capacity,
+matched-count necessity, or additional hard218 solves. The old interrupted
+DeepSeek cohort is retained separately. Source/model/runtime/prompt changes
+prevent attributing recovery to a single fix. Historical hard218 stays
+Stock 16 versus Augmented 18 correct, with 11 wrong each.
+Report: `reports/issue151-fresh-generation-20260921/FINAL-REPORT.md`.
+#151 remains open for a discriminating prespecified multi-case comparison.
+
 ## Native C in actual refinement — 2026-09-21
 
 Under #259/#103, one common-runtime sorting pair is terminal: baseline10

@@ -51,3 +51,14 @@ encoding alone neither proves C access bounds nor supplies the missing global
 array/cross-loop obligation. PRECISION_ONLY remains a partitioning formula,
 not an assumed invariant. Raw results and the report-only checker correction
 are preserved in `reports/issue259-native-refinement-20260921/`.
+
+A separate fresh-generation positive case (#151, 2026-09-21) supplies the actual
+native `c:` relation `hi = lo + 2*mid` from six complete Muse responses on exposed
+`cggmp2005_variant`. All whole responses validate/inject and solve; unchanged
+first-draw repeats solve and affine-family removals time out while remaining
+candidates still inject. Empty control also times out, affine+bound reference
+solves. This is one generated relation with useful consumer outcomes, contrasting
+with the sorting negative above. It neither promotes PRECISION_ONLY to an
+assumption nor establishes cue superiority/generalized gain. Exact response
+mapping, derivative-cache removal, and count-confound boundaries are in
+`reports/issue151-fresh-generation-20260921/FINAL-REPORT.md`.
