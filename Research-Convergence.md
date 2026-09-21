@@ -1,5 +1,30 @@
 # 研究收斂目標 — 2026-09-21
 
+## Necessary conversion repairs complete — #273
+
+[Issue #273](https://github.com/swear01/cpachecker/issues/273) is implemented in
+[PR274](https://github.com/swear01/cpachecker/pull/274),
+[PR275](https://github.com/swear01/cpachecker/pull/275),
+[PR276](https://github.com/swear01/cpachecker/pull/276) and
+[PR277](https://github.com/swear01/cpachecker/pull/277), all merged. These repair
+predicate identity/success accounting, supported legacy SMT semantics,
+head-specific symbol/array context, and JSON/empty-response handling while
+keeping JSON + `c:`. Combined qualification: 110 focused tests, qualified build
+and Checkstyle; all 167 full responses retain the same 1,687 parsed candidates
+and rejection metadata, including one now correctly classified empty response.
+
+Processing work is reduced: native-only validation skips unused legacy block
+serialization/template extraction, all-failed injection skips precision scans,
+and a fixed 1,000-binding dump probe reduces formula equality calls from
+500,500 to 1,000 (plus 2,000 hash calls), preserving all flags. These are work
+counts, **not measured verifier speedup or new solves**. No new verifier/model
+runs; #269 stopped slots, #197/#215 holds and Reserved44 remain unchanged.
+45 missing-state cases and quantified/global-array representation retain their
+explicit evidence limits under #259/#103. The #271 audit and selected repair
+checklist are complete; broader repeatable solve gain remains unresolved.
+Report/checker: `reports/essential-conversion-fixes-20260921/REPORT.md`, `check.py`.
+
+
 使用者已明確接受收斂。這份目標由 #182 管理，Wiki 為研究決策 source of truth。
 最初平台 goal 的 usageLimited 狀態保留為歷史；後續獨立接手 thread 已成功建立 Goal。
 固定 pilot／後續資格工作的完成不等於整體 repeatable-gain 研究目標完成。
@@ -16,7 +41,8 @@ UNKNOWN/timeout twice at 600 CPU seconds. **Conversion recovered; no new solve.*
 
 All 6 separately registered slots completed; no new model calls, no modified
 #269 slots, no change to #197/#215 holds or Reserved44. The bounded patch/review/
-merge/comparison Goal is complete; #271 stays open for the other audited defects.
+merge/comparison Goal completed at that checkpoint; the remaining selected defects
+are now repaired by #273 above.
 The broader repeatable-gain question remains unresolved. Stop this comparison;
 no extra draws or expanded run is authorized by the result. Report and runnable
 checker: `reports/issue271-native-shadowing-20260921/REPORT.md` and `check.py`.

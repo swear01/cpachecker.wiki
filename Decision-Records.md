@@ -1,5 +1,25 @@
 # Decision Records
 
+## DR-024 — Repair proven conversion defects and distinguish work from solve gain
+
+The retained-output audit's confirmed injection, legacy SMT/context and JSON
+faults are corrected by PR274–277 under #273. Keep the existing JSON + `c:`
+contract and native safety guards; do not build a general resolver/quantifier
+system or weaken missing-state checks. Qualification includes original-failing
+regressions, 110 combined tests and unchanged parser results for all 167 saved
+responses. Distinct formula identity and actual successful bindings are the
+basis for injection/dump/ownership accounting.
+
+Native-only batches no longer extract unused legacy array templates. The fixed
+1,000-binding flag-marking probe needs 1,000 formula equality checks instead of
+500,500, with 2,000 hash calls; all-failed batches avoid reached-precision scans.
+These deterministic work reductions justify the small changes, but do not
+establish verifier timing or solve improvement. Existing missing-state and
+global-array representation limits remain with #259/#103. No new provider or
+benchmark run, no reopening of #269 or the native holds. Evidence:
+`reports/essential-conversion-fixes-20260921/REPORT.md` and `check.py`.
+
+
 ## DR-023 — Preserve lexical declaration identity before changing the format
 
 The full retained-output audit in [#271](https://github.com/swear01/cpachecker/issues/271)
