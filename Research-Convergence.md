@@ -8,8 +8,13 @@
 
 原 12-task × 3-arm × 2-repeat packet 已全數核帳：**62 terminal-qualified、10 preserved
 interrupted、0 unlaunched**。observed HTTP starts 為 **167/192**；147 observed terminal
-usage responses 加 1 unknown，observed-only tokens 為 2,043,416 prompt／80,207 completion。
-中斷／失敗 request 的未知用量不當成零；10 個中斷 slots 沒有重跑。
+usage responses 加 1 unknown 是原 collector 的 terminal-slot subtotal。
+接手後逐筆恢復中斷 slots 的 19 個已完成回答（18 有 usage、1 unknown）：全 packet
+**167 HTTP starts 皆有 terminal events，165 observed usage 加 2 unknown**，observed-only
+tokens 為 **2,224,506 prompt／90,313 completion／2,314,819 total**。
+unknown 是 t06-r2-one_shot call 4 與 t10-r2-feedback call 2；不能當成零。
+原先 2,123,623 tokens 只涵蓋 terminal slots。成本恢復不補造 solver 終局；10 個
+中斷 slots 沒有重跑，費用／calls 上限也未增加。
 
 完整 task groups 為 8（2 個 controls、6 個 development failures），不完整為 4
 （t03/t06/t09/t12）。沒有相對 Stock 與 matched one-shot 的重複跨題族 Feedback gain，
@@ -40,7 +45,8 @@ Mathsat5 visitor 將 bound k 呈現為 free name `'k`，重建該名字時拋出
 
 可重跑 evidence checks 與保存的 maps／stack／runtime hashes：
 `cpachecker-experiments/reports/issue269-feedback-diagnosis-20260921/`，
-其中 `reference-import/RESULT.md`、`reference-import/check_results.py` 是 consumer
+其中 `reconcile_cost.py`／`cost-reconciliation.json` 保存全 72-slot 成本對帳；
+`reference-import/RESULT.md`、`reference-import/check_results.py` 是 consumer
 資格結果。這個特定表示限制不證明所有 finite predicate basis、其他方法或模型都失敗。
 
 ## 原本固定 pilot 的問題與預先規則（保留）
