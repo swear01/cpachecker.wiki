@@ -1,5 +1,40 @@
 # Decision Records
 
+## DR-023 — Preserve lexical declaration identity before changing the format
+
+The full retained-output audit in [#271](https://github.com/swear01/cpachecker/issues/271)
+found a real native-C scope gap: 24 rejected bindings at `zero_sum4` N29 despite
+a visible inner variable. Function-wide lookup resolved bare `i` to the outer
+declaration; the original-name ambiguity guard also rejected the generated
+`i__1` alias. [PR #272](https://github.com/swear01/cpachecker/pull/272), merged as
+`c8b7975552468c556ef264ff081f3c8631cf2bb7`, preserves the frontend's persistent
+lexical name-to-declaration maps at each node and uses strict scope lookup.
+Refresh reused successor nodes when leaving a block. Source names take priority
+over generated aliases; expired/foreign names, missing metadata and changes to
+SSA/pointer-target state remain rejected. This supersedes DR-021's conservative
+rejection of valid same-name locals. The JSON plus `c:` contract stays unchanged.
+
+Conversion and utility are separate obligations. Qualify declaration identity
+with real CFA, then replay complete unchanged responses and verify actual local
+precision before comparing full verdicts. Do not equate accepted counts or fewer
+refinements with a solve gain. The original 167-response audit also read back
+1,411/1,411 accepted predicates in actual precision; latent legacy SMT,
+injection-accounting and JSON issues are tracked separately from this fix.
+
+Existing array abstraction returned UNCHANGED on the original t05, while its
+successful simple controls lost native scope metadata. The pinned quantified
+MathSAT5/JavaSMT importer remains unqualified. These facts do not justify a new
+resolver, IR or quantifier system. #269 remains stopped; #197/#215 holds and
+Reserved44 are unchanged. Further experiments require a distinct concrete
+representation/consumer hypothesis, rather than more draws on this one case.
+
+The registered six-run comparison is complete: Stock/original/fixed each time
+out twice at 600 CPU seconds; original/fixed injection is 34/36 in both repeats.
+Native readback confirms 140/140 actual members and the recovered inner symbol.
+There is no new solve. This closes the bounded implementation/comparison Goal,
+not the broader research goal or the remaining #271 defect list. Zero new
+provider calls; report `reports/issue271-native-shadowing-20260921/REPORT.md`.
+
 ## DR-022 — Converge on one bounded end-to-end decision
 
 Owner decision on 2026-09-21: stop treating instrument coverage, accepted

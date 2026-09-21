@@ -1,6 +1,24 @@
 # VGuide Research Wiki
 
-## Current research convergence — 2026-09-21
+## Native scope repair and fixed-response result — 2026-09-21
+
+[PR #272](https://github.com/swear01/cpachecker/pull/272) merged the real lexical
+shadowing gap identified by [#271](https://github.com/swear01/cpachecker/issues/271).
+With the same four original complete responses, zero_sum4's original/fixed
+consumer inject 34/36 predicates in both repeats. All 140 accepted bindings are
+members of actual post-injection precision; the two recovered formulas use
+inner `main::i__1`. Stock, original consumer and fixed consumer each remain
+UNKNOWN/timeout twice at 600 CPU seconds. **Conversion recovered; no new solve.**
+
+All 6 separately registered slots completed; no new model calls, no modified
+#269 slots, no change to #197/#215 holds or Reserved44. The bounded patch/review/
+merge/comparison Goal is complete; #271 stays open for the other audited defects.
+The broader repeatable-gain question remains unresolved. Stop this comparison;
+no extra draws or expanded run is authorized by the result. Report and runnable
+checker: `reports/issue271-native-shadowing-20260921/REPORT.md` and `check.py`.
+Timing is descriptive only. [Representation decision](Decision-Records#dr-023--preserve-lexical-declaration-identity-before-changing-the-format).
+
+## Research convergence decision — 2026-09-21
 
 The owner has narrowed the active goal to a fixed small end-to-end comparison
 under equal total budgets: current Stock, one-shot proposals, and refinement
@@ -40,7 +58,7 @@ Report: `reports/issue151-fresh-generation-20260921/FINAL-REPORT.md`.
 
 Under #259/#103, one common-runtime sorting pair is terminal: baseline10
 validated/injected bindings versus11 with one manually added native C adjacent
-relation. Both remain UNKNOWN at600CPU seconds,93 refinements, zero provider
+relation. Both remain UNKNOWN at 600 CPU seconds,93 refinements, zero provider
 calls/repairs. The added N45 relation participates in11 captured downstream
 calls with definition push, AllSAT entry and return;10 have callbacks. Bounded
 diagnostic exhaustion is explicit. This qualifies the production consumer

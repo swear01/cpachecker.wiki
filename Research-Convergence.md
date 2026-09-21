@@ -4,6 +4,24 @@
 最初平台 goal 的 usageLimited 狀態保留為歷史；後續獨立接手 thread 已成功建立 Goal。
 固定 pilot／後續資格工作的完成不等於整體 repeatable-gain 研究目標完成。
 
+## Native scope repair and fixed-response result — 2026-09-21
+
+[PR #272](https://github.com/swear01/cpachecker/pull/272) merged the real lexical
+shadowing gap identified by [#271](https://github.com/swear01/cpachecker/issues/271).
+With the same four original complete responses, zero_sum4's original/fixed
+consumer inject 34/36 predicates in both repeats. All 140 accepted bindings are
+members of actual post-injection precision; the two recovered formulas use
+inner `main::i__1`. Stock, original consumer and fixed consumer each remain
+UNKNOWN/timeout twice at 600 CPU seconds. **Conversion recovered; no new solve.**
+
+All 6 separately registered slots completed; no new model calls, no modified
+#269 slots, no change to #197/#215 holds or Reserved44. The bounded patch/review/
+merge/comparison Goal is complete; #271 stays open for the other audited defects.
+The broader repeatable-gain question remains unresolved. Stop this comparison;
+no extra draws or expanded run is authorized by the result. Report and runnable
+checker: `reports/issue271-native-shadowing-20260921/REPORT.md` and `check.py`.
+Timing is descriptive only. [Representation decision](Decision-Records#dr-023--preserve-lexical-declaration-identity-before-changing-the-format).
+
 ## 已交付決策：#269 STOP；量化 reference route STOP（2026-09-21）
 
 原 12-task × 3-arm × 2-repeat packet 已全數核帳：**62 terminal-qualified、10 preserved
