@@ -1,9 +1,49 @@
 # 研究收斂目標 — 2026-09-21
 
 使用者已明確接受收斂。這份目標由 #182 管理，Wiki 為研究決策 source of truth。
-平台原 goal 仍為 usageLimited；create_goal 拒絕覆寫未完成 goal。原研究目標沒有被假標完成，這份是其當前執行範圍，不宣稱平台自動續跑已恢復。
+最初平台 goal 的 usageLimited 狀態保留為歷史；後續獨立接手 thread 已成功建立 Goal。
+固定 pilot／後續資格工作的完成不等於整體 repeatable-gain 研究目標完成。
 
-## 本輪要交付的決策
+## 已交付決策：#269 STOP；量化 reference route STOP（2026-09-21）
+
+原 12-task × 3-arm × 2-repeat packet 已全數核帳：**62 terminal-qualified、10 preserved
+interrupted、0 unlaunched**。observed HTTP starts 為 **167/192**；147 observed terminal
+usage responses 加 1 unknown，observed-only tokens 為 2,043,416 prompt／80,207 completion。
+中斷／失敗 request 的未知用量不當成零；10 個中斷 slots 沒有重跑。
+
+完整 task groups 為 8（2 個 controls、6 個 development failures），不完整為 4
+（t03/t06/t09/t12）。沒有相對 Stock 與 matched one-shot 的重複跨題族 Feedback gain，
+沒有新 unexplained official wrong；這是 incomplete/limited STOP，不能冒充完整負結果。
+[原固定 pilot 最終證據](https://github.com/swear01/cpachecker/issues/269#issuecomment-5755692030)。
+
+按 #259/#103 的支援範圍，接手後只重查兩個代表性失敗。Sorting Feedback 兩次均從
+refinement 2 取得 N32/i 並注入 native array predicate，仍 timeout；t05 首輪被 state
+guard 拒絕的 array predicates 在兩次 Feedback 後輪均成功注入，仍 timeout。
+舊「完全沒取得後輪 context／array injection」解釋不足；沒有藉此新增 draws。
+
+t05 `array_init_pair_symmetr2` 的三段 source-level prefix reference 已寫出：初始化
+`-100000 < b[k] < a[k] < 100000`，差值 prefix 與正值界限，再把全陣列正值傳到 assertion
+loop。一般來源歸納與 120 個有限範例分開記錄，不把例子當完整 solver 證明。
+
+既有 initial-predicate importer 的有限資格檢查已完成：scalar control 在真實 CFA
+N29/N53/N59 各匯入 3 predicates 並 SAT；量化 reference 在 `makePredicate` 所需的
+`uninstantiate` 階段失敗。獨立 stage 檢查確認 raw SMT parse 成功，但固定 JavaSMT
+Mathsat5 visitor 將 bound k 呈現為 free name `'k`，重建該名字時拋出
+`Symbols can't start with the "'" character`；quantifier manager 同時明確不支援。
+兩個 bounded standalone JVM、1 次 scalar SAT query，0 CEGAR／provider／付費請求。
+不是 #197/#215 的 held reproduction，也沒有修改 runtime／source／原始輸出。
+
+**決策：停止此量化匯入 route，不啟動長 reference/control pair，不刪 state guard、
+不改 bound-variable 語意、不自動換 solver／建立 quantifier framework。**
+下一個研究執行必須先提出具體、不同且可表示的 reference/consumer 假說與有限 protocol。
+目前無新 benchmark 或 paid run 准入；#182 的可重複新增正確解題問題仍未解。
+
+可重跑 evidence checks 與保存的 maps／stack／runtime hashes：
+`cpachecker-experiments/reports/issue269-feedback-diagnosis-20260921/`，
+其中 `reference-import/RESULT.md`、`reference-import/check_results.py` 是 consumer
+資格結果。這個特定表示限制不證明所有 finite predicate basis、其他方法或模型都失敗。
+
+## 原本固定 pilot 的問題與預先規則（保留）
 
 在固定題組、同一 runtime、相同總模型呼叫/completion 上限與驗證資源下，分輪 refinement 回饋是否比一次生成候選帶來可重複的淨新增正確解題？交付可重跑的正/負/無法判定結果，並據此決定擴大、轉向或停止。工具、候選接受率和單題診斷不是成功終點。
 
