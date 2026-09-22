@@ -1,5 +1,22 @@
 # 研究收斂目標 — 2026-09-21
 
+## 必要關係落地與解題對照 — #278（2026-09-22）
+
+大目標是：**讓 LLM 提出的解題必要關係經輸出格式與轉換層，成為驗證器實際使用的 predicates，並以解題對照驗證效果。** #271/#273 的修補與工作量下降只是子成果。
+
+[Issue #278](https://github.com/swear01/cpachecker/issues/278) 現已得到一個具體 reference 正例：[PR #279](https://github.com/swear01/cpachecker/pull/279) 修正現成 ArrayAbstraction 的 local bound 與多次 array writes，原始 `array_doub_access_init_const.c`（N=100000不改）可自動轉成保留兩次寫入的任意索引程式。使用既有 C 匯出／重新解析流程取得正確 scope，輸出格式維持 JSON＋`c:`。
+
+| 同一自動轉換程式、runtime、60CPU上限 | 兩次結果 | refinements |
+|---|---|---|
+| 共用三個範圍條件＋初始化前綴 | TRUE / TRUE | 1 / 1 |
+| 移除前綴、保留相同範圍條件 | UNKNOWN / UNKNOWN（timeout） | 86 / 86 |
+
+14/14候選公式確認存在實際 precision。最終修補通過7個針對性測試、qualified build與Checkstyle；小型原始陣列正確／錯誤控制為TRUE／FALSE。初版與最終版在此案例匯出的C完全相同，254個predicate consumer class bytes也相同。
+
+**關係來自預先選定的既有 slot06 LLM 回答，但 projected `c:` 是人工 reference 轉寫。** 這證明這項必要關係可以經現有表示與消費路徑改變解題結果；沒有證明 raw prose 自動轉換成功、新模型端到端成功、整體加速或population收益。直接把VGuide嵌在未重新解析的CFA仍缺scope；global／static bounds不在此次修補範圍。#182/#259/#103保留後續研究問題；#269停止格、#197/#215 holds、Reserved44均不變，0新外部模型呼叫。
+
+[可重現路徑](Reproduction#issue-278-array-reference-route)。完整報告與只讀檢查：`reports/predicate-representation-goal-20260922/REPORT.md`、`check.py`。PR279已合入（e76bd0dc），Swear Review對最新head通過，無其他配置的CI checks。**大Goal仍ACTIVE**：尚需LLM直接輸出、無人工轉寫的驗證。下一份3次生成packet已準備、0呼叫；每次最多4096completion tokens／1HTTP attempt，需新增模型呼叫授權，不挪用#269額度。
+
 ## Necessary conversion repairs complete — #273
 
 [Issue #273](https://github.com/swear01/cpachecker/issues/273) is implemented in

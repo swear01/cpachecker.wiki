@@ -1,5 +1,23 @@
 # Reproduction
 
+## Issue 278 array reference route
+
+The qualified route uses existing array abstraction, built-in C export, and normal C reparse before VGuide. It does not install a quantifier solver or bypass native scope/SSA guards. Original source and raw LLM response remain unchanged. Use the exact frozen runtime, source, spec, resource limit and replay metadata in `reports/predicate-representation-goal-20260922/`; `python3 check.py` is read-only and launches no experiment.
+
+1. Run the original source with `predicateAnalysis-arrayAbstraction.properties`, Linux32 and the reachability specification. The qualified export preparation used5CPU seconds and `cpa.arg.export=false`, and wrote `abstracted-arrays.c`; require `Array abstraction status: PRECISE`. Its UNKNOWN is an export-stage outcome, not the final solve. Turning off ARG visualization avoids a retained nested ARGStatistics NPE after interrupted analysis and does not disable C export or verification.
+2. Reparse the generated C under `predicateAnalysis-vguide.properties`. The captured first-spurious request exposes N24 and real `__array_index_a` / `__array_value_a` scope. Direct CFA nesting still lacks rebuilt AST scope and is not this route.
+3. Use the existing `loop-head-candidate-v1` JSON envelope. Both comparison arms share `c: N == 100000`, `c: (0 <= i) & (i <= N + 1)`, `c: (0 <= __array_index_a) & (__array_index_a < 2*N+2)` at that actual head. The treatment adds:
+
+```json
+{"predicate":"c: (!((0 <= __array_index_a) & (__array_index_a < 2*i))) | (__array_value_a == 0)","loop_head":"N24","role":"supporting"}
+```
+
+These pure scalar comparisons return0/1, so bitwise composition is valid here; this is not a general replacement for C short-circuit operators. The current pure-expression contract rejects `&&`, `||` and `?:`. Index-domain bookkeeping must survive projection. All candidates are PRECISION_ONLY features, not assumptions.
+
+The experiment's `auto-witness/setup/request-1.json` is the actual production request; `auto-witness-domain/outcome-plan.json` freezes exact candidate contents/cache hash/command/config/limits. It uses replay-only operation without API credentials, one round, one sample, compiler/repair/L3/usefulness gate disabled, and60CPU/90wall/2G per comparison. Both repeats confirm TRUE with the prefix and timeout without it. Fourteen native formula readbacks match actual local precision. The final prototype02 C export equals prototype01 byte for byte and the254 predicate consumer classes are identical, so later integer-promotion hardening does not substitute a different consumer result.
+
+This packet explicitly uses a **human projection of a saved LLM relation**, not fresh model generation or an automatic prose translator. Stage files with `witness-domain` are earlier manual scalar-source controls; do not pool them with `auto-witness-domain` or claim multiple benchmark solves. The existing #269 experiment is not reopened by these commands. For new runs, capture actual head/context and preregister their separate resource limits before executing.
+
 ## Workspace layout
 
 ```text
