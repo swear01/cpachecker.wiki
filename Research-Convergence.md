@@ -15,7 +15,7 @@
 
 **關係來自預先選定的既有 slot06 LLM 回答，但 projected `c:` 是人工 reference 轉寫。** 這證明這項必要關係可以經現有表示與消費路徑改變解題結果；沒有證明 raw prose 自動轉換成功、新模型端到端成功、整體加速或population收益。直接把VGuide嵌在未重新解析的CFA仍缺scope；global／static bounds不在此次修補範圍。#182/#259/#103保留後續研究問題；#269停止格、#197/#215 holds、Reserved44均不變，0新外部模型呼叫。
 
-[可重現路徑](Reproduction#issue-278-array-reference-route)。完整報告與只讀檢查：`reports/predicate-representation-goal-20260922/REPORT.md`、`check.py`。PR279已合入（e76bd0dc），Swear Review對最新head通過，無其他配置的CI checks。**大Goal仍ACTIVE**：尚需LLM直接輸出、無人工轉寫的驗證。下一份3次生成packet已準備、0呼叫；每次最多4096completion tokens／1HTTP attempt，需新增模型呼叫授權，不挪用#269額度。
+[可重現路徑](Reproduction#issue-278-array-reference-route)。完整報告與只讀檢查：`reports/predicate-representation-goal-20260922/REPORT.md`、`check.py`。PR279已合入（e76bd0dc），Swear Review對最新head通過，無其他配置的CI checks。**大Goal為BLOCKED（待新模型呼叫授權；未完成）**：尚需LLM直接輸出、無人工轉寫的驗證。下一份3次生成packet已準備、0呼叫；每次最多4096completion tokens／1HTTP attempt，需新增模型呼叫授權，不挪用#269額度。
 
 ## Necessary conversion repairs complete — #273
 
