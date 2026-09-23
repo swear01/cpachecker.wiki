@@ -1,5 +1,9 @@
 # VGuide Research Wiki
 
+## 表示／生成突破研究 — 2026-09-23
+
+[研究路線與局部檢查](Representation-Breakthrough)：優先探索「原程式證明分解＋性質導向的陣列關係表示＋完整方案搜尋」，並比較可驗證的程式簡化與 auxiliary backend。20 次 LLM 研究呼叫、5 個局部 SMT 檢查與有限反例檢查已保存；這是下一輪研究設計，沒有新 benchmark 解題。pair-symmetr2 的同索引關係與 sorting 的 guarded last-pass 是兩個具體切入點；跨題收益尚待驗證。
+
 2026-09-23：[持續 LLM 使用授權](Research-Convergence#持續-llm-使用授權--2026-09-23) 已更新。研究需要時直接呼叫 LLM，數十萬／百萬 tokens 不再逐批請示；舊 packet 的呼叫上限不構成後續全域額度。
 
 ## LLM 直接輸出已接通並取得解題對照 — #278（2026-09-23）
