@@ -1,5 +1,13 @@
 # Reproduction
 
+## Issue 278 fresh direct-generation qualification
+
+After explicit owner authorization on2026-09-23, the prepared3production requests were executed without changing system/user text. All3complete raw answers were replayed unchanged through the existing verifier; two solved and one timed out. The fixed first answer was then replayed twice in full versus twice with exactly its three loop-index/tracked-index relations removed, preserving the other seven candidates. FullTRUE twice versus removedtimeout twice is a single-case relation-group contrast, not proof of individual necessity or population benefit.
+
+Use `reports/predicate-representation-goal-20260922/next-generation/check_fresh.py` for a read-only audit. It authenticates the3HTTP starts, zero retries,6329total tokens, response/cache/consumer identities, exact removed candidate set, seven verdicts and62actual precision members. Runtime/source/config and exact commands are in the frozen plans; the four additional causal runs have a separate prospectiveCAUSAL-PLAN and no model calls. `FINAL-REPORT.md` maps each Goal requirement to retained evidence. No launch/retry follows from running the checker.
+
+The earlier manual-reference recipe below is preserved as a distinct checkpoint, not relabelled as model generation. The current route still needs automatic C export and normal reparse; direct nesting in an unreparsed CFA remains unqualified. JSON+c: stays unchanged, and no general prose/quantifier translator was added.
+
 ## Issue 278 array reference route
 
 The qualified route uses existing array abstraction, built-in C export, and normal C reparse before VGuide. It does not install a quantifier solver or bypass native scope/SSA guards. Original source and raw LLM response remain unchanged. Use the exact frozen runtime, source, spec, resource limit and replay metadata in `reports/predicate-representation-goal-20260922/`; `python3 check.py` is read-only and launches no experiment.

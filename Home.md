@@ -1,5 +1,15 @@
 # VGuide Research Wiki
 
+## LLM 直接輸出已接通並取得解題對照 — #278（2026-09-23）
+
+使用者授權後，3次新的Muse原始回答未經人工改寫，直接經既有JSON＋`c:`／native encoder進入驗證器：**TRUE、UNKNOWN、TRUE**。全部28個主執行候選皆接受並注入；UNKNOWN是60CPU timeout，沒有被略去。
+
+固定第一份回答做兩組重複對照：完整回答**TRUE兩次、各1refinement**；只移除3個迴圈索引／追蹤索引關係、其餘7個候選不改，則**timeout兩次、各54refinements**。七次執行共62/62公式確認為actual precision members，皆PRECISION_ONLY。這支持此關係組在固定回答／資源上限下有解題作用，不聲稱每條各自必要。
+
+原始array_doub_access_init_const.c（N=100000未改）經已合入[PR279](https://github.com/swear01/cpachecker/pull/279)自動array abstraction／C export／reparse，取得實際scope後使用同一輸出格式。沒有重寫resolver、建立量詞引擎或人工轉寫本輪回答。這完成本Goal要求的具體必要關係落地與解題對照；#182的跨題泛化／整體收益仍是後續研究，不能由單例推論。
+
+新呼叫恰3次、無重試；使用prompt4131＋completion2198＝6329tokens。另四次因果對照只有replay、無provider呼叫。所有原始回答、失敗、請求hash、usage與結果保留；#269停止格、#197/#215 holds、Reserved44不變。報告：`reports/predicate-representation-goal-20260922/next-generation/FINAL-REPORT.md`；只讀驗收：`next-generation/check_fresh.py`。本輪無新增產品碼；沿用PR279的7tests、qualified build/Checkstyle與Swear Review結果。
+
 ## 必要關係落地與解題對照 — #278（2026-09-22）
 
 大目標是：**讓 LLM 提出的解題必要關係經輸出格式與轉換層，成為驗證器實際使用的 predicates，並以解題對照驗證效果。** #271/#273 的修補與工作量下降只是子成果。
@@ -15,7 +25,7 @@
 
 **關係來自預先選定的既有 slot06 LLM 回答，但 projected `c:` 是人工 reference 轉寫。** 這證明這項必要關係可以經現有表示與消費路徑改變解題結果；沒有證明 raw prose 自動轉換成功、新模型端到端成功、整體加速或population收益。直接把VGuide嵌在未重新解析的CFA仍缺scope；global／static bounds不在此次修補範圍。#182/#259/#103保留後續研究問題；#269停止格、#197/#215 holds、Reserved44均不變，0新外部模型呼叫。
 
-[可重現路徑](Reproduction#issue-278-array-reference-route)。完整報告與只讀檢查：`reports/predicate-representation-goal-20260922/REPORT.md`、`check.py`。PR279已合入（e76bd0dc），Swear Review對最新head通過，無其他配置的CI checks。**大Goal為BLOCKED（待新模型呼叫授權；未完成）**：尚需LLM直接輸出、無人工轉寫的驗證。下一份3次生成packet已準備、0呼叫；每次最多4096completion tokens／1HTTP attempt，需新增模型呼叫授權，不挪用#269額度。
+[可重現路徑](Reproduction#issue-278-array-reference-route)。完整報告與只讀檢查：`reports/predicate-representation-goal-20260922/REPORT.md`、`check.py`。PR279已合入（e76bd0dc），Swear Review對最新head通過，無其他配置的CI checks。此為2026-09-22人工reference checkpoint；當時待授權的直接生成已於2026-09-23完成，見上方最新結果。
 
 ## Necessary conversion repairs complete — #273
 
