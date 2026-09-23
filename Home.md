@@ -1,5 +1,7 @@
 # VGuide Research Wiki
 
+2026-09-23：[持續 LLM 使用授權](Research-Convergence#持續-llm-使用授權--2026-09-23) 已更新。研究需要時直接呼叫 LLM，數十萬／百萬 tokens 不再逐批請示；舊 packet 的呼叫上限不構成後續全域額度。
+
 ## LLM 直接輸出已接通並取得解題對照 — #278（2026-09-23）
 
 使用者授權後，3次新的Muse原始回答未經人工改寫，直接經既有JSON＋`c:`／native encoder進入驗證器：**TRUE、UNKNOWN、TRUE**。全部28個主執行候選皆接受並注入；UNKNOWN是60CPU timeout，沒有被略去。

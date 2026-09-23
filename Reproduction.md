@@ -1,5 +1,7 @@
 # Reproduction
 
+新實驗適用 [持續 LLM 使用授權](Research-Convergence#持續-llm-使用授權--2026-09-23)；下列歷史 packet 的精確呼叫上限與唯讀重現指令維持原意，不是後續研究的付費批准關卡。
+
 ## Issue 278 fresh direct-generation qualification
 
 After explicit owner authorization on2026-09-23, the prepared3production requests were executed without changing system/user text. All3complete raw answers were replayed unchanged through the existing verifier; two solved and one timed out. The fixed first answer was then replayed twice in full versus twice with exactly its three loop-index/tracked-index relations removed, preserving the other seven candidates. FullTRUE twice versus removedtimeout twice is a single-case relation-group contrast, not proof of individual necessity or population benefit.
