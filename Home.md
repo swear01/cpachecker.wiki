@@ -1,5 +1,9 @@
 # VGuide Research Wiki
 
+## 優先路線 #281：pair-symmetr2 詳細計畫 — 2026-09-26
+
+[詳細研究計畫](Shared-Index-Plan) 先查 global-bound eligibility，再沿用現成索引對齊並測 Stock；只有仍有未解證明與合法注入位置，才進入 20 份 LLM 回答及必要關係對照。舊字面常數診斷已能消除三個迴圈，不能預設需要新增 shared-index 抽象；Stock 自解與 LLM 增量分開記錄。本次僅完成來源核對與計畫，尚無新 run。七條路線分別追蹤於 [#280 總覽](https://github.com/swear01/cpachecker/issues/280)。
+
 ## 表示／生成突破研究 — 2026-09-23
 
 [研究路線與局部檢查](Representation-Breakthrough)：優先探索「原程式證明分解＋性質導向的陣列關係表示＋完整方案搜尋」，並比較可驗證的程式簡化與 auxiliary backend。20 次 LLM 研究呼叫、5 個局部 SMT 檢查與有限反例檢查已保存；這是下一輪研究設計，沒有新 benchmark 解題。pair-symmetr2 的同索引關係與 sorting 的 guarded last-pass 是兩個具體切入點；跨題收益尚待驗證。
