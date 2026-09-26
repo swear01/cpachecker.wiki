@@ -1,5 +1,9 @@
 # 研究收斂目標 — 2026-09-21
 
+## 目前目標：三條路線追查原因並完成全集比較
+
+使用者已要求三路各設持續 goal，不能在第一輪或單題結案；詳見[完整集合研究驗收](Three-Route-Fullset)。#281、#282、#287 均已恢復執行，以 hard218 與完整相關題族量化 new/lost/wrong/unknown，分開 LLM 與表示／配置貢獻。
+
 ## 優先路線 #281：pair-symmetr2 詳細計畫 — 2026-09-26
 
 [詳細研究計畫](Shared-Index-Plan) 先查 global-bound eligibility，再沿用現成索引對齊並測 Stock；只有仍有未解證明與合法注入位置，才進入 20 份 LLM 回答及必要關係對照。舊字面常數診斷已能消除三個迴圈，不能預設需要新增 shared-index 抽象；Stock 自解與 LLM 增量分開記錄。後續已執行三條路線；[實測結果與歸因](Breakthrough-Execution)統一記錄新增verdict、輔助證明、錯誤控制與限制。七條路線分別追蹤於 [#280 總覽](https://github.com/swear01/cpachecker/issues/280)。

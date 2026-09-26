@@ -1,5 +1,7 @@
 # 三條表示／證明路線的實測結果
 
+這是第一輪實測紀錄，**不是三條路線的完成結論**。使用者已要求[持續研究與完整集合驗收](Three-Route-Fullset)，目前三路 goal 均 active。
+
 2026-09-26。使用者授權執行 #281，並由 GPT-6 Astra 平行研究 #282／#287。HAPI fresh Codex spawn 因缺 thread binding 失敗，實際以內建 Astra collaboration agents 完成平行研究；沒有宣稱成功建立 HAPI 子 sessions。
 
 | 路線 | 原題結果 | 歸因與界限 |

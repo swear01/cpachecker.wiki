@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Current Research Goal](Research-Convergence)
+- [Full-set Research Goals](Three-Route-Fullset)
 - [Representation Experiments](Breakthrough-Execution)
 - [Architecture](Architecture)
 - [Soundness](Soundness-and-Trust-Boundary)
