@@ -1,6 +1,6 @@
 # #281 詳細研究計畫：先讓原題進入現成陣列抽象，再測必要關係的解題價值
 
-更新：2026-09-26。追蹤：[issue #281](https://github.com/swear01/cpachecker/issues/281)；路線總覽：[#280](https://github.com/swear01/cpachecker/issues/280)。本次交付計畫與來源核對，尚未啟動本計畫的 verifier run 或 LLM 呼叫。
+更新：2026-09-26。追蹤：[issue #281](https://github.com/swear01/cpachecker/issues/281)；路線總覽：[#280](https://github.com/swear01/cpachecker/issues/280)。以下保留事前計畫；後續執行與負例修正見[實測結果](Breakthrough-Execution)。
 
 ## 選擇理由與核心問題
 

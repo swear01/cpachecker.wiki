@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Current Research Goal](Research-Convergence)
+- [Representation Experiments](Breakthrough-Execution)
 - [Architecture](Architecture)
 - [Soundness](Soundness-and-Trust-Boundary)
 - [Baseline Protocol](Baseline-Protocol)

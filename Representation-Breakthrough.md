@@ -2,7 +2,7 @@
 
 ## 優先路線 #281：pair-symmetr2 詳細計畫 — 2026-09-26
 
-[詳細研究計畫](Shared-Index-Plan) 先查 global-bound eligibility，再沿用現成索引對齊並測 Stock；只有仍有未解證明與合法注入位置，才進入 20 份 LLM 回答及必要關係對照。舊字面常數診斷已能消除三個迴圈，不能預設需要新增 shared-index 抽象；Stock 自解與 LLM 增量分開記錄。本次僅完成來源核對與計畫，尚無新 run。七條路線分別追蹤於 [#280 總覽](https://github.com/swear01/cpachecker/issues/280)。
+[詳細研究計畫](Shared-Index-Plan) 先查 global-bound eligibility，再沿用現成索引對齊並測 Stock；只有仍有未解證明與合法注入位置，才進入 20 份 LLM 回答及必要關係對照。舊字面常數診斷已能消除三個迴圈，不能預設需要新增 shared-index 抽象；Stock 自解與 LLM 增量分開記錄。後續已執行三條路線；[實測結果與歸因](Breakthrough-Execution)統一記錄新增verdict、輔助證明、錯誤控制與限制。七條路線分別追蹤於 [#280 總覽](https://github.com/swear01/cpachecker/issues/280)。
 
 2026-09-23。這是研究調查與局部可行性檢查；沒有新的原始 benchmark 解題結果。使用者要求開放、跨越目前 predicate 格式的思考，並已持續授權研究所需 LLM 呼叫。
 
