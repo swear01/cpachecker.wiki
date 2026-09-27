@@ -12,10 +12,10 @@
 
 ## 最新檢查點（2026-09-27）
 
-- **#281 delegate-stop 修補已完成受控配對。** PR295 已合併（`47cc91c933f3eb8fe06edab120e97decaac320e8`）。同編譯器、僅 wrapper class 差異的 075 配對中，baseline 為 UNKNOWN（599.577 CPU／573.997 wall），candidate 為正確 FALSE（66.115 CPU／44.025 wall）；兩列合計 665.692 CPU，來源、closure、預算與釋放均合格。這是能力／正確性證據，沒有 LLM 或速度結論；原 075 LOST 保留，新的正例獨立重跑仍待完成。
+- **#281 delegate-stop 修補的獨立正例重跑已通過。** PR295 已合併（`47cc91c933f3eb8fe06edab120e97decaac320e8`）。同編譯器、僅 wrapper class 差異的 075 配對中，先前 baseline 為 UNKNOWN（599.577 CPU／573.997 wall）、candidate 為 FALSE（66.115 CPU／44.025 wall）；本次獨立 candidate repeat 仍為正確 FALSE（62.991 CPU／40.211 wall），已完成且釋放。這是能力／正確性證據，沒有 LLM 或速度結論；原 075 LOST 保留。
 - **#281 Newton＋native LLM 五題完整對照已收齊。** F0／EVERY10 十列全部 UNKNOWN，整服務 4824.549 CPU 秒、37 次完成模型呼叫、280152 tokens；四列耗盡 CPU，一列遇 ie-local solver error。候選確實注入並在下一輪 precision 讀回，但未證明必要語意關係被保留。五題既有 array abstraction 均 UNCHANGED（0 arrays／0 loops），不再盲目放大這個零增益變體。
-- **#287 原始 75 筆新增／退步已完成確認。** 22 筆固定回答 exact replay 加 1 筆 rangesum20 fresh 復驗完成；原始新增與退步身份保留，fresh 仍 UNKNOWN 且 wall-starvation。Stock14 已完成且全 UNKNOWN（8393.583 CPU、釋放合格）；共享 Stock5／完整 hard218 母體仍在執行或待收，不能報 final 218 總數。
-- **下一個 wall-reserve 策略已按預登記 gate。** 先做 1 題 known-prefix 機制診斷，再接完整 25 題 EVERY；prefix 已送出啟動，最終結果待定，完整 25 題尚未啟動。現行策略以約 597 秒 gate 保留既有 INTEGER 的 298 秒，fresh 與 observed-trace reuse 分開；所有新增／退步仍須確認，不能宣稱 route goal 完成。
+- **#287 wall-reserve 完整 25 題已收齊，但確認仍待完成。** 13 TRUE／5 FALSE／7 UNKNOWN，共 18 correct，相對歷史 EVERY 的 19 correct 為 NEW 1、LOST 2；9 個 union identities 待確認。108 次成功 HTTP、17 次 HTTP 503、4 次已開始但無終局，共 129 starts；已知 890973 tokens，總量 unknown。舊 sum20／sum40 的 58 CPU 發生在新的約 597 秒 gate 之前，fresh generation、service 與 provider 因素仍混雜，不能作單一因果結論。
+- **完整 hard218 仍在收集。** #287 的 wall-reserve 與 #281 正例已更新本頁；root 另行發布 #287 預登記內容。所有新增／退步仍須確認，三條 route goal 均未結案。
 
 截至 2026-09-27，最新 native 線上 25 題三臂已收齊：首次呼叫相對 F0 新增 5／退步 0，每輪回饋新增 8／退步 1；FIRST1 五筆與 EVERY 八筆新增結果（去重八題），以及九個 F0 對照，已完成原答重播；退步題的 fresh 復驗另列，原退步仍保留。輔助 WP 的完整 23 題與五個正例確認已完成；共同 hard218 配對與陣列全集仍在執行。**三條研究 goal 都尚未結案。**
 
