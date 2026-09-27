@@ -1,3 +1,22 @@
+
+
+# 三條路線研究最終概覽（2026-09-28）
+
+三條路線的實驗與確認批次已完成；目前工作是保存可查核的最終接點與限制，並整理接受紀錄。主分母是 hard218。052 的 native-invalid 保留在分母，只從 Stock 比較排除；所有仍為 null 的成本與 model usage 仍是 unknown。Sol（low）負責例行監測、Luna（low）負責文件，root 保留關鍵接受判斷。
+
+| 路線 | Stock／F0 對照 | 最終可支持的結果 |
+|---|---|---|
+| #281 陣列表示 | 原 hard218 Stock：17 correct、200 UNKNOWN、1 INVALID；pre_global 29、patched 29 | patched 對 Stock NEW15、LOST3；原始 224 population 保留，重跑均 UNKNOWN，因此原 2/3 LOST 未重現。parent226 的 patched NEW17 全重現，2/3 LOST 重現。family13：Stock 0、pre 1、patched 3、native 5；native +2 是 capability evidence，原 offline generation CPU 不完整。|
+| #282 排序證明 | full23：Stock1、F0-WP0、E3-WP5 | E3 對 Stock 4 gains、對同 backend F0 5 個 fixed-plan positives；hard218 auxiliary gain 3。使用 trusted nondet model／WP consumer，不能算 CPA injection。|
+| #287 reducer | full25：Stock1、F0 12、FIRST1 17、EVERY 19 | matched F0：FIRST NEW5／LOST0，EVERY NEW8／LOST1；hard218 native CPA LLM gain 3。11 個 F0-vs-Stock configuration gains 已由 0-call confirmation 重現。rangesum20 loss 有 fresh confirmation；WR 18 對歷史 19，並非淨改善。|
+
+PR295 的 exact075／178 受控 pair 與 independent candidate repeat 都支持 delegate-loop 設定／程式修補的因果作用，不是 LLM gain；exact178 的執行環境是 Linux64/LP64，先前 Linux32/ILP32 僅是 frozen display metadata error（[sidecar correction](https://github.com/swear01/cpachecker/issues/281#issuecomment-5859149724)）。#281 的 682 identities、60-row confirmation 與資源／來源審計已完成。核心限制是：#281 仍受 unsupported loop/array abstraction 阻塞；#282 受 VLA、initialization/frame obligations 及 insertion 的 MathSAT interpolation failure 影響；#287 的 gate success 不等於 downstream INTEGER/BMC proof，budget/service failures 與 wall-reserve 混雜，不能把 WR 寫成淨改善。
+
+重要證據與公開接點：[#281 final acceptance comment](https://github.com/swear01/cpachecker/issues/281#issuecomment-5859107080)、[#282 final join comment](https://github.com/swear01/cpachecker/issues/282#issuecomment-5859107276)、[#287 final join comment](https://github.com/swear01/cpachecker/issues/287#issuecomment-5859107659)、[#280 cross-route summary](https://github.com/swear01/cpachecker/issues/280#issuecomment-5859108010)。Hard218 acceptance SHA `50835dee70de94b1a3772b3428b514124d68edb20f5d5634896e6b74e66dc058`；root v2 acceptance 與 root60 audit 均 PASS。六個 cross-backend matched identities 是 coverage，不是六個 native CPA gains 或 deployed portfolio。
+
+<details>
+<summary>歷史詳細記錄（保留原始時間線與中途狀態）</summary>
+
 # 三條路線的持續研究目標
 
 2026-09-26 使用者修正驗收範圍：第一輪或單題展示不等於路線完成。三條路線均設獨立 goal，主代理持有整體 goal，直到原因、必要修正與完整集合效果量都可查核。
@@ -199,3 +218,5 @@ Athena 兩次原因未明的 reboot 中斷四個 unsafe F1，原槽與成本保�
 - 相應 issue、Wiki、共同記憶同步。PR 審查或合併服務問題不停止不依賴它的研究。
 
 LLM 與 Astra 平行研究已獲持續授權，不沿用歷史 3 次、192 次或 1024 輸出長度作新研究的任意限額。各新比較仍要事前固定 sampling 與停止規則，不因看到結果才補抽。Reserved44 不碰；#269 舊 slots 及 #197/#215 原診斷／replay 包不重開、不宣稱已修好。本次完整集是新授權的 fresh matched research，歷史失敗作顯式標籤而非額外刪題。
+
+</details>
