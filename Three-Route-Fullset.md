@@ -10,6 +10,14 @@
 
 三位 GPT-6 Astra 負責人各有獨立 goal，主代理負責 hard218 分母、共同設定與整合；不把首輪報告當完成證據。完整 goal/receipts/cohort hashes 保存於 `cpachecker-experiments/reports/three-route-fullset-20260926/`。2026-09-27 使用者要求繼續，三條路線已恢復執行；#281 原負責代理遭平台 content-review 中斷，現由既有 formal_runner 直接接續監督，驗證工作沒有重啟。平台 goal 的 usageLimited／blocked 不代表研究完成。
 
+## 最終 hard218 接點（2026-09-28）
+
+- **共同分母已完成接點，但保留已知限制。** hard218 原始 218 identities 保留；052 native-invalid 仍在分母，只從 Stock 比較排除。六個 cross-backend matched identities 是研究覆蓋，不是六個 native CPA gains，也不是可部署的 free portfolio。
+- **#281 陣列線。** exact20-task／60-row confirmation 完成；patched-vs-Stock NEW17 全部重現，LOST2/3 如報告重現，原始 224 population 保留且重跑仍 UNKNOWN；underlying patched hard218 gain 為 15。exact178 的 PR295 同編譯器 pair 與 independent repeat 都是 candidate FALSE 對 rebuilt baseline UNKNOWN，屬設定／程式修補因果證據，不是 LLM gain。Acceptance SHA `50835dee70de94b1a3772b3428b514124d68edb20f5d5634896e6b74e66dc058`；confirmation SHA `a9882f5bab7f7ed14322f185a86169b44e08a4cf119856ca7355d9a91ad26324`。
+- **#282 排序線。** full applicable23 auxiliary initialized-WP rows 為 E3 對 qualified Stock 4 gains；fixed-plan 五題均確認，含 heapsort 的兩臂皆正確。這是 trusted SV nondet model＋inline proof consumer，不能算 CPA predicate injection；hard218 內 gain 為 3，heapsort 在分母外。Join SHA `3a17b4ba0cb693b8d5cbe3254a50549b3a288734a89261d16f4e2cabefccffc6`。
+- **#287 reducer 線。** full25 對 Stock：F0 NEW11、FIRST1 NEW16、EVERY1_HISTORY NEW18；相對 F0 的 incremental 分別為 5／8，均有 strict replay。rangesum20 的 EVERY loss 有 fresh confirmation；native CPA LLM 的 hard218 headline 只有 matched gain 3，Stock-only rows 不算 LLM gains。wall-reserve 不是淨改善（18 correct 對歷史 EVERY19，NEW1／LOST2）。Join SHA `4cfce3bfefbe49783312dbb6dd2e9bf35a2234b796745f26a9eab01f95a1aa29`；WR replay/fresh SHA `7c516482fd7925fe93db3dd82e4f8725ae7636a1338e3576765f4702d87afaea`／`7511a87eb94422776855e9b2088c664abc51cb7cbcaf85654645ad3fbfc00346`。
+- 所有仍為 null 的成本／usage 保持 unknown；本頁不宣稱 optimistic total-net conclusion。完整 hard218 acceptance SHA `50835dee70de94b1a3772b3428b514124d68edb20f5d5634896e6b74e66dc058`。
+
 ## 最新檢查點（2026-09-27）
 
 - **#281 delegate-stop 修補的獨立正例重跑已通過。** PR295 已合併（`47cc91c933f3eb8fe06edab120e97decaac320e8`）。同編譯器、僅 wrapper class 差異的 075 配對中，先前 baseline 為 UNKNOWN（599.577 CPU／573.997 wall）、candidate 為 FALSE（66.115 CPU／44.025 wall）；本次獨立 candidate repeat 仍為正確 FALSE（62.991 CPU／40.211 wall），已完成且釋放。這是能力／正確性證據，沒有 LLM 或速度結論；原 075 LOST 保留。
