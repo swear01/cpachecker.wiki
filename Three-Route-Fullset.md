@@ -20,11 +20,11 @@
 
 正式 population 比較遵循現有 protocol 的原子 host claim、5×1 秒負載門檻與 P-core affinity；不以有外部競爭的 capability run 宣稱正式解題率／PAR-2 改善。root 不額外重複啟動 baseline。共用 baseline 只有 source/runtime/config/model/limits 一致時才重用，不能把不同版本的歷史數據混配。
 
-## 完整 F0 對照、增益確認與實際接點（2026-09-27 05:25 UTC）
+## 完整 F0 對照、增益確認與實際接點（2026-09-27 06:05 UTC）
 
 **兩個 reducer 原題已透過現成 native-C consumer 證成。** avg60／sum60 的 LLM 原回答共 24 條，在實際 CFA head／SSA 下全部接受、注入；資格檢查的 24 個 precision membership 全數通過。相同回答重播進完整 overflow gate → INTEGER 原 reachability，兩題 TRUE，整個服務各 29.106／24.426 CPU 秒、正常退出，原 C／ILP32／property 保持一致。沒有重寫 resolver 或增加 SMT→C translator。這是離線生成後的能力驗證：原生成 2 calls、13,973 tokens 及前置資格檢查在 target 預算外，不能冒充線上全流程或完整集合增益。
 
-新的 production Java live-call 全 25 題策略已凍結，計入生成等待。首題 avg60 的 live 回答 12 條，8 條接受、4 條因 head 不在 trace 正確拒收，未提出研究 source＋head prompt 得到的 ret／進度關係；最後 gate 未證、走原題 exact fallback，結果 UNKNOWN，整個服務 595.028 CPU／615.970 wall，實際生成 4,784 tokens。其餘 24 題尚未啟動，完整分母仍保留。不同 prompt／context／回答的效果不能歸因語法本身，離線成功亦不能取代 live 路徑驗證。
+新的 production Java live-call 全 25 題策略已凍結，計入生成等待。首題 avg60 的 live 回答 12 條，8 條接受、4 條因 head 不在 trace 正確拒收，未提出研究 source＋head prompt 得到的 ret／進度關係；最後 gate 未證、走原題 exact fallback，結果 UNKNOWN，整個服務 595.028 CPU／615.970 wall，實際生成 4,784 tokens。其餘 24 題已於 05:58 UTC 在 Valkyrie 接續實際執行，原 prompt／runtime／模型／600 CPU／900 wall 政策與順序保留，首題 avg60 的 UNKNOWN 仍在完整 25 題分母。新放置、credential 經 SSH stdin 傳遞與雙鎖均獨立核對；有外部競爭，不作速度比較。不同 prompt／context／回答的效果不能歸因語法本身，離線成功亦不能取代 live 路徑驗證。
 
 **reducer 完整 25 題 LLM 比較已收完。** 下表是同一 initialized fixed-N 分母；另 3 題沿預定 Stock fallback，因此全官方 reachability family 保留 28 題，其他 22 個 property 留在 50 題 inventory。
 
@@ -37,6 +37,8 @@
 
 v6 的 19 筆相同策略重用 v5，6 筆另跑，重用不算獨立確認。sum10／40 自主修復，sum60 有人工概念提示；三題恢復 v4 能力。sum10 在 hard218 且 v1 已解，sum40／60 在 family 額外集合、v1 未解，不能把三題都說成舊無 LLM 已解。F0 完整 25 題已在 mazu 正式跑完，正常退出、完整 600 CPU／900 wall 收帳與來源雜湊核對通過，總服務 8203.512 CPU，0 模型呼叫。相對 F0，v5 **新增 5／退步 0**：avg10／20／40／60、sum20；v6 **新增 8／退步 0**，再加 sum10／40／60。這首次把既有流程能力與模型候選的觀測增量分開；v4 是人工參考，不能冒充無模型對照。v5／v6 在 Cthulhu、F0 在 mazu，仍需對全部 NEW/LOST union 作同機配對確認，不能直接宣稱因果增益或加速；生成成本也仍在 verifier 預算外。
 
+[Z3 的完整 25 題對照](https://github.com/swear01/cpachecker/issues/287#issuecomment-5853150170)也已完成：維持原 gate、來源、property 與整體預算，僅把 INTEGER phase 改用現成 Z3，得到 **16 TRUE／5 FALSE／4 UNKNOWN**。相對 v6 新增 max20、無退步；完整 25 題服務共 2990.946 CPU。max20 再做相同 Z3、移除 gate 初始 predicates 的對照，仍 TRUE，15.760 CPU／13.064 wall。因此該題不需要這批 LLM candidates，新增能力歸於 solver／設定，不能列為模型貢獻。max20 不在 hard218，沒有增加共同集合解題數；Valkyrie 與原 v6 Cthulhu 不同機且有外部競爭，同機設定確認另排，不能宣稱加速。全部 26 筆的原題、policy 差異、phase、正常退出與整體預算已獨立核對。
+
 共同 hard218 中，本路線適用的七題為 avg10、max10／40、sep10／60、sum10／20。F0 解出 2，v5 解出 4，v6 解出 5；所以對 F0 的觀測增量分別是 **2／3 題**，不是把 family 的 5／8 題全部算進 hard218。其餘 211 題本路線未套用，完整共同 baseline 仍在收集。
 
 全 family28 的 Stock 為 2 solved，同政策 F0 為 13 solved、v5 為 18 solved，v1 為 11 solved（新增 10／退步 1），v4／v6 為 21 solved（新增 19／退步 0）。v4 同時改 checked gate、預算分配與 UNKNOWN 後的 exact fallback；五個 rangesum 在舊 38 CPU 配額內就找到原題 FALSE，主要差別是舊 UNKNOWN 沒走到該分支。hard218 仍為 5 新增、2 未解、211 未套用，family 額外收益不能灌入共同分母。全部 56 筆新 v4／v5／v6 服務與 phase 收帳通過，生成仍在驗證預算外。
@@ -47,7 +49,11 @@ LLM 已提出 initialized-prefix 關係；pinned WP31 原始碼與實測顯示 s
 
 相同模型下，bubble 的舊 plan 117/121 UNKNOWN；首份原始 LLM repair plan 不改一字即 131/131，含 28 個初始化義務。獨立審查核對原 C／raw response／plan、完整 helper 與 caller census、normalized evidence，重算最終 guard 採 TRUE。五個 int／uint、兩次 nondet 呼叫不得假定相等、普通未初始化控制均符合預期。這是 seeded capability，不能冒充新的正式含生成 600/900 成績。selection 舊 plan 184/194 UNKNOWN，首份 repair 原型別錯誤保持 UNKNOWN，接著讓 LLM 用實際 checker 錯誤修復。
 
-auxiliary consumer 完整 hard218 的有界資格檢查仍為 16 admitted、124 rejected、58 resource UNKNOWN、20 LP64 本版範圍外，無省略列。完整 16 題 F0＋LLM 的 32 筆將用完整初始化設定和新的語義模型；靜態 admitted 不是 proved，16/218 不是永久能力上限。admission 已知 187.43 CPU 及一次中止未知成本均保留，不能當免費線上路由。
+auxiliary consumer 完整 hard218 的有界資格檢查仍為 16 admitted、124 rejected、58 resource UNKNOWN、20 LP64 本版範圍外，無省略列。完整 16 題 F0＋LLM 的 32 筆已用完整初始化設定和新的語義模型啟動；靜態 admitted 不是 proved，16/218 不是永久能力上限。admission 已知 187.43 CPU 及一次中止未知成本均保留，不能當免費線上路由。
+
+目前新的 fresh E3 已證成 standard_init1_ground-2（60/60 義務、23.384 CPU／39.180 wall）及 standard_find_ground-1（93/93、44.252 CPU／72.050 wall）；兩題各 2 次實際模型呼叫，生成與修復成本在預算內，完整原題／初始化／helper／caller proof guard 獨立重算通過。兩題的 matched F0 尚未齊，因此此時只報成功接點，不報新增解題。原 sorting6 與 hard218 admitted16 是不同分母；新初始化設定下，sorting6 尚缺的 4 題雙臂另排，不以舊 F1 代替。
+
+失敗診斷另找到 VLA allocation-return 也缺初始化效果，並有獨立的 pointer/frame 義務，不能全歸因 LLM 缺量化關係。對 reducer max／sep 的 helper，既有 kernel inline 可將 return 化為賦值，值得用最小原型檢查；但已有 function contract 會被複製成 WP31 略過的 statement contract。後續必須保留 original→normalized→annotated 證據鏈、三個 clone 加 retained body 的六個 loop、所有 caller／body／初始化義務。這仍是待實測設計，沒有新證明；既有 E3 nondet wrapper 已另驗 body/caller，不依賴略過的 copied contract。
 
 **陣列完整 13 題 native 政策 v3 已完成：5 TRUE／8 UNKNOWN。** 三題由轉換直接解出，double／triple 用原 LLM 回答後解出。固定順序實用五份回答、45/45 關係進入 precision，未用 double 第三份或人工補關係；全 13 題共 2443.04 CPU，每題整個服務均在 600 CPU／900 wall 內。原生成 6 calls、12,226 tokens 與未知生成 CPU 在驗證預算外，屬已曝光的 capability／開發政策。v2 strict-cache 路徑失敗保留；v3 是明示 path-only 等價 localhost fixture，production cache 規則不變。
 
@@ -59,13 +65,15 @@ auxiliary consumer 完整 hard218 的有界資格檢查仍為 16 admitted、124 
 
 [PR #288](https://github.com/swear01/cpachecker/pull/288)、[PR #289](https://github.com/swear01/cpachecker/pull/289)、[PR #291](https://github.com/swear01/cpachecker/pull/291) 均已合併。前者修全域界限與端點整數安全，後兩者遇未支援 nested array 或 unresolved identifier 時保留原 CFA，避免 assertion／NPE；不宣稱支援新語義或修好後端。Princess 在避開不相關浮點初始化後仍無原目標的可用結果；MathSAT 反向插值也實際崩潰，尚無 verified workaround。原正式 runtime 未換版。
 
-另一個實際轉換接點問題已定位到 production prompt：列出所有 CFA heads，但 native validator 只接受當次 trace／scope 具備編碼 context 的 heads；同時 prompt 未帶入當次 property 與 machine model。[PR #293](https://github.com/swear01/cpachecker/pull/293)共用既有 context 選擇邏輯、只廣告可用位置，並傳入真實 Specification／machine model。初版 63 個 focused tests 通過，但外部審查抓到：部分 head 雖缺 native context，原 SMT 路徑仍可使用。新 head 4edf77ba 已改為保留 trace 上的 SMT 位置，另列 native-C 子集；含實際 mixed-format 控制共 64 測試通過，正在新 head 審查。嚴格 build 的既有 Werror 與兩個 Checkstyle 警告均在 exact base 重現，沒有宣稱零警告。此修補尚無新 benchmark 增益，不能把早先離線正例算到它上面。
+另一個實際轉換接點問題已定位到 production prompt：列出所有 CFA heads，但 native validator 只接受當次 trace／scope 具備編碼 context 的 heads；同時 prompt 未帶入當次 property 與 machine model。[PR #293](https://github.com/swear01/cpachecker/pull/293)共用既有 context 選擇邏輯、只廣告可用位置，並傳入真實 Specification／machine model。初版 63 個 focused tests 通過，但外部審查抓到：部分 head 雖缺 native context，原 SMT 路徑仍可使用。修正後保留 trace 上的 SMT 位置，另列 native-C 子集；最新 head e187a7c2 再共用同一 formatter 計算統計長度、刪除重複 helper，64 測試與必要 build／format 檢查通過，正在該 head 審查。嚴格 build 的既有 Werror 與兩個 Checkstyle 警告均在 exact base 重現，沒有宣稱零警告。此修補尚無新 benchmark 增益，不能把早先離線正例算到它上面。
 
-主比較未完成的 664 筆已於 03:58 UTC 在 Cthulhu 啟動，四 workers，原 row 順序／來源／property／model 未變。全 678 parent rows 的 226 原題、453 個來源／YAML／property 雜湊與實際已收設定獨立稽核通過。Athena 原因未明 reboot 後不排新正式工作；Valkyrie 已完成五題確認並釋放雙鎖，外部競爭仍使 timing 不適用。接著用既有 Z3 設定測 reducer 剩餘全部五題，維持實際 overflow gate、原 property 與整體預算；任何新增結果才擴到完整 25 題，所有新增 TRUE 另做相同 Z3 的無初始 predicates 對照。既有 short Z3 diagnostic 的 max20 raw TRUE 只是選路證據，還不是正式新增解題。
+主比較未完成的 664 筆已於 03:58 UTC 在 Cthulhu 啟動，四 workers，原 row 順序／來源／property／model 未變。全 678 parent rows 的 226 原題、453 個來源／YAML／property 雜湊與實際已收設定獨立稽核通過。Athena 原因未明 reboot 後不排新正式工作；唯讀診斷發現 reboot 前有高溫，但缺 kernel cause，不能斷言熱當機或 guard 重啟。Valkyrie 已完成五題陣列確認、Z3 全 25 題與所有新增題的空 predicates 對照，接續原 native24；外部競爭仍使 timing 不適用。Cthulhu main664 保持原排程執行，不為分機而中斷已跑題。
 
 mazu 同等硬體經明確新放置、前後 5×1 秒負載 gate 與雙鎖後，完整 F0 已終局；接續 #282 原 16 題 F0＋LLM 共 32 筆已於 05:26 UTC 實際啟動，使用完整初始化模型 E3；root 核對 active service、同 boot、兩次五樣本負載與雙鎖均通過。未啟動的 r1 在 review 發現 boot-id guard 缺漏，已保留並以 prospective r2 修正；r2 實際檢查前任完整終局／釋放、boot、整 pipeline 成本與所有初始化／helper 義務。啟動前後最大每核 median busy 為 17.35%／20.00%，均無 owner conflict。各批次另取 fresh gates，不修改正在跑的 runtime／freeze。
 
-新獨立證據位於共同 report：`issue287-f0-complete-independent-audit.json`、`issue281-native-confirmation-complete-independent-audit.json`、`issue287-native-targets-independent-audit.json`、`issue287-llm-complete-independent-audit.json`、`issue282-nondet-model-review.json`、`issue281-kinduction-five-independent-audit.json`、`issue281-v7-launch-independent-audit.json`；各路線完整原始資料與成本另見其 report。全 hard218 配對、新解／退步確認、live 原生全 25 題與完整初始化全 16 題仍未完成。
+同機 reducer 確認已備妥：所有 NEW/LOST union 共 8 題，每題比較 F0／v5／v6，共 24 邏輯配對；5 份 v6 與 v5 完全相同的策略可明示重用，所以實跑 19 筆，包含原先失敗的 v5 sum 控制，不能只重跑正例。待 mazu 32 筆完整終局並釋放後才啟動。
+
+新獨立證據位於共同 report：`issue287-z3-complete-independent-audit.json`、`issue287-native24-launch-independent-audit.json`、`issue282-e3-first-positive-independent-audit.json`、`issue282-e3-second-positive-independent-audit.json`、`issue287-f0-complete-independent-audit.json`、`issue281-native-confirmation-complete-independent-audit.json`、`issue287-native-targets-independent-audit.json`、`issue287-llm-complete-independent-audit.json`、`issue282-nondet-model-review.json`、`issue281-kinduction-five-independent-audit.json`、`issue281-v7-launch-independent-audit.json`；各路線完整原始資料與成本另見其 report。全 hard218 配對、新解／退步確認、live 原生全 25 題與完整初始化全 16 題仍未完成。
 
 ## 前次查核（2026-09-26 09:18 UTC，歷史快照）
 
