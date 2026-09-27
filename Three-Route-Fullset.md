@@ -20,6 +20,14 @@
 
 正式 population 比較遵循現有 protocol 的原子 host claim、5×1 秒負載門檻與 P-core affinity；不以有外部競爭的 capability run 宣稱正式解題率／PAR-2 改善。root 不額外重複啟動 baseline。共用 baseline 只有 source/runtime/config/model/limits 一致時才重用，不能把不同版本的歷史數據混配。
 
+## 整體服務成本更正（2026-09-27 06:12 UTC）
+
+[成本更正明細](https://github.com/swear01/cpachecker/issues/287#issuecomment-5853264545)：舊 formal runner 的 `cpu_s` 是 worker 的 `RUSAGE_CHILDREN`，先前部分報告誤稱 whole-service。現從原始 systemd service logs 重新收帳，保留舊 raw／audit，不重跑或覆寫失敗。reducer 的 134 個 unique 服務（81 個近期候選／F0、v1 的 25 個候選、Stock28）成本皆可回收；所有 v1／v4／v5／v6／F0 候選仍在 600 CPU／900 wall 內，沒有 TRUE／FALSE 降級。正確服務 CPU 總額：v1 3052.661、v4 3687.179、v5 5460.249、v6 邏輯全 25 題 3579.342（其中新跑 6 題 116.094）、F0 8210.094。重用成本不能再當新執行成本相加。
+
+Stock28 有 19 筆 UNKNOWN 超出 whole 600 CPU，原 worker 計數也已超額；這些列保留為 `budget_invalid`，不能作合格的等預算 baseline。因此下文對 Stock 的 NEW／LOST 是歷史觀測差異，尚非完整、有效的等預算成績。候選在合格預算內證成的事實仍保留；F0 對 v5／v6 的候選比較沒有此超額問題，仍待同機確認。Z326 與新 native collector 本來就採整服務成本，不受這次誤標影響。
+
+#281 全集也查到相同收帳／外層預算問題。當前已收正確 TRUE／FALSE 全數仍符合 whole 預算；部分 UNKNOWN baseline 不合格。負責人正使用既有 shared-stop 協定自然收尾：正在跑的題目正常結束，未啟動列明記保留，不改執行中的腳本。之後以新 freeze、現成 cgroup 預算監控與最終服務成本採納檢查接續；舊不合格終局列另列待補，不把它們混成合格配對，也不把 protocol 收尾叫作研究完成。
+
 ## 完整 F0 對照、增益確認與實際接點（2026-09-27 06:05 UTC）
 
 **兩個 reducer 原題已透過現成 native-C consumer 證成。** avg60／sum60 的 LLM 原回答共 24 條，在實際 CFA head／SSA 下全部接受、注入；資格檢查的 24 個 precision membership 全數通過。相同回答重播進完整 overflow gate → INTEGER 原 reachability，兩題 TRUE，整個服務各 29.106／24.426 CPU 秒、正常退出，原 C／ILP32／property 保持一致。沒有重寫 resolver 或增加 SMT→C translator。這是離線生成後的能力驗證：原生成 2 calls、13,973 tokens 及前置資格檢查在 target 預算外，不能冒充線上全流程或完整集合增益。
@@ -35,7 +43,7 @@
 | v5 原始 LLM SMT-file 候選 | 12 | 5 | 8 |
 | v6 回饋修復 LLM | 15 | 5 | 5 |
 
-v6 的 19 筆相同策略重用 v5，6 筆另跑，重用不算獨立確認。sum10／40 自主修復，sum60 有人工概念提示；三題恢復 v4 能力。sum10 在 hard218 且 v1 已解，sum40／60 在 family 額外集合、v1 未解，不能把三題都說成舊無 LLM 已解。F0 完整 25 題已在 mazu 正式跑完，正常退出、完整 600 CPU／900 wall 收帳與來源雜湊核對通過，總服務 8203.512 CPU，0 模型呼叫。相對 F0，v5 **新增 5／退步 0**：avg10／20／40／60、sum20；v6 **新增 8／退步 0**，再加 sum10／40／60。這首次把既有流程能力與模型候選的觀測增量分開；v4 是人工參考，不能冒充無模型對照。v5／v6 在 Cthulhu、F0 在 mazu，仍需對全部 NEW/LOST union 作同機配對確認，不能直接宣稱因果增益或加速；生成成本也仍在 verifier 預算外。
+v6 的 19 筆相同策略重用 v5，6 筆另跑，重用不算獨立確認。sum10／40 自主修復，sum60 有人工概念提示；三題恢復 v4 能力。sum10 在 hard218 且 v1 已解，sum40／60 在 family 額外集合、v1 未解，不能把三題都說成舊無 LLM 已解。F0 完整 25 題已在 mazu 正式跑完，正常退出、完整 600 CPU／900 wall 收帳與來源雜湊核對通過，總服務 8210.094 CPU（先前 8203.512 是 worker CPU，已更正），0 模型呼叫。相對 F0，v5 **新增 5／退步 0**：avg10／20／40／60、sum20；v6 **新增 8／退步 0**，再加 sum10／40／60。這首次把既有流程能力與模型候選的觀測增量分開；v4 是人工參考，不能冒充無模型對照。v5／v6 在 Cthulhu、F0 在 mazu，仍需對全部 NEW/LOST union 作同機配對確認，不能直接宣稱因果增益或加速；生成成本也仍在 verifier 預算外。
 
 [Z3 的完整 25 題對照](https://github.com/swear01/cpachecker/issues/287#issuecomment-5853150170)也已完成：維持原 gate、來源、property 與整體預算，僅把 INTEGER phase 改用現成 Z3，得到 **16 TRUE／5 FALSE／4 UNKNOWN**。相對 v6 新增 max20、無退步；完整 25 題服務共 2990.946 CPU。max20 再做相同 Z3、移除 gate 初始 predicates 的對照，仍 TRUE，15.760 CPU／13.064 wall。因此該題不需要這批 LLM candidates，新增能力歸於 solver／設定，不能列為模型貢獻。max20 不在 hard218，沒有增加共同集合解題數；Valkyrie 與原 v6 Cthulhu 不同機且有外部競爭，同機設定確認另排，不能宣稱加速。全部 26 筆的原題、policy 差異、phase、正常退出與整體預算已獨立核對。
 
@@ -67,7 +75,7 @@ auxiliary consumer 完整 hard218 的有界資格檢查仍為 16 admitted、124 
 
 另一個實際轉換接點問題已定位到 production prompt：列出所有 CFA heads，但 native validator 只接受當次 trace／scope 具備編碼 context 的 heads；同時 prompt 未帶入當次 property 與 machine model。[PR #293](https://github.com/swear01/cpachecker/pull/293)共用既有 context 選擇邏輯、只廣告可用位置，並傳入真實 Specification／machine model。初版 63 個 focused tests 通過，但外部審查抓到：部分 head 雖缺 native context，原 SMT 路徑仍可使用。修正後保留 trace 上的 SMT 位置，另列 native-C 子集；最新 head e187a7c2 再共用同一 formatter 計算統計長度、刪除重複 helper，64 測試與必要 build／format 檢查通過，正在該 head 審查。嚴格 build 的既有 Werror 與兩個 Checkstyle 警告均在 exact base 重現，沒有宣稱零警告。此修補尚無新 benchmark 增益，不能把早先離線正例算到它上面。
 
-主比較未完成的 664 筆已於 03:58 UTC 在 Cthulhu 啟動，四 workers，原 row 順序／來源／property／model 未變。全 678 parent rows 的 226 原題、453 個來源／YAML／property 雜湊與實際已收設定獨立稽核通過。Athena 原因未明 reboot 後不排新正式工作；唯讀診斷發現 reboot 前有高溫，但缺 kernel cause，不能斷言熱當機或 guard 重啟。Valkyrie 已完成五題陣列確認、Z3 全 25 題與所有新增題的空 predicates 對照，接續原 native24；外部競爭仍使 timing 不適用。Cthulhu main664 保持原排程執行，不為分機而中斷已跑題。
+主比較未完成的 664 筆已於 03:58 UTC 在 Cthulhu 啟動，四 workers，原 row 順序／來源／property／model 未變。全 678 parent rows 的 226 原題、453 個來源／YAML／property 雜湊與實際已收設定獨立稽核通過。Athena 原因未明 reboot 後不排新正式工作；唯讀診斷發現 reboot 前有高溫，但缺 kernel cause，不能斷言熱當機或 guard 重啟。Valkyrie 已完成五題陣列確認、Z3 全 25 題與所有新增題的空 predicates 對照，接續原 native24；外部競爭仍使 timing 不適用。Cthulhu main664 因已證明的整服務預算問題，改按上方說明自然收尾並準備新續跑；不是為分機而中斷正在跑的題目。
 
 mazu 同等硬體經明確新放置、前後 5×1 秒負載 gate 與雙鎖後，完整 F0 已終局；接續 #282 原 16 題 F0＋LLM 共 32 筆已於 05:26 UTC 實際啟動，使用完整初始化模型 E3；root 核對 active service、同 boot、兩次五樣本負載與雙鎖均通過。未啟動的 r1 在 review 發現 boot-id guard 缺漏，已保留並以 prospective r2 修正；r2 實際檢查前任完整終局／釋放、boot、整 pipeline 成本與所有初始化／helper 義務。啟動前後最大每核 median busy 為 17.35%／20.00%，均無 owner conflict。各批次另取 fresh gates，不修改正在跑的 runtime／freeze。
 
