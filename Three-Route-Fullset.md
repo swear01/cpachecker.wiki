@@ -2,11 +2,11 @@
 
 # 三條路線研究最終概覽（2026-09-28）
 
-三條路線的實驗與確認批次已完成；目前工作是保存可查核的最終接點與限制，並整理接受紀錄。主分母是 hard218。052 的 native-invalid 保留在分母，只從 Stock 比較排除；所有仍為 null 的成本與 model usage 仍是 unknown。Sol（low）負責例行監測、Luna（low）負責文件，root 保留關鍵接受判斷。
+三條路線的實驗與確認批次已完成；本頁保存最終結果、驗收紀錄與限制。主分母是 hard218。052 的 native-invalid 保留在分母，只從 Stock 比較排除；所有仍為 null 的成本與 model usage 仍是 unknown。Sol（low）負責例行監測、Luna（low）負責文件，root 保留關鍵接受判斷。
 
 | 路線 | Stock／F0 對照 | 最終可支持的結果 |
 |---|---|---|
-| #281 陣列表示 | 原 hard218 Stock：17 correct、200 UNKNOWN、1 INVALID；pre_global 29、patched 29 | patched 對 Stock NEW15、LOST3；原始 224 population 保留，重跑均 UNKNOWN，因此原 2/3 LOST 未重現。parent226 的 patched NEW17 全重現，2/3 LOST 重現。family13：Stock 0、pre 1、patched 3、native 5；native +2 是 capability evidence，原 offline generation CPU 不完整。|
+| #281 陣列表示 | 原 hard218 Stock：17 correct、200 UNKNOWN、1 INVALID；pre_global 29、patched 29 | patched 對 Stock 原始 NEW15／LOST3；編號224的原始退步保留，重跑三臂均 UNKNOWN，這1個退步未重現。parent226 的 patched NEW17 全重現，3個退步中的2個重現。family13：Stock 0、pre 1、patched 3、native 5；native +2 是 capability evidence，原 offline generation CPU 不完整。|
 | #282 排序證明 | full23：Stock1、F0-WP0、E3-WP5 | E3 對 Stock 4 gains、對同 backend F0 5 個 fixed-plan positives；hard218 auxiliary gain 3。使用 trusted nondet model／WP consumer，不能算 CPA injection。|
 | #287 reducer | full25：Stock1、F0 12、FIRST1 17、EVERY 19 | matched F0：FIRST NEW5／LOST0，EVERY NEW8／LOST1；hard218 native CPA LLM gain 3。11 個 F0-vs-Stock configuration gains 已由 0-call confirmation 重現。rangesum20 loss 有 fresh confirmation；WR 18 對歷史 19，並非淨改善。|
 
