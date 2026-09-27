@@ -10,6 +10,12 @@
 
 三位 GPT-6 Astra 負責人各有獨立 goal，主代理負責 hard218 分母、共同設定與整合；不把首輪報告當完成證據。完整 goal/receipts/cohort hashes 保存於 `cpachecker-experiments/reports/three-route-fullset-20260926/`。2026-09-27 使用者要求繼續，三條路線已恢復執行；#281 原負責代理遭平台 content-review 中斷，現由既有 formal_runner 直接接續監督，驗證工作沒有重啟。平台 goal 的 usageLimited／blocked 不代表研究完成。
 
+## 最終補充更正（2026-09-28）
+
+- #287 F0-vs-Stock 的 11 個 configuration gains 已由零模型呼叫的獨立確認重現（RESULT SHA `a979ed019d186f9fa930f39434bb3c20988a20ad9ae8bf8998011a1562e0fa00`；RELEASE SHA `f2f78218b0857603c885a01ac3f5fe638fcda15535a2a8ef4449a01fb3bebfda`）。最新 FULL25 join SHA 為 `adb0cf39c4aaa15c400ec3025f1862b367542295db1afbccad06149e1061703f`；這仍是 configuration comparison，不能改寫 native LLM attribution。
+- #282 FULL23 join 最新 SHA 為 `4ee55ae6eb2af6da44dfd63504acd7feab71884e2d2685f3dfdea1727642b0ff`。insertion1/2 的 clean UNKNOWN 原因是 VLA assignment ignored 後遇 MathSAT interpolation failure，並非 budget 或 infrastructure failure；其 auxiliary trusted nondet/WP scope 保持不變。
+- exact178 的執行模型是 Linux64/LP64；先前 FREEZE-v2 的 Linux32/ILP32 欄位只是 display metadata error。凍結 hash 不變，sidecar correction SHA `bc40dde20d46bbfbf194f9597df7581c3fe2f7bd66c5049554598de40219aecc`；此更正不改 causal pair/repeat 結果或 LLM caveat。
+
 ## 最終 hard218 接點（2026-09-28）
 
 - **共同分母已完成接點，但保留已知限制。** hard218 原始 218 identities 保留；052 native-invalid 仍在分母，只從 Stock 比較排除。六個 cross-backend matched identities 是研究覆蓋，不是六個 native CPA gains，也不是可部署的 free portfolio。
