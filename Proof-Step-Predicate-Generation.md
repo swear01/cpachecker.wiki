@@ -1,6 +1,6 @@
 # 實際驗證步驟驅動的 predicate 生成
 
-追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。proof-step 已實作並確認送進 LLM；pilot-b 因基線語意缺漏停止；轉換缺口已修復，pilot-c 因主機重開機中斷，已在 Cthulhu 以合併版重新凍結 pilot-d，尚無有效的新增解題證據。
+追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。pilot-d 已完成54筆，Step尚未優於Existing；三題有解出差異，已啟動兩次fresh對照及固定回答重播。另以[#300／PR #302](https://github.com/swear01/cpachecker/pull/302)修復插值失敗導致LLM無法介入的入口，尚待正式解題驗證。
 
 目標是讓 LLM 依據當次 ARG/CFA 的真實步驟，提出現有 native-C consumer 能使用的 predicates。完成最小修補與跨題型比較；無改善則診斷原因，有改善則凍結方法測完整 hard218，核實新增、退步與完整成本。
 
@@ -24,7 +24,7 @@ EVERY的1683次head bindings中，795次重複先前同題同arm的head加候選
 
 ## 資料與驗收
 
-hard218與舊native25交集7題，剩餘211題尚未測此方法，不能稱為不適用。主session已獨立核對全部218題的task/source hashes、原始YAML輸入、property、expected verdict與machine model；全數一致。抽樣須涵蓋主要題型、true／false與程式大小；原25及新pilot均屬development，其餘僅稱未用於本次調整。
+hard218與舊native25交集7題；當時剩餘211題不能視為不適用。本次再從中選14題跨題型pilot，197題未用於本次調整（包括既有holds）。主session已獨立核對全部218題的task/source hashes、原始YAML輸入、property、expected verdict與machine model；全數一致。抽樣須涵蓋主要題型、true／false與程式大小；原25及新pilot均屬development，其餘僅稱未用於本次調整。
 
 原題correct、NEW、LOST、WRONG、UNKNOWN、INVALID、coverage與完整成本是主指標。接受／注入數或no-overflow TRUE不等於原題多解。新增／退步各做預先指定2次fresh matched確認，並以固定回答replay核對consumer；不追抽到成功。有限消融移除相關transition或使用等容量真實無關區段，不捏造edge。
 
@@ -46,14 +46,38 @@ pilot-c 在 Athena 於 2026-09-28 10:39 UTC 通過正式 admission，沿用14題
 
 pilot-c 因 Athena 重開機中斷，boot ID 已核對改變。54格完整保留為28格已記錄終態、4格被重啟中斷、22格未啟動；依原驗收規則為25 UNKNOWN、7 INVALID、22 UNSTARTED，不能作完整方法比較。保存的54份已完成模型回答均通過 request／response hash配對，已知 token 下界為1,047,755；中斷中的未保存呼叫與4格完整CPU／wall成本不可知。詳見 [中斷結算](https://github.com/swear01/cpachecker/issues/296#issuecomment-5868980749)。
 
-另有一格 worker 在899.618秒停止，但包含service收尾共900.359秒，已依嚴格900秒上限判INVALID。[#301](https://github.com/swear01/cpachecker/issues/301) 將後續runner改為895秒停止child，預留5秒收尾；最終600 CPU／900 wall檢查不放寬，舊紀錄不重分類。self-check通過，仍待正式wall-bound題目驗證。
+另有一格 worker 在899.618秒停止，但包含service收尾共900.359秒，已依嚴格900秒上限判INVALID。[#301](https://github.com/swear01/cpachecker/issues/301) 將後續runner改為895秒停止child，預留5秒收尾；最終600 CPU／900 wall檢查不放寬，舊紀錄不重分類。self-check與真實wall-bound題目已通過：worker895.049秒、whole-service897.331秒，最終成本與預算驗收通過；[#301已結案](https://github.com/swear01/cpachecker/issues/301#issuecomment-5869595293)。這不是所有收尾必定小於5秒的保證，最終上限仍嚴格檢查。
 
-pilot-d 已於11:36 UTC在 Cthulhu 通過claim前後各5次負載檢查，開始同樣54格對照。[預先登錄](https://github.com/swear01/cpachecker/issues/296#issuecomment-5869050342) 使用已合併 PR #297／#299 的 `908211d049aff7d56b4ce93a73b4c3aef63effce`，runtime-r4 jar SHA256 `b7741e76a5356fbc86eb332960dd82db2f1b9dfedc32e579b8217a5bb9d2a842`。乾淨完整build、35項focused tests及目標主機的選項載入檢查通過。這版也涵蓋函式呼叫賦值；不把不同版本的c／d執行配成效果對照。批次尚在執行，沒有有效新增解題結論。
+pilot-d 已於11:36 UTC在 Cthulhu 通過claim前後各5次負載檢查，開始同樣54格對照。[預先登錄](https://github.com/swear01/cpachecker/issues/296#issuecomment-5869050342) 使用已合併 PR #297／#299 的 `908211d049aff7d56b4ce93a73b4c3aef63effce`，runtime-r4 jar SHA256 `b7741e76a5356fbc86eb332960dd82db2f1b9dfedc32e579b8217a5bb9d2a842`。乾淨完整build、35項focused tests及目標主機的選項載入檢查通過。這版也涵蓋函式呼叫賦值；不把不同版本的c／d執行配成效果對照。批次已完成；三題解出差異仍待獨立確認。
 
-[Issue #300](https://github.com/swear01/cpachecker/issues/300) 另追蹤 LLM 入口限制：`shared_mem2`、`hardness_wrappers_wrapper_ap_file-174`、`lunarlander_70_unsafe.c-amalgamation`、`rlim_exit` 的 F0 在任何成功 refinement 之前就插值失敗；目前 LLM hook 排在後面。`sll-token-2`／`sqm` 則先有3／4次成功 refinement，不能歸為同類。現成 source-prior 路徑會拒絕全部 `c:` 候選，因此只開選項不能接上 native-C；後續先核對插值之前的真實 scope／SSA／pointer context 與可重用 consumer，不猜造 context、不注入未證 assume。已完成source／log稽核；目前另由Terra／medium檢查可重用入口及小型無API診斷，不改動pilot-d。#197／#215 holds不變。
+## Pilot-d 完整結果與後續確認
+
+54 筆全部完成：5 CORRECT、46 UNKNOWN、3 INVALID、0 WRONG。600 CPU／900 wall、source／成本及同 boot 驗收通過；兩個 claims 已釋放。三筆 INVALID 是同題 `Problem103_label42` 在三組皆 Java heap exhaustion，保留分母和成本。
+
+| 題群 | 組別 | 解出 | UNKNOWN | INVALID | 已知完成回答 tokens | CPU 合計秒 | wall 合計秒 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 跨題型14題 | F0 | 0 | 13 | 1 | 0 | 3848.470 | 3604.038 |
+| 跨題型14題 | EXISTING_EVERY | 1 | 12 | 1 | 868,641 | 2867.435 | 5219.318 |
+| 跨題型14題 | STEP_CONTEXT_EVERY | 0 | 13 | 1 | 1,104,657 | 3302.364 | 5853.035 |
+| 舊控制4題 | F0 | 0 | 4 | 0 | 0 | 2399.282 | 2340.117 |
+| 舊控制4題 | EXISTING_EVERY | 2 | 2 | 0 | 134,647 | 1236.474 | 2080.667 |
+| 舊控制4題 | STEP_CONTEXT_EVERY | 2 | 2 | 0 | 125,505 | 1222.689 | 1755.754 |
+
+這是本次凍結 pilot，不是完整 hard218，也不是歷史25題重測。三組共用 runtime-r4／revision `908211d049aff7d56b4ce93a73b4c3aef63effce`、配置與模型；Step 只增加實際步驟資訊。單次生成不能確立收益或退步的因果。
+
+跨題型只有 `token_ring.06.cil-2` 出現差異：F0 UNKNOWN、Existing TRUE、Step UNKNOWN。控制題 `avg10-2`、`sum20-2` 是兩個LLM組皆TRUE、F0 UNKNOWN；其餘控制題皆UNKNOWN。因此 Step 尚無相對 Existing 的新增，且 token_ring 出現一次退步。
+
+完整 NEW/LOST union 為這三題，已[預註冊兩次 fresh 三組對照與五筆成功回答重播](https://github.com/swear01/cpachecker/issues/296#issuecomment-5870807207)，共23筆，2026-09-28 13:27 UTC 在 Cthulhu 通過 claim 前後負載檢查後執行。原始成功回答25份精確固定；不追抽到成功，replay不抹去原始生成成本。
+
+已知成本為138份完成回答、2,233,450 tokens。HTTP紀錄142次開始／138次成功，四次未完成呼叫的完整用量未知，因此token仍為下界。已逐份配對HTTP、payload與round；沒有觀測到provider HTTP／transport／解析錯誤。完整pipeline等待、貨幣成本及provider CPU未知。所有54筆whole-service CPU／wall已保留，包括INVALID。修正統計helper以讀取控制階段的console.log，舊統計檔保留；修正只影響核帳，不影響執行。
+
+四題 `shared_mem2`、`lunarlander_70_unsafe`、hardness wrapper174、`rlim_exit` 在兩個LLM組均零呼叫，先因native interpolation失敗退出。改prompt無法影響這些執行。[#300](https://github.com/swear01/cpachecker/issues/300) 的[PR #302](https://github.com/swear01/cpachecker/pull/302)已合併：僅在真實路徑再次確認UNSAT後重用native-C候選流程，以新precision重新展開；不注入assume。28項focused tests與本機固定回答檢查通過，只證明入口與consumer可用，尚未新增解題。新版本正式對照另行凍結，不混入本次確認。#197／#215 holds維持。
+
+機制紀錄顯示token_ring的Step在43變數allSat呼叫未返回便耗盡CPU；Existing曾完成62變數呼叫。變數數量本身不能解釋差異，待fresh/replay核對。
+
 
 ## 證據位置與分工
 
 獨立cpachecker-experiments工作區：`reports/predicate-generation-methods-20260928/`保存研究、稽核、主Goal、委派、比較決策與root review；`reports/issue296-proof-step-20260928/`保存實作交付；`reports/issue296-census-20260928/`保存清單與抽樣。
 
-Terra／medium負責最小實作、轉換缺口、入口稽核及focused checks；Sol／low完成offline census，Sol／medium負責重測設定及用量核算。長時間監看改用可核對boot ID的stdlib程式，不使用模型反覆等待。主session核對資料、凍結實驗、admission與結果驗收。最小實作或第一輪測試完成不代表研究Goal完成。
+Terra／medium負責proof-step與轉換修補，Terra／high負責涉及ARG與precision的新入口修補；Sol／low負責清單與HTTP核帳，Sol／medium負責確認準備與runtime qualification。長時間監看改用可核對boot ID的stdlib程式，不使用模型反覆等待。主session核對資料、凍結實驗、admission與結果驗收。最小實作或第一輪測試完成不代表研究Goal完成。
