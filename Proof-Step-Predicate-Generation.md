@@ -1,6 +1,6 @@
 # 實際驗證步驟驅動的 predicate 生成
 
-追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。proof-step 已實作並確認送進 LLM；pilot-b 因基線語意缺漏停止；轉換缺口已修復，修正後 pilot-c 正在執行，尚無有效的新增解題證據。
+追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。proof-step 已實作並確認送進 LLM；pilot-b 因基線語意缺漏停止；轉換缺口已修復，pilot-c 因主機重開機中斷，已在 Cthulhu 以合併版重新凍結 pilot-d，尚無有效的新增解題證據。
 
 目標是讓 LLM 依據當次 ARG/CFA 的真實步驟，提出現有 native-C consumer 能使用的 predicates。完成最小修補與跨題型比較；無改善則診斷原因，有改善則凍結方法測完整 hard218，核實新增、退步與完整成本。
 
@@ -18,7 +18,7 @@ EVERY的1683次head bindings中，795次重複先前同題同arm的head加候選
 
 舊25題的LLM只介入no-overflow gate，後段接integer與exact BMC。這個reducer配置不能直接當其餘211題的通用基線。
 
-跨題型主實驗採原題直接predicate CEGAR，使用同一runtime、solver、source/property/machine model和非LLM配置：F0停用LLM；Existing使用現行EVERY；StepContext只增加新的context。舊25的overflow pipeline只另列少量mechanism controls。第一輪已凍結14題跨題型主實驗及4題原生控制，各3 arms。修正基線後已以 pilot-c 重新凍結，保留原抽樣與失敗紀錄。
+跨題型主實驗採原題直接predicate CEGAR，使用同一runtime、solver、source/property/machine model和非LLM配置：F0停用LLM；Existing使用現行EVERY；StepContext只增加新的context。舊25的overflow pipeline只另列少量mechanism controls。第一輪已凍結14題跨題型主實驗及4題原生控制，各3 arms。修正基線與 runner 後已以 pilot-d 重新凍結，保留原抽樣與失敗紀錄。
 
 研究模型設定沿既有EVERY：Meta／muse-spark-1.2-contributor、Java transport、thinking high、16384 completion tokens、單樣本、16 predicates。這明示覆寫舊通用minimal／1024預設，兩個LLM arms必須一致。每題共用600 CPU／900 wall，生成、轉換、驗證與fallback均計入；provider CPU不可知，缺失usage不記零。
 
@@ -44,12 +44,16 @@ pilot-a 在 Valkyrie 因正式負載檢查未通過而未啟動任何題目；�
 
 pilot-c 在 Athena 於 2026-09-28 10:39 UTC 通過正式 admission，沿用14題主實驗 × 3組及4題控制 × 3組，共54格，原始 corpus allocation-success 契約已補齊。凍結 runtime-r3 為實驗 revision `479804e7f892d8a79d31fba6df2c8c17318241fe`，jar SHA256 `3f8bdf9a22d8341533fe3fc2037bb870f54956cb8eb9faaf09ba4ed92df6f9e7`；組合版本正常完整 build 及34項focused tests通過。PR #297 後續 review 修改不回寫此 runtime；最後須明列版本差異。
 
-截至本次更新，批次尚未終止，不將局部數字當效果結論。基線已出現插值失敗、CPU 用盡及記憶體不足；Java 未處理例外依凍結規則另記 INVALID，cgroup OOM 另列 resource failure，不能混成「模型提出的 predicates 沒用」。完整結果與全成本待54格終止後收集。
+pilot-c 因 Athena 重開機中斷，boot ID 已核對改變。54格完整保留為28格已記錄終態、4格被重啟中斷、22格未啟動；依原驗收規則為25 UNKNOWN、7 INVALID、22 UNSTARTED，不能作完整方法比較。保存的54份已完成模型回答均通過 request／response hash配對，已知 token 下界為1,047,755；中斷中的未保存呼叫與4格完整CPU／wall成本不可知。詳見 [中斷結算](https://github.com/swear01/cpachecker/issues/296#issuecomment-5868980749)。
 
-[Issue #300](https://github.com/swear01/cpachecker/issues/300) 另追蹤 LLM 入口限制：`shared_mem2`、`hardness_wrappers_wrapper_ap_file-174`、`lunarlander_70_unsafe.c-amalgamation`、`rlim_exit` 的 F0 在任何成功 refinement 之前就插值失敗；目前 LLM hook 排在後面。`sll-token-2`／`sqm` 則先有3／4次成功 refinement，不能歸為同類。現成 source-prior 路徑會拒絕全部 `c:` 候選，因此只開選項不能接上 native-C；後續先核對插值之前的真實 scope／SSA／pointer context 與可重用 consumer，不猜造 context、不注入未證 assume。此機制稽核沒有啟動額外模型或 solver 實驗，#197／#215 holds不變。
+另有一格 worker 在899.618秒停止，但包含service收尾共900.359秒，已依嚴格900秒上限判INVALID。[#301](https://github.com/swear01/cpachecker/issues/301) 將後續runner改為895秒停止child，預留5秒收尾；最終600 CPU／900 wall檢查不放寬，舊紀錄不重分類。self-check通過，仍待正式wall-bound題目驗證。
+
+pilot-d 已於11:36 UTC在 Cthulhu 通過claim前後各5次負載檢查，開始同樣54格對照。[預先登錄](https://github.com/swear01/cpachecker/issues/296#issuecomment-5869050342) 使用已合併 PR #297／#299 的 `908211d049aff7d56b4ce93a73b4c3aef63effce`，runtime-r4 jar SHA256 `b7741e76a5356fbc86eb332960dd82db2f1b9dfedc32e579b8217a5bb9d2a842`。乾淨完整build、35項focused tests及目標主機的選項載入檢查通過。這版也涵蓋函式呼叫賦值；不把不同版本的c／d執行配成效果對照。批次尚在執行，沒有有效新增解題結論。
+
+[Issue #300](https://github.com/swear01/cpachecker/issues/300) 另追蹤 LLM 入口限制：`shared_mem2`、`hardness_wrappers_wrapper_ap_file-174`、`lunarlander_70_unsafe.c-amalgamation`、`rlim_exit` 的 F0 在任何成功 refinement 之前就插值失敗；目前 LLM hook 排在後面。`sll-token-2`／`sqm` 則先有3／4次成功 refinement，不能歸為同類。現成 source-prior 路徑會拒絕全部 `c:` 候選，因此只開選項不能接上 native-C；後續先核對插值之前的真實 scope／SSA／pointer context 與可重用 consumer，不猜造 context、不注入未證 assume。已完成source／log稽核；目前另由Terra／medium檢查可重用入口及小型無API診斷，不改動pilot-d。#197／#215 holds不變。
 
 ## 證據位置與分工
 
 獨立cpachecker-experiments工作區：`reports/predicate-generation-methods-20260928/`保存研究、稽核、主Goal、委派、比較決策與root review；`reports/issue296-proof-step-20260928/`保存實作交付；`reports/issue296-census-20260928/`保存清單與抽樣。
 
-Terra／medium負責最小實作、轉換缺口、入口稽核及focused checks；Sol／low完成offline census，Sol／medium負責重測設定及用量核算。pilot-c長時間監看與終止收集交給Luna／low。主session核對資料、凍結實驗、admission與結果驗收。最小實作或第一輪測試完成不代表研究Goal完成。
+Terra／medium負責最小實作、轉換缺口、入口稽核及focused checks；Sol／low完成offline census，Sol／medium負責重測設定及用量核算。長時間監看改用可核對boot ID的stdlib程式，不使用模型反覆等待。主session核對資料、凍結實驗、admission與結果驗收。最小實作或第一輪測試完成不代表研究Goal完成。
