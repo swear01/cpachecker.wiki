@@ -1,6 +1,6 @@
 # 實際驗證步驟驅動的 predicate 生成
 
-追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。pilot-d 已完成54筆，Step尚未優於Existing；三題有解出差異，已啟動兩次fresh對照及固定回答重播。另以[#300／PR #302](https://github.com/swear01/cpachecker/pull/302)修復插值失敗導致LLM無法介入的入口，尚待正式解題驗證。
+追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。pilot-d 已完成54筆，Step尚未優於Existing；三題有解出差異，已啟動兩次fresh對照及固定回答重播。另以[#300／PR #302](https://github.com/swear01/cpachecker/pull/302)修復插值失敗導致LLM無法介入的入口；四題正式對照沒有新增，並暴露一個native crash（[#303](https://github.com/swear01/cpachecker/issues/303)）。
 
 目標是讓 LLM 依據當次 ARG/CFA 的真實步驟，提出現有 native-C consumer 能使用的 predicates。完成最小修補與跨題型比較；無改善則診斷原因，有改善則凍結方法測完整 hard218，核實新增、退步與完整成本。
 
@@ -71,10 +71,20 @@ pilot-d 已於11:36 UTC在 Cthulhu 通過claim前後各5次負載檢查，開始
 
 已知成本為138份完成回答、2,233,450 tokens。HTTP紀錄142次開始／138次成功，四次未完成呼叫的完整用量未知，因此token仍為下界。已逐份配對HTTP、payload與round；沒有觀測到provider HTTP／transport／解析錯誤。完整pipeline等待、貨幣成本及provider CPU未知。所有54筆whole-service CPU／wall已保留，包括INVALID。修正統計helper以讀取控制階段的console.log，舊統計檔保留；修正只影響核帳，不影響執行。
 
-四題 `shared_mem2`、`lunarlander_70_unsafe`、hardness wrapper174、`rlim_exit` 在兩個LLM組均零呼叫，先因native interpolation失敗退出。改prompt無法影響這些執行。[#300](https://github.com/swear01/cpachecker/issues/300) 的[PR #302](https://github.com/swear01/cpachecker/pull/302)已合併：僅在真實路徑再次確認UNSAT後重用native-C候選流程，以新precision重新展開；不注入assume。28項focused tests與本機固定回答檢查通過，只證明入口與consumer可用，尚未新增解題。新版本正式對照另行凍結，不混入本次確認。#197／#215 holds維持。
+四題 `shared_mem2`、`lunarlander_70_unsafe`、hardness wrapper174、`rlim_exit` 在兩個LLM組均零呼叫，先因native interpolation失敗退出。改prompt無法影響這些執行。[#300](https://github.com/swear01/cpachecker/issues/300) 的[PR #302](https://github.com/swear01/cpachecker/pull/302)已合併：僅在真實路徑再次確認UNSAT後重用native-C候選流程，以新precision重新展開；不注入assume。28項focused tests與本機固定回答檢查通過。新版本另行凍結四題正式對照，沒有新增解題，不混入舊版確認。#197／#215 holds維持。
 
 機制紀錄顯示token_ring的Step在43變數allSat呼叫未返回便耗盡CPU；Existing曾完成62變數呼叫。變數數量本身不能解釋差異，待fresh/replay核對。
 
+
+## 入口修補的正式結果
+
+[#300四題對照已完成](https://github.com/swear01/cpachecker/issues/300#issuecomment-5871238496)：新source `5b44575d8e12a678c1ac878077104b63c1b7e16d`，Athena通過claim前後負載檢查，12筆為11 UNKNOWN、1 INVALID、0 CORRECT、0 WRONG。四題的两個LLM组均实际呼叫；12份完成回答共273,120 tokens，HTTP／payload／round完全配對，無未完成請求或觀測到的provider錯誤。1368個輸入hash、完整成本、預算與同boot驗收通過，兩個claims已釋放。
+
+shared_mem2的Existing／Step增加15／12個新head bindings，N32／N49後續abstraction也消費了precision，仍再度插值失敗。可排除「完全沒進入／沒注入」；候選是否足以排除錯誤路徑仍未知。重複路徑guard是source支持的推測，feasibility重查拋CPAException等分支尚不能排除，已準備最小logging與一份既有回答的無API重播，不先刪除guard。
+
+lunarlander的Step在MathSAT `msat_all_sat`／4個predicate variables處SIGSEGV，列INVALID，另開[#303](https://github.com/swear01/cpachecker/issues/303)。JVM錯誤檔與兩份原回答已保存；只觀測一次，未確立原因或穩定重現。停止新的live入口實驗，診斷與原版r4確認分開。證據在`reports/issue300-pilot-20260928/closure-athena/`。
+
+原版三題第一次fresh確認已完成：token_ring、avg10-2、sum20-2皆F0 UNKNOWN、Existing TRUE、Step TRUE，原先token_ring的Step退步未重現。第二次fresh與五筆固定回答重播尚在執行。完整hard218清單僅做offline準備；規劃保留14題42筆原pilot直接CEGAR結果、新測202題606筆，以及2題6格holds，完整分母仍為218題／654格。確認驗收後才凍結並啟動。
 
 ## 證據位置與分工
 
