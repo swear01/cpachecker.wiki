@@ -1,6 +1,6 @@
 # 實際驗證步驟驅動的 predicate 生成
 
-追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active，正在實作與準備對照；尚無新效果實測，也沒有新增解題主張。
+追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。proof-step 已實作並確認送進 LLM；首輪 pilot 因基線語意缺漏停止，尚無有效的新增解題證據。
 
 目標是讓 LLM 依據當次 ARG/CFA 的真實步驟，提出現有 native-C consumer 能使用的 predicates。完成最小修補與跨題型比較；無改善則診斷原因，有改善則凍結方法測完整 hard218，核實新增、退步與完整成本。
 
@@ -18,7 +18,7 @@ EVERY的1683次head bindings中，795次重複先前同題同arm的head加候選
 
 舊25題的LLM只介入no-overflow gate，後段接integer與exact BMC。這個reducer配置不能直接當其餘211題的通用基線。
 
-跨題型主實驗採原題直接predicate CEGAR，使用同一runtime、solver、source/property/machine model和非LLM配置：F0停用LLM；Existing使用現行EVERY；StepContext只增加新的context。舊25的overflow pipeline只另列少量mechanism controls。完整runtime、配置、指令及panel仍待凍結。
+跨題型主實驗採原題直接predicate CEGAR，使用同一runtime、solver、source/property/machine model和非LLM配置：F0停用LLM；Existing使用現行EVERY；StepContext只增加新的context。舊25的overflow pipeline只另列少量mechanism controls。第一輪已凍結14題跨題型主實驗及4題原生控制，各3 arms。修正基線後將以新 attempt 重新凍結，保留原抽樣與失敗紀錄。
 
 研究模型設定沿既有EVERY：Meta／muse-spark-1.2-contributor、Java transport、thinking high、16384 completion tokens、單樣本、16 predicates。這明示覆寫舊通用minimal／1024預設，兩個LLM arms必須一致。每題共用600 CPU／900 wall，生成、轉換、驗證與fallback均計入；provider CPU不可知，缺失usage不記零。
 
@@ -30,8 +30,18 @@ hard218與舊native25交集7題，剩餘211題尚未測此方法，不能稱為�
 
 沒有新增時，檢查完整context是否抵達模型、生成關係是否可消費、refinement是否改變、後端證明能力與等待成本；以具體證據做最小followup。任何負面結論都限於已測配置、題群與budget。有改善後凍結方法跑完整hard218，保留全部分母、holds與失敗，確認所有NEW／LOST。
 
+## 第一輪結果與修補（2026-09-28）
+
+[PR #297](https://github.com/swear01/cpachecker/pull/297) 補入實際 ARG 路徑上的分支條件、taken 值及完整賦值，保留原順序，最多16,000字元的完整 JSON 項目；省略數與仍不可得的 SSA 明列。pilot-b 第一對相同 prefix 的實際 prompt 中，Existing 有0筆 proof steps，Step 有56筆，141筆被省略，陣列恰為16,000字元。這只證明資訊送達，不能當作解題收益。
+
+pilot-a 在 Valkyrie 因正式負載檢查未通過而未啟動任何題目；既有他人程序未被修改。pilot-b 移至 Athena 通過 admission，但三個 arms 都將 `forester-heap/sll-token-2` 判成 FALSE（官方預期 TRUE），依停止規則結束。原始收集為3 WRONG、1 CORRECT、4 UNKNOWN、46 UNSTARTED；其中1個 UNKNOWN 實為未處理的候選型別例外，修正彙整分類時需獨立記為 INVALID，不能算成正常解題失敗。兩個執行 claim 均已釋放，無殘留 scoped service。
+
+根因之一是直接 CEGAR 基線漏掉 `cpa.predicate.memoryAllocationsAlwaysSucceed=true`。凍結的2026-07-11語料遵循 [SV-COMP 2026 配置記憶體成功契約](https://sv-comp.sosy-lab.org/2026/rules.php)，本 repo 的 SV-COMP 配置也明設此項。保持原題、ILP32及runtime，以無 LLM 的對照只切換此值：false 重現空指標配置反例；true 消除該反例，但因 MathSAT5 插值失敗仍為 UNKNOWN。這項配置修正不是新增解題。後續三組須共用正確語意，並保留各題 ILP32／LP64。
+
+另一個實際轉換缺口追蹤於 [#298](https://github.com/swear01/cpachecker/issues/298)：有效的 `~state_145` 候選在純運算式解析後，識別字已綁回程式型別，單元運算的結果型別卻仍是 `CProblemType`，使 verifier 直接拋例外。先修正有效運算的型別，再個別拒絕仍無法解析的候選；不以全面捕捉 runtime exception 隱藏失敗。修補完成後才重測效果。
+
 ## 證據位置與分工
 
 獨立cpachecker-experiments工作區：`reports/predicate-generation-methods-20260928/`保存研究、稽核、主Goal、委派、比較決策與root review；`reports/issue296-proof-step-20260928/`保存實作交付；`reports/issue296-census-20260928/`保存清單與抽樣。
 
-Terra／medium負責最小實作及focused checks，Sol／low負責offline census。主session核對資料、凍結實驗、admission與結果驗收。最小實作或第一輪測試完成不代表研究Goal完成。
+Terra／medium負責最小實作、轉換缺口及focused checks；Sol／low完成offline census與執行監看，Sol／medium負責重測設定及用量核算。主session核對資料、凍結實驗、admission與結果驗收。最小實作或第一輪測試完成不代表研究Goal完成。
