@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Current Research Goal](Research-Convergence)
 - [Full-set Research Goals](Three-Route-Fullset)
+- [Proof-Step Predicate Generation](Proof-Step-Predicate-Generation)
 - [Representation Experiments](Breakthrough-Execution)
 - [Architecture](Architecture)
 - [Soundness](Soundness-and-Trust-Boundary)
