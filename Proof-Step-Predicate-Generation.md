@@ -1,6 +1,6 @@
 # 實際驗證步驟驅動的 predicate 生成
 
-追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-28：主 Goal active。pilot-d 已完成54筆，Step尚未優於Existing；三題有解出差異，已啟動兩次fresh對照及固定回答重播。另以[#300／PR #302](https://github.com/swear01/cpachecker/pull/302)修復插值失敗導致LLM無法介入的入口；四題正式對照沒有新增，並暴露一個native crash（[#303](https://github.com/swear01/cpachecker/issues/303)）。
+追蹤：[issue #296](https://github.com/swear01/cpachecker/issues/296)。2026-09-30：hard218 的 216 題已排程三組對照已取得 648 筆完整終止紀錄，另有兩題 hold。195 題 evaluation 中，F0／Existing／Step 分別解出 16／14／15 題；兩題 evaluation 差異各做了兩次 fresh，F0 均再度解出，兩個 LLM 組均未解。已知模型用量為 30,051,392 tokens 下限；主機負載診斷使精確計時結論暫緩。[#303](https://github.com/swear01/cpachecker/issues/303) 追蹤 MathSAT 原生崩潰。
 
 目標是讓 LLM 依據當次 ARG/CFA 的真實步驟，提出現有 native-C consumer 能使用的 predicates。完成最小修補與跨題型比較；無改善則診斷原因，有改善則凍結方法測完整 hard218，核實新增、退步與完整成本。
 
@@ -48,7 +48,7 @@ pilot-c 因 Athena 重開機中斷，boot ID 已核對改變。54格完整保留
 
 另有一格 worker 在899.618秒停止，但包含service收尾共900.359秒，已依嚴格900秒上限判INVALID。[#301](https://github.com/swear01/cpachecker/issues/301) 將後續runner改為895秒停止child，預留5秒收尾；最終600 CPU／900 wall檢查不放寬，舊紀錄不重分類。self-check與真實wall-bound題目已通過：worker895.049秒、whole-service897.331秒，最終成本與預算驗收通過；[#301已結案](https://github.com/swear01/cpachecker/issues/301#issuecomment-5869595293)。這不是所有收尾必定小於5秒的保證，最終上限仍嚴格檢查。
 
-pilot-d 已於11:36 UTC在 Cthulhu 通過claim前後各5次負載檢查，開始同樣54格對照。[預先登錄](https://github.com/swear01/cpachecker/issues/296#issuecomment-5869050342) 使用已合併 PR #297／#299 的 `908211d049aff7d56b4ce93a73b4c3aef63effce`，runtime-r4 jar SHA256 `b7741e76a5356fbc86eb332960dd82db2f1b9dfedc32e579b8217a5bb9d2a842`。乾淨完整build、35項focused tests及目標主機的選項載入檢查通過。這版也涵蓋函式呼叫賦值；不把不同版本的c／d執行配成效果對照。批次已完成；三題解出差異仍待獨立確認。
+pilot-d 已於11:36 UTC在 Cthulhu 通過claim前後各5次負載檢查，開始同樣54格對照。[預先登錄](https://github.com/swear01/cpachecker/issues/296#issuecomment-5869050342) 使用已合併 PR #297／#299 的 `908211d049aff7d56b4ce93a73b4c3aef63effce`，runtime-r4 jar SHA256 `b7741e76a5356fbc86eb332960dd82db2f1b9dfedc32e579b8217a5bb9d2a842`。乾淨完整build、35項focused tests及目標主機的選項載入檢查通過。這版也涵蓋函式呼叫賦值；不把不同版本的c／d執行配成效果對照。批次已完成；三題解出差異的獨立確認結果見下。
 
 ## Pilot-d 完整結果與後續確認
 
@@ -80,11 +80,49 @@ pilot-d 已於11:36 UTC在 Cthulhu 通過claim前後各5次負載檢查，開始
 
 [#300四題對照已完成](https://github.com/swear01/cpachecker/issues/300#issuecomment-5871238496)：新source `5b44575d8e12a678c1ac878077104b63c1b7e16d`，Athena通過claim前後負載檢查，12筆為11 UNKNOWN、1 INVALID、0 CORRECT、0 WRONG。四題的两個LLM组均实际呼叫；12份完成回答共273,120 tokens，HTTP／payload／round完全配對，無未完成請求或觀測到的provider錯誤。1368個輸入hash、完整成本、預算與同boot驗收通過，兩個claims已釋放。
 
-shared_mem2的Existing／Step增加15／12個新head bindings，N32／N49後續abstraction也消費了precision，仍再度插值失敗。可排除「完全沒進入／沒注入」；候選是否足以排除錯誤路徑仍未知。重複路徑guard是source支持的推測，feasibility重查拋CPAException等分支尚不能排除，已準備最小logging與一份既有回答的無API重播，不先刪除guard。
+shared_mem2 的 Existing／Step 增加15／12個新 head bindings，N32／N49 後續 abstraction 也消費了 precision，仍再度插值失敗。一次使用原回答、無新 API 的診斷重播已確認 Existing 的停止原因：第一次完整 CFA 路徑重查為 spurious，bridge 採用15個新 bindings 並重新探索；第二次同一 CFA-node 序列的 hash 完全相同，第一個失敗 guard 是 `repeated_counterexample`，在 feasibility recheck／LLM bridge 之前退出。此例不再只是推測，仍然 UNKNOWN；允許第二輪是否能解出，尚待對照。診斷前兩次因搬移 jar 後 config 相對路徑錯誤而未進入分析，均保留 INVALID。證據：`reports/issue300-guard-diagnostic-20260928/replay-c/RESULT.json`。
 
 lunarlander的Step在MathSAT `msat_all_sat`／4個predicate variables處SIGSEGV，列INVALID，另開[#303](https://github.com/swear01/cpachecker/issues/303)。JVM錯誤檔與兩份原回答已保存；只觀測一次，未確立原因或穩定重現。停止新的live入口實驗，診斷與原版r4確認分開。證據在`reports/issue300-pilot-20260928/closure-athena/`。
 
-原版三題第一次fresh確認已完成：token_ring、avg10-2、sum20-2皆F0 UNKNOWN、Existing TRUE、Step TRUE，原先token_ring的Step退步未重現。第二次fresh與五筆固定回答重播尚在執行。完整hard218清單僅做offline準備；規劃保留14題42筆原pilot直接CEGAR結果、新測202題606筆，以及2題6格holds，完整分母仍為218題／654格。確認驗收後才凍結並啟動。
+## 兩次 fresh 確認與固定回答重播
+
+原版 r4 的原始18筆 fresh 結果全部保留：
+
+| 題目 | 第一次 F0 / Existing / Step | 第二次 F0 / Existing / Step |
+|---|---|---|
+| token_ring.06.cil-2 | UNKNOWN / TRUE / TRUE | UNKNOWN / UNKNOWN / UNKNOWN |
+| avg10-2 | UNKNOWN / TRUE / TRUE | UNKNOWN / TRUE / TRUE |
+| sum20-2 | UNKNOWN / TRUE / TRUE | INVALID / TRUE / TRUE |
+
+token_ring 的原成功能在新生成中重現，但兩個 LLM 組都只在其中一次 fresh 確認解出；原 pilot 的 Step 退步也未穩定重現。這些結果不能支持 Step 比 Existing 穩定更好。18筆共56個完成模型回答，已知646,492 tokens；HTTP 開始與成功各56次、無觀測到的provider／transport／解析錯誤。原始F0配置與多階段成本另外保留，缺失用量不任意補零。
+
+第二次 sum20-2 F0 的 raw verdict 是 UNKNOWN，但最後整個 service 使用600.095 CPU秒，超過600秒，正式分類 INVALID。`timing_invalid=false` 不代表 `budget_compliant=true`。新 [#304](https://github.com/swear01/cpachecker/issues/304) 將 prospective runner 的 CPU watchdog 從599.5改598.0秒，最終600CPU／900wall的門檻不變。真正的 worker 包含8個CPU子程序、provenance收尾與receipt，在 Athena／Cthulhu分別得到598.327／598.438 CPU秒，均完成清理。這不回寫或重新分類原超限結果。
+
+sum20 完整三組 correction 已[預先登記](https://github.com/swear01/cpachecker/issues/296#issuecomment-5872377871)。Athena 再度重啟後，原中斷證據保留；另一次三組補測在 Cthulhu 完成並驗收。有效對照僅以這三筆取代失效的第二輪 sum20 配對；原18筆與補測歷史全部保留，不按生成成果選擇。驗收紀錄在 `reports/issue296-sum20-reboot-recovery-20260929/closure/CONFIRMATION-ACCEPTANCE.json`。
+
+五筆原成功回答的固定重播全部再次 TRUE：token_ring Existing、avg10與sum20的Existing／Step。25個cache回答的request／response／raw bytes逐筆匹配，native validation／precision injection均有實際紀錄；新provider呼叫與tokens為0，原生成成本另列。這驗證原回答可消費且能重現證明，不能取代fresh生成的穩定性。首次重播因負載門檻拒絕而零啟動，保留紀錄後以相同registry重新admit；五筆最終CPU／wall均合規。
+
+完整 hard218 清單保留 14 題 42 筆原 pilot 直接 CEGAR 結果、新測 202 題 606 筆，以及兩題六格 hold；完整分母仍為 218 題／654 格。Valkyrie 曾因 CPU8 負載未通過 admission，零題啟動。原 Cthulhu 分區的 303 筆與凍結清單完全一致，沒有多出、缺少或重複。Athena 分區因超過 wall budget 停臂及主機重啟，僅 63 筆終止，整批不納入正式結果；r6、r7 的失效部分執行也各自封存。r8 在 Cthulhu 以同一清單完整重跑 Athena 的 303 筆，303 筆皆啟動並終止，來源、逐列 CPU／wall 成本、預算與同 boot 驗收通過。[驗收與原始證據見 #296](https://github.com/swear01/cpachecker/issues/296#issuecomment-5894329843)。
+
+證據：`reports/issue296-confirmation-20260928/closure-fresh/`、`replay-resume-b/closure/`、`RELEASE-23.json`；後者核對 23 筆同 boot 終態、1,236 項輸入 hash 與兩個 claim 釋放，並明列原超限 INVALID。correction 的原中斷與有效補測分存 `reports/issue296-sum20-infra-correction-20260928/`、`reports/issue296-sum20-reboot-recovery-20260929/`。
+
+## hard218 完整題組結果（2026-09-29）
+
+正式選列為 42 筆原 pilot、303 筆原 Cthulhu、303 筆 r8，共 648 筆，涵蓋 216 題三組；兩題 hold 不啟動。整體有 46 CORRECT、540 UNKNOWN、62 INVALID、0 WRONG。61 筆 INVALID 是 Java heap OOM，另一筆為 F0 `init-3-u` 的 MathSAT 原生崩潰；INVALID 留在分母及已觀測成本中。[完整 harvest 與雜湊見 #296](https://github.com/swear01/cpachecker/issues/296#issuecomment-5894393987)。
+
+| 195 題 evaluation | CORRECT | UNKNOWN | INVALID |
+|---|---:|---:|---:|
+| F0 | 16 | 158 | 21 |
+| Existing | 14 | 162 | 19 |
+| Step | 15 | 161 | 19 |
+
+evaluation 的兩題差異都在 `btor2c-lazyMod`：原全題組的 `iprotocol.1` 為 F0／Step 正確、Existing 未解；`iprotocol.6` 為 F0 正確、兩個 LLM 組未解。全數已排程題目還包含 development 的 token_ring 差異，先前兩次 fresh 顯示新生成結果不穩定。
+
+兩題 evaluation 的[預先登記確認](https://github.com/swear01/cpachecker/issues/296#issuecomment-5894509196)已完成：每題兩次 fresh 都是 F0 正確判 FALSE、Existing 與 Step 均 UNKNOWN。原全題組的 `iprotocol.1` Step 成功沒有重現。四筆固定回答 replay 都按 request key 消費了原始六份回答；三筆在 CPU watchdog 下仍為 UNKNOWN。`iprotocol.1` 的 Step replay 首輪 refinement 與來源逐欄相同，但後續要求來源未記錄的第二份回答，無 live fallback 而中止。因此原回答的第一輪消費已核對，來源最終 FALSE 沒有由 replay 重現。確認新增 11 次完整 HTTP 呼叫、938,770 tokens（prompt 898,115；completion 40,655），replay 沒有新 provider 呼叫。[逐筆結果與限制見 #296](https://github.com/swear01/cpachecker/issues/296#issuecomment-5895145108)。在本次配置、題群與預算內，沒有觀測到可穩定重現的 LLM 新增解題。
+
+正式選列已知模型用量下限為 30,051,392 tokens（prompt 20,850,860；completion 9,200,532）。122 筆 LLM 列用量未完整；1,934 次 HTTP 開始中，1,868 次有終止紀錄、1,861 次成功、66 次未記到終止，另觀測七次解析錯誤。沒有觀測到 provider HTTP 或 transport 錯誤；缺失用量及貨幣成本不填零。Athena、r6、r7 三次失效部分執行另有 9,629,082 已知 tokens 下限，與正式選列分帳。[成本結算見 #296](https://github.com/swear01/cpachecker/issues/296#issuecomment-5886556401)。
+
+兩個 Cthulhu 批次的診斷檔各有 31 個視窗記到其他程序的 CPU 活動且 affinity 允許進入 P-core；保守時間重疊清單分別涵蓋原批次 64 筆、r8 45 筆。這些資料沒有實際執行核心的證明，無法確認每筆遭干擾；也無法證明全程無干擾。依實驗 protocol 的計時要求，CPU／wall 與 PAR-2 先只作描述，不接受精確速度結論；verdict 與已觀測成本仍保留。可重算紀錄為 `reports/issue296-hard218-cthulhu-recovery-r8-20260929/TIMING-VALIDITY.json`。[診斷說明見 #296](https://github.com/swear01/cpachecker/issues/296#issuecomment-5894329843)。
 
 ## 證據位置與分工
 
