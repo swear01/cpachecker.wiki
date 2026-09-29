@@ -118,6 +118,8 @@ sum20 完整三組 correction 已[預先登記](https://github.com/swear01/cpach
 
 evaluation 的兩題差異都在 `btor2c-lazyMod`：原全題組的 `iprotocol.1` 為 F0／Step 正確、Existing 未解；`iprotocol.6` 為 F0 正確、兩個 LLM 組未解。全數已排程題目還包含 development 的 token_ring 差異，先前兩次 fresh 顯示新生成結果不穩定。
 
+此處的 Step 是直接 CEGAR 方法：在 195 題 evaluation 中，相對 Existing 單次多解 `iprotocol.1` 一題；相對同批 F0 沒有新增解題。[#287 reducer 路線的 hard218 多解三題](Three-Route-Fullset)則來自另一套 overflow-gate／INTEGER pipeline；該路線在 hard218 的 218 題分母中對照 7 題，另 211 題標為該方法未套用。兩組結果各按自己的 F0 與適用範圍解讀。
+
 兩題 evaluation 的[預先登記確認](https://github.com/swear01/cpachecker/issues/296#issuecomment-5894509196)已完成：每題兩次 fresh 都是 F0 正確判 FALSE、Existing 與 Step 均 UNKNOWN。原全題組的 `iprotocol.1` Step 成功沒有重現。四筆固定回答 replay 都按 request key 消費了原始六份回答；三筆在 CPU watchdog 下仍為 UNKNOWN。`iprotocol.1` 的 Step replay 首輪 refinement 與來源逐欄相同，但後續要求來源未記錄的第二份回答，無 live fallback 而中止。因此原回答的第一輪消費已核對，來源最終 FALSE 沒有由 replay 重現。確認新增 11 次完整 HTTP 呼叫、938,770 tokens（prompt 898,115；completion 40,655），replay 沒有新 provider 呼叫。[逐筆結果與限制見 #296](https://github.com/swear01/cpachecker/issues/296#issuecomment-5895145108)。在本次配置、題群與預算內，沒有觀測到可穩定重現的 LLM 新增解題。
 
 正式選列已知模型用量下限為 30,051,392 tokens（prompt 20,850,860；completion 9,200,532）。122 筆 LLM 列用量未完整；1,934 次 HTTP 開始中，1,868 次有終止紀錄、1,861 次成功、66 次未記到終止，另觀測七次解析錯誤。沒有觀測到 provider HTTP 或 transport 錯誤；缺失用量及貨幣成本不填零。Athena、r6、r7 三次失效部分執行另有 9,629,082 已知 tokens 下限，與正式選列分帳。[成本結算見 #296](https://github.com/swear01/cpachecker/issues/296#issuecomment-5886556401)。
